@@ -95,8 +95,8 @@ mesuré au début de chaque son, de 4 à 19 kHz, donne une **1re répétition à
 pour 0,5 ; 0,2504 pour 0,25), un déphasage de moins de 0,05° (retard exact), et une 2e répétition de 0,2501 pour
 0,25 avec 50 % de répétitions. La décroissance de la réverbération après un son pur est cohérente avec la durée
 réglée (0,53 s pour 0,5 s), mais un sinus seul n'excite que quelques modes : leurs battements rendent cette mesure
-imprécise (±20 %, même sur le moteur seul). Les salves de bruit rose du [disque de test v2](Essais-de-qualité#disque-v2) sont faites pour la mesurer
-précisément.
+imprécise (±20 %, même sur le moteur seul). Les salves de bruit rose et les impulsions du [disque de test](Essais-de-qualité#les-71-plages) sont faites
+pour la mesurer précisément.
 
 Charge du moteur en service, Pi 2 à 96 kHz / 24 bits (part d'un cœur) :
 
