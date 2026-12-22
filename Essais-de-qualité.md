@@ -23,23 +23,31 @@ par voie) ajoute moins de bruit.
 
 ## Les fichiers de test
 
-`generer_bilan.py` crée le disque de test : 32 séquences, soit 7 min 37 s, en 44,1 kHz / 16 bits stéréo.
+`generer_bilan.py` crée le disque de test, en 44,1 kHz / 16 bits stéréo, en deux versions :
+
+- **v1** : 32 séquences, 7 min 37 s. C'est le disque du [bilan WM8782](Bilan-WM8782).
+- **v2** (`--v2`, recommandée) : la v1, plus des repères de synchro, des balayages, le J-test, un sinus long, des
+  salves de bruit rose, un multiton et de la musique. 42 plages, 9 min 22 s. Voir [Disque v2](#disque-v2).
 
 ```
-python generer_bilan.py AudioPiTx_bilan_sonore.wav plan.tsv     # CD audio : WAV + CUE (une plage par séquence)
-python generer_bilan.py AudioPiTx_bilan_sonore.mp3 plan.tsv     # clé USB : MP3 320 kbit/s (il faut lameenc)
+python generer_bilan.py --v2 AudioPiTx_bilan_sonore_v2.wav plan_v2.tsv  # CD audio : WAV + CUE (une plage par séquence)
+python generer_bilan.py --v2 AudioPiTx_bilan_sonore_v2.mp3 plan_v2.tsv  # clé USB : MP3 320 kbit/s (il faut lameenc)
+python generer_bilan.py AudioPiTx_bilan_sonore.wav plan.tsv            # disque v1
 ```
+
+Il faut `numpy`, et 1,5 à 2 Go de mémoire : le générateur se lance sur un PC, **pas sur le Pi** (un Pi 3 n'a
+que 906 Mo, et il redémarre quand la mémoire sature).
 
 - **Toujours le même fichier.** Le tirage du bruit et du dither part d'une graine fixe : le WAV est identique octet pour
-  octet à chaque génération (MD5 `e083f4dc093932ca957016cb2e91db44`). Une capture peut donc toujours être comparée au
-  fichier d'origine.
+  octet à chaque génération. MD5 du WAV v1 : `e083f4dc093932ca957016cb2e91db44` ; du WAV v2 :
+  `07b097bebe66791ce8074681a1738f62`. Une capture peut donc toujours être comparée au fichier d'origine.
 - **`plan.tsv`** donne pour chaque séquence son début, sa durée, son titre et ce qu'il faut relever.
 - **Dither** : 16 bits avec un dither triangulaire (bruit d'environ −96 dBFS RMS). Le silence et le canal muet restent
   à zéro numérique : le lecteur ne sort alors que son propre bruit.
 - **Vérifié** : niveaux exacts au centième de dB, réponse plate à ±0,01 dB de 20 Hz à 19 kHz, harmoniques à
   −136 dBFS, aucun son d'un canal dans l'autre.
 
-### Les 32 séquences
+### Les 32 séquences (disque v1)
 
 Deux secondes de silence séparent les séquences. Sur le CD, chaque séquence est une plage. Les temps sont ceux de
 l'afficheur du lecteur.
@@ -56,6 +64,38 @@ l'afficheur du lecteur.
 | 31      | 6:45         | 1 kHz à −20 dBFS, voies en opposition de phase, 35 s                           | Corrélation −1, polarité                |
 | 32      | 7:22         | Silence numérique, 15 s                                                       | Bruit de fond en fin de disque          |
 
+### Disque v2
+
+Le disque v2 reprend la v1, avec ces changements :
+- paliers de fréquence de 6 s au lieu de 10 s, et opposition de phase de 15 s au lieu de 35 s : les balayages
+  donnent la réponse en fréquence complète ;
+- deux **repères de synchro**, et sept séquences nouvelles, après l'opposition de phase.
+
+| Plages  | Début        | Signal                                                                        | Sert à mesurer                          |
+|---------|--------------|-------------------------------------------------------------------------------|-----------------------------------------|
+| 1       | 0:00         | Silence numérique, 20 s                                                       | Bruit de fond, ronflement, continu      |
+| 2       | 0:22         | **Repère de synchro** : 1 s de bruit blanc (40 Hz à 16 kHz, −20 dBFS RMS), voies indépendantes, puis 2 s de silence | Recaler une capture à l'échantillon près (`recaler.py`) ; ordre, polarité et décalage des voies |
+| 3 à 32  | 0:27 → 5:54  | Séquences 2 à 31 de la v1 (paliers de fréquence de 6 s, opposition de phase de 15 s) | Comme la v1                      |
+| 33 à 35 | 6:11 → 6:45  | **Balayage** sinusoïdal exponentiel de 20 Hz à 20 kHz, −10 dBFS, 10 s, puis 5 s de silence : deux voies, gauche seule, droite seule | Réponse impulsionnelle : réponse en fréquence et phase, harmoniques séparées, diaphonie selon la fréquence, retard ; écho, réverbération, filtre et égaliseurs du moteur |
+| 36      | 7:02         | **J-test** 16 bits : 11 025 Hz à −3 dBFS (crête lue −6 dBFS) + carré de 1 LSB à 229,7 Hz, valeurs exactes sans dither, 15 s | Gigue de l'horloge de l'ADC : raies autour de 11 025 Hz |
+| 37      | 7:19         | **Sinus long** de 3 150 Hz à −10 dBFS, 30 s                                    | Écart et stabilité de l'horloge (ppm, pleurage) |
+| 38      | 7:51         | **Salves de bruit rose** : 1 s à −20 dBFS RMS, puis 4 s de silence, cinq fois    | Temps de réponse, retard, traîne d'une réverbération (RT60 par octave) |
+| 39      | 8:18         | **Multiton** : 31 raies au tiers d'octave (19,5 Hz à 20,2 kHz), −20 dBFS RMS, 10 s | Réponse, bruit et distorsion du signal complet en une mesure |
+| 40      | 8:30         | **Musique synthétisée** : 16 mesures, batterie, basse, nappe, mélodie, réverbération ; crête −1 dBFS, 30 s | Écoute des effets, des codecs, du rééchantillonnage |
+| 41      | 9:02         | **Repère de synchro** de fin (autre tirage), puis 2 s de silence                | Avec celui du début : écart d'horloge entre le lecteur et l'ADC |
+| 42      | 9:07         | Silence numérique, 15 s                                                       | Bruit de fond en fin de disque          |
+
+- **Repères** : placés après le silence du début, car un lecteur coupe souvent le son quelques dixièmes de seconde
+  au retour à la plage 1. Leur bruit dépend de la version du disque : `recaler.py` reconnaît donc la v2.
+- **Multiton** : chaque raie tombe sur une raie impaire d'une FFT de 65 536 points (une harmonique 2 ne tombe jamais
+  sur une autre raie), avec des phases de Schroeder (crête à −7,7 dBFS). Le signal est périodique : une FFT sur
+  n'importe quelle période entière suffit.
+- **Vérifié** sur le WAV : repères à −20,0 dBFS RMS ; J-test identique aux valeurs attendues hors fondus ; 31 raies du
+  multiton au même niveau à 0,01 dB près, bruit entre les raies sous −129 dBFS ; musique à −1,0 dBFS de crête et
+  −19 dBFS RMS ; canaux muets à zéro numérique. Avec de fausses captures (48 et 96 kHz, 24 et 32 bits, écart d'horloge
+  de +10 et −7,7 ppm, trame I2S décalée, voies inversées, voie à l'envers, bruit), `recaler.py` retrouve les positions à
+  0,1 ms près, l'écart d'horloge au centième de ppm et le décalage des voies au millième de trame.
+
 ### CD ou clé USB
 
 - **CD (WAV)** : le meilleur choix. Seule limite : le bruit du 16 bits. Le fichier permet une THD+N de −90,5 dB à
@@ -66,10 +106,12 @@ l'afficheur du lecteur.
 
 ### Graver le CD
 
-- Graver à partir du **fichier `.cue`**, en mode « Disc At Once » : on obtient 32 plages sans pause ajoutée. ImgBurn
+- Graver à partir du **fichier `.cue`**, en mode « Disc At Once » : on obtient 32 plages (42 pour la v2) sans pause
+  ajoutée. Chaque plage dure au moins 4 s, comme l'exige le format du CD audio. ImgBurn
   (« Écrire une image sur un disque »), CDBurnerXP, Nero ou Exact Audio Copy savent le faire. Garder le `.cue` et le
   `.wav` dans le même dossier.
-- Sans ces logiciels, graver le `.wav` seul en CD audio : une seule plage de 7 min 37 s, aux mêmes temps.
+- Sans ces logiciels, graver le `.wav` seul en CD audio : une seule plage de 7 min 37 s (9 min 22 s pour la v2), aux
+  mêmes temps.
 - Un CD-R neuf, à 16x ou moins. Pas de « CD de données » : un lecteur de salon n'y lirait pas le WAV.
 
 ## Préparer AudioPiTx
@@ -154,6 +196,10 @@ python3 /tmp/capture_flux.py 990 - | flac --force-raw-format --endian=little --s
   cap.wav` suffit.
 - **Pas dans `/dev/shm`** : systemd efface les fichiers de l'utilisateur à la fin de la session SSH. Pour une longue
   capture, la lancer avec `nohup`, ou dans `screen`.
+- **Disque v2** : un tour dure environ 565 s (562 s de disque, plus le retour au début). `capture_flux.py 600 -`
+  en couvre un, quel que soit le moment du départ, avec ses deux repères (FLAC d'environ 175 Mo). Deux tours
+  demandent 1 200 s, soit un FLAC de 345 Mo : c'est trop pour `/tmp` sur un Pi 3, dont la mémoire est en jeu. Faire
+  alors deux captures d'un tour.
 - La dernière ligne du journal doit indiquer **0 paquet perdu**. Dans l'onglet Statut, le détail des erreurs doit
   aussi rester à « 0 débordement(s) ALSA ».
 
@@ -171,8 +217,13 @@ trouvés.
 
 Le bilan de la WM8782 a suivi ces étapes, avec Python, `numpy` et `scipy`. Elles valent pour toute carte.
 
-1. **Recaler la capture sur le fichier.** On cherche le début de chaque tour par intercorrélation des enveloppes de
-   niveau (capture et fichier). Chaque plage se découpe ensuite à partir du plan, avec 1 s de marge au début et 0,5 s
+1. **Recaler la capture sur le fichier.** Avec le disque v2, `recaler.py` le fait :
+   `python recaler.py cap.wav plan_v2.tsv` (WAV 16, 24 ou 32 bits ; un FLAC se décode d'abord avec `flac -d`).
+   Il donne la position de chaque repère à une fraction d'échantillon près, l'ordre et la polarité des voies, leur
+   décalage, l'écart d'horloge sur un tour complet, et l'heure de chaque plage dans la capture. Il lit le WAV par
+   morceaux (quelques dizaines de Mo de mémoire), mais une capture décodée est grosse : le lancer sur le PC. Avec le
+   disque v1, on cherche le début de chaque tour par
+   intercorrélation des enveloppes de niveau (capture et fichier). Chaque plage se découpe ensuite à partir du plan, avec 1 s de marge au début et 0,5 s
    à la fin, pour ignorer les fondus.
 2. **Mesurer l'écart d'horloge.** On lit la fréquence du sinus de 1 kHz (plage 2) par moindres carrés : 1 kHz
    × (1 + écart). L'écart entre le lecteur et la carte était de −7,7 ppm. On en tient compte partout où l'on compare au
