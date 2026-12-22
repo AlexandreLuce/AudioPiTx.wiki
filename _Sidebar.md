@@ -10,7 +10,7 @@
 **Utiliser**
 - [Page web](Page-web)
 - [Égaliseur](Égaliseur)
-- [Wi-Fi](Wi-Fi)
+- [Wi-Fi](WiFi)
 - [Sauvegarde et entretien](Sauvegarde-et-entretien)
 - [Sécurité](Sécurité)
 - [Appli Android](Appli-Android)

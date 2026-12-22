@@ -49,7 +49,7 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 [Branchement WM8782](Branchement-WM8782) · [Branchement PCM1802](Branchement-PCM1802) ·
 [Installation et mise à jour](Installation-et-mise-à-jour)
 
-**Utiliser** : [Page web](Page-web) · [Égaliseur](Égaliseur) · [Wi-Fi](Wi-Fi) ·
+**Utiliser** : [Page web](Page-web) · [Égaliseur](Égaliseur) · [Wi-Fi](WiFi) ·
 [Sauvegarde et entretien](Sauvegarde-et-entretien) · [Sécurité](Sécurité) · [Appli Android](Appli-Android)
 
 **Flux** : [Flux VBAN](Flux-VBAN) · [Flux Sendspin](Flux-Sendspin) · [Flux DLNA](Flux-DLNA)

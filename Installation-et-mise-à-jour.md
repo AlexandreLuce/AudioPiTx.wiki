@@ -44,7 +44,7 @@ sudo reboot
   est activé dans la page ;
 - copie les **plugins** fournis dans le catalogue (aucun n'est installé d'office) ;
 - sur un Pi avec Wi-Fi : installe le service du **point d'accès de secours**, crée son nom et son mot de passe,
-  propres à ce Pi, et les **affiche à la fin** : notez-les ([Wi-Fi](Wi-Fi)).
+  propres à ce Pi, et les **affiche à la fin** : notez-les ([Wi-Fi](WiFi)).
 
 ## 3. Premier réglage
 

@@ -63,7 +63,7 @@ cd AudioPiTx && sudo ./install.sh
 sudo reboot
 ```
 L'installation prend quelques minutes (davantage sur un Pi 2) et demande un accès internet. Sur un Pi avec Wi-Fi, elle affiche à la fin
-le nom et le mot de passe du **point d'accès de secours** : notez-les ([Wi-Fi](Wi-Fi)).
+le nom et le mot de passe du **point d'accès de secours** : notez-les ([Wi-Fi](WiFi)).
 
 ## 6. Ouvrir la page web
 

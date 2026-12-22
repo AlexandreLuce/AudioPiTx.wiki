@@ -50,7 +50,7 @@ même temps.
 ## Wi-Fi ou Ethernet ?
 
 L'**Ethernet** est conseillé, surtout en 96 kHz / 24 bits. Le Wi-Fi fonctionne (Pi 3, 4, 5) ; AudioPiTx coupe son
-économie d'énergie, et ouvre un [point d'accès de secours](Wi-Fi) si le Pi perd son réseau.
+économie d'énergie, et ouvre un [point d'accès de secours](WiFi) si le Pi perd son réseau.
 
 ## Faut-il un accès internet ?
 

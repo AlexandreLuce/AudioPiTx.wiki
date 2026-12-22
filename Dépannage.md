@@ -35,7 +35,7 @@ et le journal.
 | Erreur 421 en ouvrant la page                    | Nom non reconnu : ouvrir la page par l'adresse IP ou `audiopitx.local`, ou déclarer le nom ([Sécurité](Sécurité#nom-de-la-page)) |
 | « Paquets perdus, réseau lent » qui augmentent   | Réseau trop lent pour le flux VBAN (Wi-Fi chargé, Pi loin de la box) : Ethernet, ou 16 bits / 48 kHz. Les autres flux ne sont pas touchés |
 | Pi 3, 4 ou 5 en Wi-Fi : trous dans le son        | Vérifier `iw wlan0 get power_save` : doit répondre `off` (réglé par AudioPiTx à chaque démarrage). Sinon Ethernet, ou rapprocher le Pi de la box |
-| Pi injoignable après un changement de box        | Attendre le point d'accès de secours `AudioPiTx-XXXX` (2 min par défaut), s'y connecter : la page s'ouvre (`http://10.42.0.1`) ([Wi-Fi](Wi-Fi)) |
+| Pi injoignable après un changement de box        | Attendre le point d'accès de secours `AudioPiTx-XXXX` (2 min par défaut), s'y connecter : la page s'ouvre (`http://10.42.0.1`) ([Wi-Fi](WiFi)) |
 | Téléphone : connexion au point d'accès impossible | Le point d'accès est en WPA2 seul : oublier le réseau sur le téléphone et s'y reconnecter |
 | Point d'accès : mot de passe oublié              | Brancher le Pi en Ethernet : carte Wi-Fi de l'onglet Système (œil), ou `sudo cat /etc/default/audiopitx-wifi` |
 | Carte Wi-Fi absente de l'onglet Système          | Pi sans Wi-Fi (Pi 2), ou système sans NetworkManager    |
