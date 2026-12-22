@@ -54,7 +54,8 @@ d'un préampli phono (intégré à certaines platines ou à un ampli, sur sa sor
 
 - **Fils Dupont** femelle-femelle : 5 pour la WM8782, 6 pour la PCM1802, les plus courts possible (moins de 15 cm).
 - Un **câble RCA ou jack** selon les entrées de votre carte ADC.
-- Facultatif : un boîtier, un contrôleur MIDI USB ([Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI)).
+- Facultatif : un boîtier, un contrôleur MIDI USB ([Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI)), une
+  LED infrarouge et un transistor pour piloter l'ampli ([Branchement infrarouge](Branchement-infrarouge)).
 
 ---
 Suite : [Branchement WM8782](Branchement-WM8782) ou [Branchement PCM1802](Branchement-PCM1802), puis

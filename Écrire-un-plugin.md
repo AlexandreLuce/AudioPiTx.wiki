@@ -68,6 +68,7 @@ Mettez les deux fichiers dans un dossier, faites-en une archive ZIP, et envoyez-
 | `api`        | API de la page web permise : `eq` (lire et changer l'égaliseur et le gain d'entrée), `plugins` (voir les plugins installés et leur état, déclencher leurs actions), `storage` (éjecter ou monter de nouveau la clé USB). Le plugin reçoit un jeton propre, valable même si la page a un mot de passe, et limité à ce qu'il déclare |
 | `storage`    | Supports où écrire en plus de `ap.STATE_DIR` : `usb` (clé ou disque USB montée par la page, dossier `AudioPiTx` seulement ; voir `ap.usb()`) |
 | `dsp`        | Traitement de l'émetteur mis en service tant que le plugin est activé : `geq10` (égaliseur 10 bandes) |
+| `hardware`   | Matériel du connecteur GPIO mis en service par la page tant que le plugin est activé (overlay chargé tout de suite, et ligne dans `config.txt`) : `ir-tx` (LED infrarouge sur GPIO12, broche 32), `ir-rx` (récepteur infrarouge, `{"pin": "CLÉ"}` : réglage `select` qui donne le GPIO). La page choisit l'overlay et ses paramètres, jamais le plugin ; ajouter `"groups": ["video"]` pour ouvrir `/dev/lirc*` |
 | `requires`   | Programmes système nécessaires (`ffmpeg`…) : le plugin ne s'active pas s'ils manquent      |
 | `requirements.txt` | (fichier à côté de `plugin.json`) dépendances Python, installées dans un environnement propre au plugin |
 

@@ -5,6 +5,7 @@
 - [Matériel](Matériel)
 - [Branchement WM8782](Branchement-WM8782)
 - [Branchement PCM1802](Branchement-PCM1802)
+- [Branchement infrarouge](Branchement-infrarouge)
 - [Installation et mise à jour](Installation-et-mise-à-jour)
 
 **Utiliser**
@@ -27,6 +28,7 @@
 - [Analyse audio](Plugin-Analyse-audio)
 - [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes)
 - [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI)
+- [Télécommande infrarouge](Plugin-Télécommande-infrarouge)
 - [Discord](Plugin-Discord)
 - [Écrire un plugin](Écrire-un-plugin)
 

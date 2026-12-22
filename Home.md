@@ -40,13 +40,15 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 - **Page web** (sur le Pi, port 80) : tout se règle depuis un navigateur, y compris l'**écoute du flux**.
 - **Appli Android** [Companion](Appli-Android) : pilote tous les émetteurs depuis un téléphone.
 - **Wi-Fi** géré depuis la page, avec un **point d'accès de secours** si le Pi perd son réseau.
-- **Plugins** : enregistreur, analyse audio, contrôleur MIDI, diffusion Discord, alerte vers Home Assistant…
+- **Plugins** : enregistreur, analyse audio, contrôleur MIDI, télécommande infrarouge de l'ampli, diffusion
+  Discord, alerte vers Home Assistant…
 - **Léger** : un Raspberry Pi 2 suffit (environ 15 % d'un cœur).
 
 ## Toutes les pages
 
 **Démarrer** : [Démarrage rapide](Démarrage-rapide) · [Matériel](Matériel) ·
 [Branchement WM8782](Branchement-WM8782) · [Branchement PCM1802](Branchement-PCM1802) ·
+[Branchement infrarouge](Branchement-infrarouge) ·
 [Installation et mise à jour](Installation-et-mise-à-jour)
 
 **Utiliser** : [Page web](Page-web) · [Égaliseur](Égaliseur) · [Wi-Fi](WiFi) ·
@@ -57,7 +59,7 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 **Plugins** : [Plugins](Plugins) · [Alerte de signal](Plugin-Alerte-de-signal) ·
 [Enregistreur](Plugin-Enregistreur) · [Analyse audio](Plugin-Analyse-audio) ·
 [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) · [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) ·
-[Discord](Plugin-Discord) · [Écrire un plugin](Écrire-un-plugin)
+[Télécommande infrarouge](Plugin-Télécommande-infrarouge) · [Discord](Plugin-Discord) · [Écrire un plugin](Écrire-un-plugin)
 
 **Aide et projet** : [Dépannage](Dépannage) · [Questions fréquentes](Questions-fréquentes) ·
 [Glossaire](Glossaire) · [Mesures](Mesures) · [Essais de qualité](Essais-de-qualité) · [Bilan WM8782](Bilan-WM8782) ·

@@ -13,6 +13,7 @@ l'égaliseur) ou les niveaux de l'émetteur, et en fait ce qu'il veut : enregist
 | [Analyse audio](Plugin-Analyse-audio) | Mesurer la chaîne d'entrée : niveaux, rapport signal/bruit, spectre, ronflement, diaphonie | port 8941 |
 | [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) | Ajouter un égaliseur graphique à la console | – |
 | [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) | Régler l'égaliseur et piloter l'enregistreur avec un contrôleur MIDI USB (Akai MPK mini…) | port 8942 |
+| [Télécommande infrarouge](Plugin-Télécommande-infrarouge) | Piloter l'ampli et le lecteur CD par une LED infrarouge : allumage quand le son arrive, extinction après un silence, codes de 14 marques, Home Assistant | port 8943 |
 | [Discord](Plugin-Discord) | Diffuser l'entrée dans un salon vocal Discord | – |
 
 ## Ajouter et gérer
@@ -38,6 +39,8 @@ systemd** :
 - pas d'accès aux réglages d'AudioPiTx ni aux autres plugins, sauf ce que son champ `api` déclare (affiché dans le
   catalogue) ;
 - pas d'accès aux périphériques, sauf groupes demandés (`audio`, `gpio`, `i2c`…) ;
+- matériel du connecteur GPIO (émetteur infrarouge…) mis en service par la page web, sur des broches qu'elle
+  choisit, jamais par le plugin (affiché « Utilise le GPIO ») ;
 - pas d'accès à la clé USB, sauf champ `storage` (son dossier `AudioPiTx` seulement, affiché « Écrit sur la clé
   USB ») ;
 - mémoire limitée à 300 Mo, priorité plus basse que l'émetteur et les flux, processus des autres services

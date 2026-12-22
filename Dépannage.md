@@ -70,6 +70,20 @@ et le journal.
 | Discord : le bot est dans le salon, muet         | Son sous le seuil (*Se taire pendant les silences*), ou salon de conférence : lui donner la parole |
 | MIDI : le contrôleur ne réagit pas               | Câble USB de charge seule, ou contrôleur sur un autre programme / canal : voir *Activité MIDI* sur la page du plugin |
 
+### Télécommande infrarouge
+
+| Symptôme                                         | Cause probable et solution                              |
+|--------------------------------------------------|---------------------------------------------------------|
+| « Émetteur absent »                              | Plugin pas activé (onglet Plugins), ou chargement à chaud refusé : redémarrer le Pi. Une ligne `dtoverlay=pwm…` ajoutée à la main dans `config.txt` prend le même PWM : la retirer |
+| La LED ne clignote pas (vue par la caméra d'un téléphone) | LED à l'envers (patte longue vers le 5 V), transistor mal orienté (BC337 : C, B, E côté plat ; PN2222A : E, B, C), LED 850 nm, fil sur une autre broche que la 32 |
+| La LED clignote, l'appareil ne réagit pas        | Badge *codes à vérifier*, ou autre série de codes : apprendre la touche depuis la télécommande d'origine. Sinon LED mal pointée, trop loin (résistance de 33 Ω), ou derrière une vitre teintée |
+| L'ampli s'éteint quand le son arrive             | La séquence utilise *Marche / veille* (bascule) : la remplacer par *Marche* |
+| L'ampli s'éteint pendant l'écoute                | Seuil trop haut pour une source calme : le baisser (vumètre d'entrée), ou allonger *Séquence « silence » après* |
+| Apprentissage : rien n'est reçu                  | Récepteur pas alimenté en 3,3 V, ou broche différente du réglage *Récepteur infrarouge* ; télécommande à 5–30 cm, appuis brefs |
+| Apprentissage : « relevé brut »                  | Protocole non reconnu : le code est gardé tel quel et fonctionne. Recommencer si la touche a été maintenue longtemps |
+| Home Assistant : « accès refusé »                | Utilisateur ou mot de passe MQTT : ceux d'un utilisateur Home Assistant (ou des logins de Mosquitto) |
+| Home Assistant : aucune entité                   | Intégration MQTT sans découverte, ou préfixe de découverte changé : même valeur que dans le plugin |
+
 ## Diagnostic en ligne de commande
 
 Sur le Pi, par `ssh` :

@@ -26,7 +26,7 @@ communique par de petits fichiers en mémoire vive et par UDP local.
 | `audiopitx-sendspin`  | Passerelle Sendspin (rôle source)                             | sans droits  | TCP 8928         |
 | `audiopitx-dlna`      | Serveur de médias, point de contrôle, flux HTTP               | sans droits  | TCP 8930, UDP 1900 |
 | `audiopitx-wifi`      | Point d'accès de secours (surveillance du réseau)             | root         | –                |
-| `audiopitx-plugin-ID` | Un service par plugin activé                                  | sans droits  | selon le plugin (8940 à 8942 pour ceux fournis) |
+| `audiopitx-plugin-ID` | Un service par plugin activé                                  | sans droits  | selon le plugin (8940 à 8943 pour ceux fournis) |
 
 ## Émetteur
 
@@ -73,6 +73,18 @@ Le noyau Raspberry Pi n'inclut pas de pilote `wm8782` : l'overlay `i2s-adc-slave
 le contrôleur I2S esclave d'horloge : celui du BCM2835 sur Pi 2 à 4, le second contrôleur I2S du RP1 (`rp1_i2s1`) sur
 Pi 5 ; dans les deux cas sur les GPIO 18 à 21 et sous le nom de carte `I2S-ADC`. Vérifié en l'appliquant
 (`fdtoverlay`) aux arbres matériels de trixie : Pi 2, 3, 3 B+, Zero 2 W, 4, 400, CM4, 5, 500 et CM5.
+
+## Matériel des plugins (GPIO)
+
+Un plugin activé qui déclare du matériel (champ `hardware` de `plugin.json`) le fait mettre en service par la page
+web (`web/audiopitx_hardware.py`, en root), jamais lui-même :
+- `ir-tx` : `pwm-ir-tx` sur GPIO12, fonction PWM0 (Pi 2 à 4) ; `gpio-ir-tx` sur la même broche sur Pi 5 ;
+- `ir-rx` : `gpio-ir` (décodeurs du noyau coupés, `rc-empty`) sur la broche prise dans un réglage du plugin, parmi
+  des broches libres (jamais celles de l'I2S ni de SCKI).
+
+La page écrit ces lignes dans un bloc à elle à la fin de `config.txt` (section `[all]`, fichier remplacé d'un coup),
+et charge les overlays tout de suite (`dtoverlay`). Plugin désactivé : bloc vidé, overlays chargés à chaud retirés ;
+ceux chargés au démarrage restent jusqu'au suivant. Le plugin ouvre `/dev/lirc*` par le groupe `video`.
 
 ## Passerelles
 
@@ -154,12 +166,14 @@ Pour le détail des champs, le code fait référence :
 | `web/audiopitx_plugins.py`       | Gestion des plugins : installation, services isolés, réglages, état     |
 | `web/audiopitx_wifi.py`          | Wi-Fi (NetworkManager), point d'accès de secours                       |
 | `web/audiopitx_storage.py`       | Clé ou disque USB : montage automatique, place libre, éjection         |
+| `web/audiopitx_hardware.py`      | Matériel des plugins sur le GPIO : overlays et bloc de `config.txt`    |
 | `web/audiopitx_backup.py`        | Sauvegarde et restauration de la configuration                         |
 | `web/index.html`                 | Page web (un seul fichier, sans bibliothèque)                          |
 | `sendspin/`                      | Passerelle Sendspin et versions figées de ses dépendances              |
 | `dlna/audiopitx_dlna.py`         | Flux DLNA (Python standard)                                            |
 | `plugins/sdk/audiopitx_plugin.py`| Bibliothèque des plugins                                               |
 | `plugins/*/`                     | Plugins fournis                                                        |
+| `tools/ir/`                      | Bibliothèque de codes infrarouges (`make_codes.py`), tests des protocoles |
 | `docs/img/`                      | Images de la documentation                                             |
 | `TODO.md`                        | Feuille de route                                                       |
 
