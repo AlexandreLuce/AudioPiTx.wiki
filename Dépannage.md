@@ -58,7 +58,7 @@ et le journal.
 | Snapcast : le lecteur ne trouve pas le Pi        | Autre sous-réseau (mDNS non relayé) : donner l'adresse du Pi au lecteur (`snapclient -h IP-du-pi`) ; pare-feu (TCP 1704) |
 | Snapcast : « Serveur arrêté » (ports déjà pris ?) | Un autre snapserver tourne sur le Pi : l'arrêter (`sudo systemctl disable --now snapserver`), ou choisir *Serveur existant*, adresse `127.0.0.1` |
 | Snapcast : « Serveur injoignable »               | Adresse ou port faux, source TCP pas ajoutée au serveur, ou serveur pas redémarré après l'ajout |
-| Snapcast : « Format refusé »                     | La ligne ajoutée au serveur n'a pas le format envoyé (24 bits stéréo, fréquence de la source ; après un changement de fréquence, ou une ligne d'avant la 0.9.5 en 16 bits) : la recopier depuis la zone |
+| Snapcast : « Format refusé »                     | La ligne ajoutée au serveur n'a pas le format envoyé (24 bits stéréo, fréquence de la source ; après un changement de fréquence, ou une ancienne ligne en 16 bits) : la recopier depuis la zone |
 | Snapcast : « Flux absent du serveur »            | Nom du flux différent entre la page et la ligne du serveur |
 | Snapcast : un lecteur décale par rapport aux autres | Lui donner un *retard propre* (ampli, barre de son, Bluetooth) ; en Wi-Fi, augmenter le *retard de lecture* |
 | Snapcast : coupures en Wi-Fi                     | Augmenter le *retard de lecture* (2 s), ou passer au codec Opus (débit plus faible) |

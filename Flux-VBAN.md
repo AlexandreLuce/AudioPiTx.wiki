@@ -13,7 +13,7 @@ Onglet **Flux & réglages**, zone **Flux VBAN** (turquoise) :
 - en direct : paquets par seconde, débit et incidents.
 
 **Appliquer** ne redémarre que le flux VBAN (une fraction de seconde de coupure chez Music Assistant) ; comme
-l'interrupteur Marche / Arrêt, il ne coupe rien d'autre. Depuis la 0.9.5, VBAN est un service à part qui lit le flux
+l'interrupteur Marche / Arrêt, il ne coupe rien d'autre. Depuis le moteur audio 2.0, VBAN est un service à part qui lit le flux
 audio commun du moteur, comme les autres protocoles.
 
 ## Côté Music Assistant

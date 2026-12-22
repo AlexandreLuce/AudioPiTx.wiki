@@ -4,8 +4,12 @@ fonctionne dans tout navigateur récent, ordinateur ou téléphone.
 
 ## Repères communs
 
-- **En-tête** : une pastille par flux (**VBAN**, **Sendspin**, **DLNA**, **Snapcast**), l'état de l'égaliseur et le format
-  transmis ; un clic sur une pastille ouvre la zone correspondante. Bouton ⏻ : éteindre ou redémarrer le Pi.
+- **En-tête**, réservé à l'état des flux : une pastille par flux (**VBAN**, **Sendspin**, **DLNA**, **Snapcast**),
+  puis **Santé** (incidents des flux en service sur la dernière minute : paquets perdus, débordements, recalages ;
+  le détail flux par flux dans son infobulle, un clic ouvre l'onglet *Statut*) et **Connexion** (Wi-Fi et son signal,
+  ou Ethernet ; temps de réponse de la box, mesuré par le Pi toutes les 10 s ; un clic ouvre l'onglet *Système*).
+  Vert : tout va bien ; orange : à surveiller ; rouge : incidents. Un clic sur une pastille de flux ouvre sa zone.
+  Bouton ⏻ : éteindre ou redémarrer le Pi.
 - **Zones repliables** : les zones des onglets *Flux & réglages*, *Plugins* et *Système* sont **réduites au
   départ** ; un clic sur l'en-tête (ou sa flèche) les déplie. Le navigateur retient celles que vous avez dépliées.
 - **Appliquer / Annuler** : chaque zone a son bouton **Appliquer**, actif seulement après une modification ;
@@ -26,6 +30,11 @@ La carte **Niveaux** montre deux vumètres :
 Chacun affiche la crête, le niveau moyen (RMS), la crête maintenue et un **voyant de saturation**. Visez des crêtes
 d'entrée vers **−6 dBFS** ; en sortie, le voyant de saturation ne doit pas s'allumer.
 
+Le voyant **BitPerfect**, en tête de la carte, s'allume quand la sortie du moteur est **identique au bit près** aux
+24 bits de la carte ADC : gain d'entrée à 0 dB, égaliseurs et filtre en bypass (ou absents). Éteint, son infobulle
+dit ce qui recalcule le son. Les flux en 24 bits sans perte (VBAN 24 bits, Snapcast FLAC ou PCM, DLNA WAV ou FLAC,
+Sendspin, écoute) transmettent alors le son de la carte tel quel.
+
 ### Gain d'entrée
 
 Les cartes ADC n'ont pas de réglage de niveau : le bouton **Gain d'entrée** (−24 à +12 dB, par pas de 0,5 dB,
@@ -43,10 +52,13 @@ gain), avec un réglage de volume. Retard : environ 0,25 s jusqu'aux haut-parleu
 Windows avec Edge) ; il augmente de lui-même après une coupure si le réseau est irrégulier. Débit : environ
 4,6 Mbit/s en 96 kHz / 24 bits stéréo (réseau local, pas une connexion lente). Sans auditeur, rien n'est copié.
 
-### Égaliseurs et enregistreur
+### Traitements du son et enregistreur
 
-- **Égaliseur** paramétrique 4 bandes : voir [Égaliseur](Égaliseur).
-- **Égaliseur 10 bandes**, si son plugin est activé : voir [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes).
+Chaque traitement du son est un plugin : sa carte apparaît dans la console tant qu'il est activé. Sans aucun, la
+console le rappelle, avec un lien vers l'onglet *Plugins*.
+- **Égaliseur paramétrique** 4 bandes : voir [Égaliseur](Égaliseur).
+- **Égaliseur 10 bandes** : voir [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes).
+- **Filtre résonant** : voir [Filtre résonant](Plugin-Filtre-résonant).
 - **Enregistreur**, au-dessus des vumètres, si son plugin est en marche : voir [Enregistreur](Plugin-Enregistreur).
 
 ## Statut
@@ -59,6 +71,7 @@ Une rangée par flux :
 - **Sendspin** : connexion à Music Assistant, blocs audio par seconde, signal ;
 - **DLNA** : lecteurs à l'écoute, débit, paquets perdus ;
 - **Snapcast** : lecteurs à l'écoute, écart d'horloge de la carte (ppm) et trames corrigées, incidents ;
+- **Santé des flux** : le même bilan que la pastille *Santé* de l'en-tête (incidents de la dernière minute) ;
 - **Raspberry Pi** : processeur utilisé par le moteur audio et le flux VBAN, température, durée d'émission.
 
 ## Flux & réglages
@@ -77,7 +90,7 @@ mène à ses réglages. Puis une zone par élément, chacune de sa couleur :
 5. **Flux Snapcast** (orange) : serveur, lecteurs (volume, coupure, retard propre), voir [Flux Snapcast](Flux-Snapcast).
 
 **Appliquer la source** redémarre le moteur audio : une à deux secondes de coupure, sur tous les flux, qui
-reprennent seuls. Résolution et canaux sont dans la zone Flux VBAN (depuis la 0.9.5) : les autres flux reçoivent
+reprennent seuls. Résolution et canaux sont dans la zone Flux VBAN (depuis le moteur audio 2.0) : les autres flux reçoivent
 toujours le flux commun en 24 bits stéréo.
 
 ## Plugins

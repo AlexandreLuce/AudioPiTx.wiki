@@ -27,7 +27,12 @@ contrôleur et associe chaque bouton à une fonction.
 | **Bande choisie**               | Quatre pads choisissent la bande ; trois boutons rotatifs règlent alors son gain, sa fréquence ou son Q, un pad son kill |
 | **Bypass, égaliseur à plat**    | Pad : bypass marche / arrêt ; les 4 bandes à 0 dB, sans kill ni bande hors service |
 | **Égaliseur 10 bandes**         | Bouton rotatif : gain de chaque bande (±12 dB) ; pad : bypass, à plat (si son plugin est activé) |
+| **Filtre résonant** (1.2.0)     | Bouton rotatif : fréquence, résonance (0 à 100 %), gain ; pad : bypass, type suivant, pente 24 dB (si son plugin est activé) |
+| **Balayage DJ** (1.2.0)         | Un seul bouton rotatif : au milieu filtre neutre, à gauche passe-bas de 20 kHz à 60 Hz, à droite passe-haut de 20 Hz à 10 kHz ; pris en direct, sans attendre que le bouton rejoigne la valeur |
 | **Enregistreur**                | Pad : démarrer / arrêter, automatique marche / arrêt, nouveau fichier (s'il est installé et en marche) |
+
+Les fonctions de l'égaliseur paramétrique agissent tant que le plugin *Égaliseur paramétrique* est activé (voir
+[Égaliseur](Égaliseur)).
 
 ### Associations par défaut (préréglage AudioPiTx)
 

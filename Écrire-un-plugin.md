@@ -106,7 +106,7 @@ Un serveur `http.server` sur le port `web_port`. Appelez `if not ap.web_guard(se
 - Actions : lire `$RUNTIME_DIRECTORY/cmd`.
 - Flux audio : lire le flux commun `/run/audiopitx/audio` (mémoire partagée, lecture seule), décrit dans
   [`engine/audiobus.h`](https://github.com/AlexandreLuce/AudioPiTx/blob/main/engine/audiobus.h) ; en C, inclure
-  ce fichier. Jusqu'à la 0.9.4, le moteur envoyait des paquets VBAN au port écrit dans `$RUNTIME_DIRECTORY/monitor` :
+  ce fichier. Avant le moteur audio 2.0, l'émetteur envoyait des paquets VBAN au port écrit dans `$RUNTIME_DIRECTORY/monitor` :
   ce mécanisme n'existe plus.
 - Niveaux : `/dev/shm/audiopitx-level`.
 

@@ -38,7 +38,7 @@ page web en Python règle tout. Le reste communique par de petits fichiers en m�
 
 ## Moteur audio
 
-`audiopitx-engine` (version 2.0, ex-émetteur `audiopitx-emitter`) n'envoie rien sur le réseau : il produit le flux
+`audiopitx-engine` (version 2.2, ex-émetteur `audiopitx-emitter`) n'envoie rien sur le réseau : il produit le flux
 commun que tous les protocoles consomment. À l'origine, l'émetteur remplaçait `vban_emitter`
 ([quiniouben/vban](https://github.com/quiniouben/vban)) ; l'envoi VBAN est maintenant le service `audiopitx-vban`.
 - il lit la carte directement en `S32_LE`, sans dsnoop ni conversion, par périodes entières de 256 trames (2,7 ms à
@@ -48,6 +48,16 @@ commun que tous les protocoles consomment. À l'origine, l'émetteur remplaçait
   fondu de 20 ms pour chaque bypass ; en bypass établi (ou 10 bandes absent ou à plat), les échantillons sont
   recopiés tels quels. Les filtres passent par blocs, les deux voies ensemble (le Cortex-A7 du Pi 2 n'exécute pas
   dans le désordre : deux calculs indépendants à la fois l'occupent mieux) ;
+- chaîne : gain d'entrée → égaliseur paramétrique → égaliseur 10 bandes → **filtre résonant** → flux commun. Les
+  trois traitements sont mis en service par leur plugin (`EQ_ON`, `GEQ_ON`, `FLT_ON` du fichier de réglage, écrits
+  par la page web seule d'après le champ `dsp` des plugins activés : `peq`, `geq10`, `filter`) ; hors service, ils
+  ne sont pas calculés ;
+- **filtre résonant** : filtre à variables d'état à intégrateurs trapézoïdaux (même réponse que les filtres du
+  *Audio EQ Cookbook*), un étage en 12 dB, deux en 24 dB (Q de Butterworth à 0 % de résonance) ; fréquence,
+  résonance et gain lissés sur ~10 ms, coefficients recalculés toutes les 32 trames quand un réglage bouge ; type ou
+  pente changés : fondu de 20 ms vers le son d'avant le filtre, changement, puis retour. Stable même balayé très vite ;
+- **BitPerfect** : le moteur compte les trames recalculées ; `bitperfect` à 1 dans le fichier des niveaux quand
+  aucune ne l'a été pendant la dernière publication ;
 - **indicateurs de bande** calculés seulement tant que la page web rafraîchit `/run/audiopitx/bands` ;
 - **réglage en cours** lu dans `/run/audiopitx/eq` (écrit par la page web, mémoire vive), sinon dans
   `/etc/default/audiopitx-eq` (écrit 2 s après le dernier changement) ;
@@ -139,9 +149,9 @@ Utilisée par la page elle-même et par l'[appli Android](Appli-Android). Répon
 
 | Lecture (GET)        | Contenu                                                             |
 |----------------------|---------------------------------------------------------------------|
-| `/api/status`        | État complet : version (`release` : AudioPiTx, `version` : page), moteur et VBAN (`emitter`), flux, Pi |
+| `/api/status`        | État complet : version (`release` : AudioPiTx, `version` : page), moteur et VBAN (`emitter`, dont `bitperfect`), flux, Pi ; `health` (incidents de chaque flux sur 60 s, état `ok`, `warn` ou `bad`) et `network` (lien, signal Wi-Fi, ping de la box) |
 | `/api/config`        | Réglages de la source et du flux VBAN                               |
-| `/api/eq`            | Égaliseurs et gains                                                 |
+| `/api/eq`            | Égaliseurs, filtre et gains (`eq_on`, `geq_on`, `flt_on` : plugin activé, en lecture seule) |
 | `/api/level`         | Niveaux en continu (Server-Sent Events, 20 par seconde)             |
 | `/api/listen`        | Paquets VBAN bruts pour l'écoute, 24 bits stéréo (`?bits=16` : 16 bits) |
 | `/api/console`       | Cartes de plugins affichées dans la console (Enregistreur)         |

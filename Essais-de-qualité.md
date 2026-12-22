@@ -8,7 +8,7 @@ bilan publié est celui de la [carte WM8782](Bilan-WM8782).
 
 | Élément                 | Détail                                                                                     |
 |-------------------------|--------------------------------------------------------------------------------------------|
-| AudioPiTx               | 0.9.1 ou plus : émetteur 1.13 (voies remises en ordre, voir plus bas), plugin Analyse audio 1.1.0 |
+| AudioPiTx               | émetteur 1.13 ou plus (voies remises en ordre, voir plus bas), plugin Analyse audio 1.1.0 |
 | Source                  | Un lecteur CD avec une sortie ligne (2 V à 0 dBFS en général), et un câble RCA court        |
 | Disque de test          | Un CD-R gravé à partir des fichiers de test, ou une clé USB avec le MP3                     |
 | Pour le bilan complet   | Un PC avec Python 3 et `numpy` (`scipy`, `soundfile` et `matplotlib` pour l'analyse)        |

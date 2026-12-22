@@ -44,7 +44,7 @@ source = tcp://0.0.0.0:4953?name=AudioPiTx&mode=server&sampleformat=96000:24:2
 Redémarrez ensuite le serveur (`sudo systemctl restart snapserver`) : le flux **AudioPiTx** apparaît dans les
 applis Snapcast. Le format (`sampleformat`) est toujours 24 bits stéréo, à la fréquence de la source : si le serveur en attend un
 autre, l'envoi est suspendu et la zone indique la ligne à corriger. Après un changement de fréquence, recopiez la
-ligne (de même pour une ligne en 16 bits écrite avant la 0.9.5).
+ligne (de même pour une ligne en 16 bits écrite avant le moteur audio 2.0).
 
 Si le serveur a son API de contrôle sur le port habituel (1705), la zone liste aussi ses lecteurs qui jouent le flux,
 avec leur volume et leur retard propre.
@@ -82,8 +82,15 @@ pas à ce dossier.
 
 - **Son sans perte** : le son est celui du flux audio commun du moteur, égalisé, en 24 bits (quels que soient la
   résolution et les canaux choisis pour VBAN). Vérifié au bit près entre l'entrée du Pi et la sortie d'un lecteur,
-  en serveur intégré comme en envoi vers un serveur existant ; de nouveau avec le moteur audio de la 0.9.5 (Pi 3
+  en serveur intégré comme en envoi vers un serveur existant ; de nouveau avec le moteur audio 2.0 (Pi 3
   serveur, lecteur sur le Pi 2 : 30 s identiques, sans trame perdue ni doublée).
+- **Multipièce** (essai de la 0.9.2) : Pi 3 en serveur intégré (FLAC, 96 kHz / 24 bits, tampon 1 s), musique du
+  disque de test, deux lecteurs **Volumio** (snapclient 0.26, l'un sur une carte son USB, l'autre sur une JustBoom
+  Digi) pendant 9 min : aucun recalage chez les lecteurs, aucun message d'erreur, un seul débordement côté serveur.
+  96 % des blocs de 10 ms joués sont identiques au bit près à l'entrée du Pi ; le reste tombe aux endroits où le
+  lecteur retire ou double une trame pour suivre l'horloge de la carte (environ une trame par seconde, 17 ppm).
+  Après un redémarrage du service, les deux lecteurs sont revenus seuls. Charge du Pi 3 : moteur 8 %, service
+  Snapcast 15,6 % d'un cœur.
 - **Horloges** : la carte ADC et le Pi n'ont pas exactement la même horloge. Le Pi mesure l'écart, d'après l'heure
   de capture de chaque bloc donnée par le moteur (quelques ppm,
   affiché dans l'onglet *Statut*) et le compense en retirant ou en doublant de loin en loin une trame, là où le
@@ -97,7 +104,7 @@ pas à ce dossier.
 - **Débit** vers chaque lecteur, en 96 kHz / 24 bits : 6,1 Mbit/s en PCM (Snapcast range chaque échantillon de
   24 bits sur 4 octets) ; nettement moins en FLAC, selon la musique ; bien moins encore en Opus.
 - **Charge** sur un Pi 2, en 96 kHz / 24 bits avec un lecteur, en pourcentage d'un cœur : serveur 18 % (FLAC) ou
-  9 % (PCM), passerelle 11 % (mesures de la 0.9.4, avant le moteur audio). Sans lecteur : moins de 2 %. Détail : [Mesures](Mesures).
+  9 % (PCM), passerelle 11 % (mesures avec l'émetteur 1.14, avant le moteur audio). Sans lecteur : moins de 2 %. Détail : [Mesures](Mesures).
 - **Ports** du serveur intégré : 1704 (son vers les lecteurs), 1705 (contrôle JSON-RPC), 1780 (Snapweb et contrôle
   HTTP). Ils se changent dans `/etc/default/audiopitx-snapcast`.
 

@@ -10,7 +10,6 @@
 
 **Utiliser**
 - [Page web](Page-web)
-- [Égaliseur](Égaliseur)
 - [Wi-Fi](WiFi)
 - [Sauvegarde et entretien](Sauvegarde-et-entretien)
 - [Sécurité](Sécurité)
@@ -27,7 +26,9 @@
 - [Alerte de signal](Plugin-Alerte-de-signal)
 - [Enregistreur](Plugin-Enregistreur)
 - [Analyse audio](Plugin-Analyse-audio)
+- [Égaliseur paramétrique](Égaliseur)
 - [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes)
+- [Filtre résonant](Plugin-Filtre-résonant)
 - [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI)
 - [Télécommande infrarouge](Plugin-Télécommande-infrarouge)
 - [Discord](Plugin-Discord)

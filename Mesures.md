@@ -29,9 +29,24 @@ de bande) :
 
 Le reste du moteur audio (capture, flux commun) ajoute environ 6 %.
 
-**Moteur audio** (0.9.5), Pi 2, 96 kHz / 24 bits, égaliseur en bypass, 60 s par mesure :
+**Filtre résonant**, moteur audio 2.2 complet sur un Pi 2, 96 kHz / 24 bits, 30 s par mesure, sans page ouverte :
 
-| Configuration                          | Émetteur 1.14 (0.9.4)            | Moteur audio 2.0 (0.9.5)                     |
+| Configuration                                   | Moteur audio |
+|-------------------------------------------------|--------------|
+| Tout en bypass (au bit près)                    | 6,9 %        |
+| Paramétrique réglé                              | 8,4 %        |
+| Paramétrique + filtre 12 dB / 24 dB             | 9,5 % / 10,2 % |
+| Filtre seul, 12 dB / 24 dB                      | 9,5 % / 10,2 % |
+
+Coefficients du filtre recalculés toutes les 32 trames, et seulement quand un réglage bouge : un filtre immobile ne
+coûte que son calcul. Plugin *Égaliseur paramétrique* désactivé : ses filtres ne sont plus calculés du tout.
+
+**Snapcast multipièce** (0.9.2), Pi 3 serveur intégré (FLAC, 96 kHz / 24 bits), deux lecteurs Volumio, DLNA en service,
+9 min : moteur audio 8,0 %, service Snapcast (passerelle et serveur) 15,6 %, DLNA 1,4 %, page web 4,3 %.
+
+**Moteur audio 2.0**, Pi 2, 96 kHz / 24 bits, égaliseur en bypass, 60 s par mesure :
+
+| Configuration                          | Émetteur 1.14                    | Moteur audio 2.0                             |
 |----------------------------------------|----------------------------------|----------------------------------------------|
 | VBAN seul                              | 16,4 %                           | 19,2 % (moteur 15,1 %, VBAN 4,1 %)           |
 | VBAN + un lecteur Snapcast (hors snapserver) | 33,6 % (émetteur 22,9 %, passerelle 10,7 %) | 29 % (moteur 16 %, VBAN 5 %, passerelle 8 %) |
@@ -39,12 +54,12 @@ Le reste du moteur audio (capture, flux commun) ajoute environ 6 %.
 Le flux VBAN, maintenant un service à part, coûte surtout ses réveils (375 par seconde) ; en échange, un lecteur de
 plus (Snapcast, DLNA, écoute, plugin) ne coûte plus rien au moteur, et chacun lit le flux commun par blocs.
 
-Les ajouts de la 0.9.1 ne coûtent rien de mesurable (Pi 3, 2 min par mesure, même configuration) :
+Les ajouts de l'émetteur 1.13 ne coûtent rien de mesurable (Pi 3, 2 min par mesure, même configuration) :
 - **émetteur 1.13** (remise en ordre des voies) : 8,8 et 9,2 % d'un cœur, contre 8,8 % pour la 1.12 ;
 - **Analyse audio 1.1.0** : 9,7 % page fermée et 20,5 % page ouverte, contre 9,8 et 19,9 % pour la 1.0.1, sur le
   même disque de test.
 
-**Snapcast** (0.9.4), Pi 2, 96 kHz / 24 bits, serveur intégré, un lecteur sur le Pi 3, 40 s par mesure :
+**Snapcast** (émetteur 1.14), Pi 2, 96 kHz / 24 bits, serveur intégré, un lecteur sur le Pi 3, 40 s par mesure :
 
 | Processus                         | Un lecteur à l'écoute | Aucun lecteur |
 |-----------------------------------|-----------------------|---------------|

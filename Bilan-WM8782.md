@@ -16,7 +16,7 @@ plugin [Analyse audio](Plugin-Analyse-audio) (1.1.0).
 |---------------------|-------------------------------------------------------------------------------------------|
 | Pi et carte         | Raspberry Pi 3 modèle B, carte WM8782 à quartz (maître), alimentée par le Pi, Wi-Fi seul   |
 | Format              | 96 kHz / 24 bits, stéréo                                                                   |
-| AudioPiTx           | 0.9.0 (émetteur 1.12), gain d'entrée 0 dB, égaliseur et égaliseur 10 bandes en **bypass** : flux transmis au bit près |
+| AudioPiTx           | émetteur 1.12, gain d'entrée 0 dB, égaliseur et égaliseur 10 bandes en **bypass** : flux transmis au bit près |
 | Source              | Lecteur CD Yamaha CD-S300, sortie ligne (2 V à 0 dBFS selon le constructeur)               |
 | Préampli            | Rotel, entre le lecteur et la carte : il règle le niveau, la carte n'ayant pas de potentiomètre ; câbles RCA |
 | Signaux             | CD-R de 32 plages (44,1 kHz / 16 bits) : silence, sinus de 1 kHz de −70 à −1 dBFS, une seule voie, bruit rose, 14 fréquences de 20 Hz à 19 kHz, intermodulation, opposition de phase |

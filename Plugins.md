@@ -11,8 +11,10 @@ l'égaliseur) ou les niveaux de l'émetteur, et en fait ce qu'il veut : enregist
 | [Alerte de signal](Plugin-Alerte-de-signal) | Appeler une adresse web quand le son arrive et quand il s'arrête : allumer un ampli, lancer une scène Home Assistant, notification | – |
 | [Enregistreur](Plugin-Enregistreur) | Enregistrer l'entrée en FLAC ou WAV, sur la carte SD ou une clé USB, à la demande ou dès que le son arrive | port 8940 |
 | [Analyse audio](Plugin-Analyse-audio) | Mesurer la chaîne d'entrée : niveaux, rapport signal/bruit, spectre, ronflement, diaphonie | port 8941 |
+| [Égaliseur paramétrique](Égaliseur) | L'égaliseur 4 bandes de la console (kill, bypass, gain général) ; installé tout seul lors d'une mise à jour depuis une version où l'égaliseur faisait partie de la console | – |
 | [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) | Ajouter un égaliseur graphique à la console | – |
-| [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) | Régler l'égaliseur et piloter l'enregistreur avec un contrôleur MIDI USB (Akai MPK mini…) | port 8942 |
+| [Filtre résonant](Plugin-Filtre-résonant) | Ajouter à la console un filtre passe-bas, passe-haut ou passe-bande, 12 ou 24 dB, résonance réglable | – |
+| [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) | Régler les égaliseurs et le filtre (balayage « DJ »), piloter l'enregistreur avec un contrôleur MIDI USB (Akai MPK mini…) | port 8942 |
 | [Télécommande infrarouge](Plugin-Télécommande-infrarouge) | Piloter l'ampli et le lecteur CD par une LED infrarouge : allumage quand le son arrive, extinction après un silence, codes de 14 marques, Home Assistant | port 8943 |
 | [Discord](Plugin-Discord) | Diffuser l'entrée dans un salon vocal Discord | – |
 

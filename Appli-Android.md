@@ -9,17 +9,20 @@ Android 8.0 ou plus récent. Télécharger l'APK de la
 l'ouvrir (autoriser l'installation d'applications inconnues pour le navigateur ou le gestionnaire de fichiers).
 Installation hors Play Store ; chaque version s'installe par-dessus la précédente en gardant la liste des serveurs.
 
-Les Pi doivent avoir AudioPiTx 0.9.0 ou plus récent.
+Les Pi doivent avoir AudioPiTx 0.9.2 ou plus récent.
 
 ## Ce qu'elle fait
 
 - **Accueil** : tous les émetteurs et leur état en direct ; flux VBAN en marche ou à l'arrêt sans ouvrir le
   serveur. Recherche automatique sur le Wi-Fi du téléphone, ou ajout par adresse.
-- **Direct** : vumètres, **écoute** du flux sur le téléphone (continue écran verrouillé), marche et arrêt de
-  l'émetteur, carte de l'**Enregistreur** si son plugin est en marche.
-- **Égaliseur** : gain d'entrée, courbe et bandes réglables au doigt, kill, gain général, bypass ; égaliseur
-  10 bandes si son plugin est activé.
-- **Flux** : VBAN, Sendspin (appairage), DLNA (lecture, arrêt et volume des lecteurs).
+- **Direct** : vumètres et voyant **BitPerfect**, **écoute** du flux sur le téléphone (continue écran verrouillé),
+  marche et arrêt de l'émetteur, **santé des flux** et qualité de la connexion du Pi (signal Wi-Fi, temps de réponse
+  de la box), carte de l'**Enregistreur** si son plugin est en marche.
+- **Égaliseur** : gain d'entrée ; égaliseur paramétrique (courbe et bandes réglables au doigt, kill, gain général,
+  bypass), égaliseur 10 bandes et **filtre résonant** (type, pente, courbe, fréquence, résonance, gain), chacun si
+  son plugin est activé.
+- **Flux** : VBAN, Sendspin (appairage), DLNA (lecture, arrêt et volume des lecteurs), **Snapcast** (réglages ;
+  volume, coupure et retard propre de chaque lecteur).
 - **Système** : température, mémoire, carte SD, plugins (marche, actions, lien vers leur page), journal,
   redémarrage et extinction.
 

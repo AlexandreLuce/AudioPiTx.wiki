@@ -25,7 +25,7 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 | Monter et installer votre premier émetteur     | **[Démarrage rapide](Démarrage-rapide)** : du carton au premier son, pas à pas |
 | Écouter dans Music Assistant                   | [Flux VBAN](Flux-VBAN) ou [Flux Sendspin](Flux-Sendspin)              |
 | Écouter sans Music Assistant                   | [Flux DLNA](Flux-DLNA), [Flux Snapcast](Flux-Snapcast) (plusieurs pièces synchronisées), ou l'écoute dans le navigateur ([Page web](Page-web)) |
-| Régler le son                                  | [Page web](Page-web) (gain d'entrée, vumètres) et [Égaliseur](Égaliseur) |
+| Régler le son                                  | [Page web](Page-web) (gain d'entrée, vumètres), [Égaliseur](Égaliseur), [Filtre résonant](Plugin-Filtre-résonant) |
 | Ajouter une fonction (enregistrer, mesurer…)   | [Plugins](Plugins)                                                    |
 | Résoudre un problème                           | [Dépannage](Dépannage)                                                |
 | Comprendre un terme (I2S, dBFS, VBAN…)         | [Glossaire](Glossaire)                                                |
@@ -36,8 +36,9 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 - **Quatre flux réseau, utilisables ensemble** : VBAN et Sendspin pour Music Assistant, DLNA pour les lecteurs du
   réseau (PC Windows, Volumio, amplis et TV), Snapcast pour jouer au même instant dans plusieurs pièces.
 - **Haute résolution** : jusqu'à 96 kHz / 24 bits stéréo, transmis sans conversion.
-- **Réglage du son** : gain d'entrée, égaliseur paramétrique 4 bandes, égaliseur graphique 10 bandes (plugin),
-  vumètres, appliqués en direct et sans clic.
+- **Réglage du son** : gain d'entrée, vumètres et, en plugins, égaliseur paramétrique 4 bandes, égaliseur graphique
+  10 bandes et filtre résonant, appliqués en direct et sans clic. Un voyant **BitPerfect** dit quand rien ne touche
+  au son.
 - **Page web** (sur le Pi, port 80) : tout se règle depuis un navigateur, y compris l'**écoute du flux**.
 - **Appli Android** [Companion](Appli-Android) : pilote tous les émetteurs depuis un téléphone.
 - **Wi-Fi** géré depuis la page, avec un **point d'accès de secours** si le Pi perd son réseau.
@@ -52,14 +53,15 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 [Branchement infrarouge](Branchement-infrarouge) ·
 [Installation et mise à jour](Installation-et-mise-à-jour)
 
-**Utiliser** : [Page web](Page-web) · [Égaliseur](Égaliseur) · [Wi-Fi](WiFi) ·
+**Utiliser** : [Page web](Page-web) · [Wi-Fi](WiFi) ·
 [Sauvegarde et entretien](Sauvegarde-et-entretien) · [Sécurité](Sécurité) · [Appli Android](Appli-Android)
 
 **Flux** : [Flux VBAN](Flux-VBAN) · [Flux Sendspin](Flux-Sendspin) · [Flux DLNA](Flux-DLNA) · [Flux Snapcast](Flux-Snapcast)
 
 **Plugins** : [Plugins](Plugins) · [Alerte de signal](Plugin-Alerte-de-signal) ·
 [Enregistreur](Plugin-Enregistreur) · [Analyse audio](Plugin-Analyse-audio) ·
-[Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) · [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) ·
+[Égaliseur paramétrique](Égaliseur) · [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) ·
+[Filtre résonant](Plugin-Filtre-résonant) · [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) ·
 [Télécommande infrarouge](Plugin-Télécommande-infrarouge) · [Discord](Plugin-Discord) · [Écrire un plugin](Écrire-un-plugin)
 
 **Aide et projet** : [Dépannage](Dépannage) · [Questions fréquentes](Questions-fréquentes) ·

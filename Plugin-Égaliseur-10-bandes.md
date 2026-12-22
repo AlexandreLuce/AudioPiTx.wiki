@@ -16,8 +16,8 @@ Installer le plugin puis l'**activer** (onglet *Plugins*) : l'égaliseur appara�
 
 ## Avec l'égaliseur paramétrique
 
-Il agit **après** l'égaliseur paramétrique, et chacun a son bypass : les deux marchent ensemble ou séparément.
-La pastille de l'en-tête de la page dit lequel agit sur le son.
+Il agit **après** l'égaliseur paramétrique (s'il est installé), et chacun a son bypass : les deux marchent ensemble
+ou séparément. Le pied de la console dit lequel agit sur le son.
 
 ## Désactiver, désinstaller
 

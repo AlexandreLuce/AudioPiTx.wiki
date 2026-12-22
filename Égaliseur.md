@@ -1,7 +1,20 @@
 **En bref** : quatre bandes paramétriques (gain, fréquence, largeur), chacune avec un **Kill**, un interrupteur
 **ON/BYP** et un **indicateur de niveau**, plus un gain général et un **bypass** au bit près. Réglages en direct,
-sans clic, enregistrés automatiquement. Un égaliseur graphique 10 bandes peut s'y ajouter
-([plugin](Plugin-Égaliseur-10-bandes)).
+sans clic, enregistrés automatiquement. Depuis la 0.9.2, c'est un **plugin**, *Égaliseur paramétrique* ; un
+[égaliseur graphique 10 bandes](Plugin-Égaliseur-10-bandes) et un [filtre résonant](Plugin-Filtre-résonant) peuvent
+s'y ajouter, eux aussi en plugins.
+
+## Installer, désactiver, désinstaller
+
+- **Installation neuve** : la console ne montre que les vumètres et le gain d'entrée. Ajouter le plugin
+  *Égaliseur paramétrique* depuis l'onglet *Plugins*, puis l'**activer** : la carte **Égaliseur paramétrique**
+  apparaît dans la **Console**.
+- **Mise à jour** depuis une version où l'égaliseur faisait partie de la console : le plugin est
+  installé et activé tout seul au premier démarrage de la page, **réglages conservés** : rien ne change pour le son.
+- **Désactiver** le plugin retire l'égaliseur et le gain général du son et de la console, en gardant leurs réglages ;
+  le moteur ne le calcule plus. Le **désinstaller** remet bandes et gain général à zéro.
+- La carte du plugin (onglet *Plugins*) montre les bandes en service et le gain de sortie, avec deux boutons :
+  **Bypass** et **Remise à zéro**.
 
 ## Les bandes
 
@@ -32,8 +45,9 @@ l'autre ne fait pas de clic : la bande repasse par 0 dB.
   sa fréquence ; en plateau, tout ce que couvre le plateau). Il montre ce qu'un réglage change vraiment : une bande
   coupée voit son indicateur tomber. Calculé seulement tant qu'une page l'affiche.
 - **Bypass** : le son passe sans égaliseur paramétrique ni gain général (le gain d'entrée reste appliqué), avec un
-  fondu de 20 ms. Identique au bit près à ce que fournit la carte si le gain d'entrée est à 0 dB et si l'égaliseur
-  10 bandes est absent, à plat ou lui aussi en bypass.
+  fondu de 20 ms. Identique au bit près à ce que fournit la carte (voyant **BitPerfect** allumé) si le gain d'entrée
+  est à 0 dB, si l'égaliseur 10 bandes est absent, à plat ou lui aussi en bypass, et le filtre résonant absent ou en
+  bypass.
 - **Remise à zéro** : bandes et gain général à 0 dB, kill et bypass des bandes relâchés (fréquences, largeurs et
   formes conservées).
 
