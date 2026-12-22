@@ -15,6 +15,7 @@ et le journal.
 | Vumètre au plancher, pas d'erreur                | DOUT mal branché (GPIO20, broche 38), ou pas de signal de la source |
 | Son trop rapide, trop lent ou haché              | Carte à quartz : fréquence de la page différente de celle du cavalier |
 | Bruit fort, son « numérique »                    | Format I2S / *left-justified* mal réglé sur la carte    |
+| Gauche et droite inversées                       | Câble RCA croisé. Ou, avec un émetteur antérieur à 1.13 : trame I2S prise avec un échantillon de décalage par le Pi (une fois sur 27 démarrages environ) ; redémarrer l'émetteur, ou mettre AudioPiTx à jour : l'émetteur 1.13 le corrige seul (« Trame I2S décalée… corrigée » dans le journal) |
 
 ## Son et niveaux
 

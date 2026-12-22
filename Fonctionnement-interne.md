@@ -45,6 +45,12 @@ paquets identiques (en-tête VBAN, 239 trames par paquet en 24 bits stéréo, 25
 - **envoi VBAN sans attente** : si le réseau est saturé, le paquet est abandonné et compté au lieu de bloquer
   l'émetteur ; flux VBAN arrêté (`VBAN_ENABLED=0`, ou en direct par `/run/audiopitx/vban`) : les copies locales
   continuent ;
+- **trame I2S décalée** : le contrôleur I2S du Pi, esclave, peut ranger les échantillons en commençant par celui de
+  droite (voies inversées, droite en avance d'un échantillon). L'émetteur le reconnaît sur le signal : corrélation
+  des dérivées des deux voies aux décalages −1 à 2, par fenêtres de 0,5 s ; 10 fenêtres concordantes sur 30 s
+  changent l'état. Il remet alors les voies en ordre avant tout traitement (fondu de 20 ms). Une réouverture de la
+  capture repart sans correction. Champs `lr_fix` et `lr_switches` du fichier des niveaux ; essai :
+  `AUDIOPITX_TEST_SLIP=1` dans l'environnement du service simule le décalage ;
 - **niveaux** et compteurs publiés 20 fois par seconde dans `/dev/shm/audiopitx-level` ;
 - priorité temps réel modérée (`SCHED_FIFO` 20).
 
@@ -137,7 +143,7 @@ Pour le détail des champs, le code fait référence :
 |----------------------------------|------------------------------------------------------------------------|
 | `install.sh`                     | Installation complète, mise à jour et migration depuis vban-pi         |
 | `emitter/audiopitx_emitter.c`    | Émetteur                                                               |
-| `emitter/test_dsp.c`             | Tests des égaliseurs (bandes, kill, bypass, 10 bandes, transitions, indicateurs) |
+| `emitter/test_dsp.c`             | Tests des égaliseurs (bandes, kill, bypass, 10 bandes, transitions, indicateurs) et de la remise en ordre de la trame I2S |
 | `i2s-adc-slave.dts`              | Overlay I2S                                                            |
 | `audiopitx-*.conf`               | Réglages par défaut, copiés dans `/etc/default/`                       |
 | `audiopitx-*.service`            | Services systemd                                                       |

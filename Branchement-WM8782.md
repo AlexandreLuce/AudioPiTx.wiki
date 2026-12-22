@@ -71,7 +71,9 @@ du cavalier**. Sinon le son est trop rapide, trop lent ou haché.
   sortie (BCK, LRCK, DOUT) sont alors en 3,3 V, puisque la partie numérique de la WM8782 fonctionne entre 2,7 et
   3,6 V. **N'envoyez jamais du 5 V sur un GPIO du Pi.**
 - **Fils courts** (moins de 15 cm) : à 96 kHz, BCK tourne à environ 6 MHz.
-- **Entrée** au niveau **ligne** seulement (voir [Matériel](Matériel#la-source-audio)).
+- **Entrée** au niveau **ligne** seulement (voir [Matériel](Matériel#la-source-audio)). Mesuré : le 0 dBFS d'un lecteur
+  CD (2 V eff.) arrive à −2,5 dBFS, donc pas de saturation, et le gain d'entrée peut rester à 0 dB
+  ([Bilan WM8782](Bilan-WM8782)).
 
 ## Vérifier
 

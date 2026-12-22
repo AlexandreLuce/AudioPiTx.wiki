@@ -38,7 +38,7 @@ automatiquement les deux types de carte ci-dessous : rien à régler dans la pag
 | Branchement          | [Branchement WM8782](Branchement-WM8782)       | [Branchement PCM1802](Branchement-PCM1802)       |
 
 Dans le doute : **WM8782 avec quartz**. La PCM1802 est très répandue et bon marché, et fonctionne bien, mais
-demande un peu plus de préparation.
+demande un peu plus de préparation. Performances mesurées de la WM8782 : [Bilan WM8782](Bilan-WM8782).
 
 > D'autres cartes ADC I2S *maîtres* (qui produisent leurs horloges) devraient fonctionner de la même façon que la
 > WM8782 : l'overlay utilise un pilote générique. Si vous en essayez une, dites-le dans [Participer](Participer).

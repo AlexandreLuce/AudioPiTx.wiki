@@ -1,6 +1,7 @@
 **En bref** : les chiffres mesurés sur les Pi de test (un Pi 2 avec PCM1802, un Pi 3 avec WM8782) : charge du
-processeur, retards, écritures sur la carte SD, premiers essais des cartes ADC. Les mesures audio complètes des deux
-cartes sont les chantiers 2 et 3 de la [feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md).
+processeur, retards, écritures sur la carte SD, performances audio des cartes ADC. Le bilan complet de la WM8782 est
+fait ([Bilan WM8782](Bilan-WM8782)) ; celui de la PCM1802 est le chantier 2 de la
+[feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md).
 
 ## Processeur
 
@@ -8,11 +9,11 @@ cartes sont les chantiers 2 et 3 de la [feuille de route](https://github.com/Ale
 
 | Élément                                          | Pi 2                  | Pi 3            |
 |--------------------------------------------------|-----------------------|-----------------|
-| Émetteur, égaliseur paramétrique compris         | ≈ 15 %                |                 |
+| Émetteur, égaliseur paramétrique compris         | ≈ 15 %                | 9 % (en bypass) |
 | Ancienne chaîne (`vban_emitter` + `arecord`)     | 2 cœurs à 100 %       |                 |
 | Écoute dans le navigateur (page web, Python)     | ≈ 15 %                |                 |
 | Enregistreur WAV / FLAC (niveau 5)               | 17 % / 33 %           |                 |
-| Analyse audio, page fermée / ouverte             | 18 % / 39 %           | 9 % / 18 %      |
+| Analyse audio, page fermée / ouverte             | 18 % / 39 %           | 10 % / 20 %     |
 | Discord en diffusion / hors du salon             | ≈ 45 % / 2 %          |                 |
 | Surface de contrôle MIDI                         | négligeable           |                 |
 
@@ -26,6 +27,14 @@ de bande) :
 | + 10 bandes réglées              | 15,9 % / 26,5 %  |
 
 Le reste de l'émetteur (capture, paquets) ajoute environ 7 %.
+
+Les ajouts de la 0.9.1 ne coûtent rien de mesurable (Pi 3, 2 min par mesure, même configuration) :
+- **émetteur 1.13** (remise en ordre des voies) : 8,8 et 9,2 % d'un cœur, contre 8,8 % pour la 1.12 ;
+- **Analyse audio 1.1.0** : 9,7 % page fermée et 20,5 % page ouverte, contre 9,8 et 19,9 % pour la 1.0.1, sur le
+  même disque de test.
+
+Avec tous les services en marche (émetteur, DLNA, page web, Wi-Fi, égaliseur 10 bandes, MIDI, Enregistreur), le
+Pi 3 est occupé à environ 10 % au total ; 0 débordement ALSA.
 
 ## Retards
 
@@ -64,7 +73,23 @@ fréquence (chantier 2).
 
 ## Carte WM8782
 
-Mesures prévues au chantier 3, avec les mêmes signaux de test que la PCM1802, pour comparer les deux cartes.
+Raspberry Pi 3, 96 kHz / 24 bits, lecteur CD Yamaha CD-S300 et disque de signaux de test. Tableau complet et
+figures : [Bilan WM8782](Bilan-WM8782) ; disque de test, mise en œuvre et méthode : [Essais de qualité](Essais-de-qualité).
+
+| Mesure                                   | Résultat (chaîne complète, lecteur compris)          |
+|------------------------------------------|------------------------------------------------------|
+| Bruit de fond, 20 Hz – 20 kHz            | −84,8 dBFS RMS (−88,0 dBFS pondéré A)                |
+| Dynamique (sinus pleine échelle / bruit) | 81,8 dB (85,0 dB A)                                  |
+| THD à 1 kHz, −6 dBFS                     | −90,5 dB                                             |
+| THD+N à 1 kHz, −1 dBFS                   | −77,6 dB (limitée par le bruit)                      |
+| Réponse 20 Hz – 19 kHz                   | −0,7 à +0,0 dB (±0,04 dB de 125 Hz à 8 kHz)          |
+| Diaphonie à 1 kHz                        | −88 / −91 dB                                         |
+| Niveau d'entrée                          | 0 dBFS d'un lecteur CD (2 V) → −2,5 dBFS : pas de saturation |
+| Ronflement                               | 50 Hz −92,7 dBFS, 100 Hz −91,4 dBFS                  |
+| Horloge de la carte                      | 95 999,53 Hz (−4,9 ppm)                              |
+
+Le bilan a montré que le Pi peut prendre la trame I2S avec un échantillon de décalage (voies inversées) : l'émetteur
+1.13 le corrige seul.
 
 ## Vos mesures
 
