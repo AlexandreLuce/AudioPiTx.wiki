@@ -20,7 +20,7 @@ Les Pi doivent avoir AudioPiTx 0.9.2 ou plus récent.
   de la box), carte de l'**Enregistreur** si son plugin est en marche.
 - **Égaliseur** : gain d'entrée ; égaliseur paramétrique (courbe et bandes réglables au doigt, kill, gain général,
   bypass), égaliseur 10 bandes et **filtre résonant** (type, pente, courbe, fréquence, résonance, gain), chacun si
-  son plugin est activé.
+  son plugin est activé, avec ses **3 préréglages** et « Rec » (une ligne en haut de la carte ; plugins 1.1.0 ou plus).
 - **Flux** : VBAN, Sendspin (appairage), DLNA (lecture, arrêt et volume des lecteurs), **Snapcast** (réglages ;
   volume, coupure et retard propre de chaque lecteur).
 - **Système** : température, mémoire, carte SD, plugins (marche, actions, lien vers leur page), journal,

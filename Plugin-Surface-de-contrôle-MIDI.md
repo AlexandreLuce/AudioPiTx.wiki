@@ -25,11 +25,12 @@ contrôleur et associe chaque bouton à une fonction.
 | **Gain d'entrée, gain général** | Bouton rotatif : −24 à +12 dB par pas de 0,5 dB                             |
 | **Bandes 1 à 4**                | Bouton rotatif : gain (±12 dB), fréquence (bornes de la bande, échelle logarithmique), largeur Q ; pad : kill, hors service |
 | **Bande choisie**               | Quatre pads choisissent la bande ; trois boutons rotatifs règlent alors son gain, sa fréquence ou son Q, un pad son kill |
-| **Bypass, égaliseur à plat**    | Pad : bypass marche / arrêt ; les 4 bandes à 0 dB, sans kill ni bande hors service |
-| **Égaliseur 10 bandes**         | Bouton rotatif : gain de chaque bande (±12 dB) ; pad : bypass, à plat (si son plugin est activé) |
-| **Filtre résonant** (1.2.0)     | Bouton rotatif : fréquence, résonance (0 à 100 %), gain ; pad : bypass, type suivant, pente 24 dB (si son plugin est activé) |
+| **Bypass, égaliseur à plat**    | Pad : bypass marche / arrêt ; les 4 bandes à 0 dB, sans kill ni bande hors service ; préréglages 1 à 3 et Rec (1.4.0, plugin 1.1.0 ou plus) |
+| **Égaliseur 10 bandes**         | Bouton rotatif : gain de chaque bande (±12 dB) ; pad : bypass, à plat, préréglages 1 à 3 et Rec (1.4.0) (si son plugin est activé) |
+| **Filtre résonant** (1.2.0)     | Bouton rotatif : fréquence, résonance (0 à 100 %), gain ; pad : bypass, type suivant, pente 24 dB, préréglages 1 à 3 et Rec (1.4.0) (si son plugin est activé) |
 | **Balayage DJ** (1.2.0)         | Un seul bouton rotatif : au milieu filtre neutre, à gauche passe-bas de 20 kHz à 60 Hz, à droite passe-haut de 20 Hz à 10 kHz ; pris en direct, sans attendre que le bouton rejoigne la valeur |
 | **Écho et réverbération** (1.3.0) | Bouton rotatif : niveau, temps, répétitions, tonalité de l'écho ; niveau, taille, durée, amortissement, pré-délai de la réverbération ; pad : bypass, ping-pong, tap tempo, préréglages 1 à 5, Rec (puis un préréglage : l'enregistrer) (si son plugin est activé) |
+| **Rec des préréglages** (1.4.0) | Chaque traitement a son Rec : Rec puis un pad de préréglage du même traitement enregistre (8 s pour choisir) ; un seul Rec armé à la fois |
 | **Enregistreur**                | Pad : démarrer / arrêter, automatique marche / arrêt, nouveau fichier (s'il est installé et en marche) |
 
 Les fonctions de l'égaliseur paramétrique agissent tant que le plugin *Égaliseur paramétrique* est activé (voir
