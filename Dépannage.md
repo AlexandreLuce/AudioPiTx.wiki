@@ -58,7 +58,7 @@ et le journal.
 | Snapcast : le lecteur ne trouve pas le Pi        | Autre sous-réseau (mDNS non relayé) : donner l'adresse du Pi au lecteur (`snapclient -h IP-du-pi`) ; pare-feu (TCP 1704) |
 | Snapcast : « Serveur arrêté » (ports déjà pris ?) | Un autre snapserver tourne sur le Pi : l'arrêter (`sudo systemctl disable --now snapserver`), ou choisir *Serveur existant*, adresse `127.0.0.1` |
 | Snapcast : « Serveur injoignable »               | Adresse ou port faux, source TCP pas ajoutée au serveur, ou serveur pas redémarré après l'ajout |
-| Snapcast : « Format refusé »                     | La ligne ajoutée au serveur n'a pas le format de la source (après un changement de format) : la recopier depuis la zone |
+| Snapcast : « Format refusé »                     | La ligne ajoutée au serveur n'a pas le format envoyé (24 bits stéréo, fréquence de la source ; après un changement de fréquence, ou une ligne d'avant la 0.9.5 en 16 bits) : la recopier depuis la zone |
 | Snapcast : « Flux absent du serveur »            | Nom du flux différent entre la page et la ligne du serveur |
 | Snapcast : un lecteur décale par rapport aux autres | Lui donner un *retard propre* (ampli, barre de son, Bluetooth) ; en Wi-Fi, augmenter le *retard de lecture* |
 | Snapcast : coupures en Wi-Fi                     | Augmenter le *retard de lecture* (2 s), ou passer au codec Opus (débit plus faible) |
@@ -96,13 +96,16 @@ et le journal.
 Sur le Pi, par `ssh` :
 ```bash
 arecord -l                                   # la carte "I2S-ADC" doit apparaître
-systemctl status audiopitx-emitter audiopitx-web audiopitx-sendspin audiopitx-dlna audiopitx-snapcast
-journalctl -u audiopitx-emitter -f           # journal de l'émetteur, en direct
+systemctl status audiopitx-engine audiopitx-vban audiopitx-web audiopitx-sendspin audiopitx-dlna audiopitx-snapcast
+journalctl -u audiopitx-engine -f            # journal du moteur audio (capture, carte ADC), en direct
+journalctl -u audiopitx-vban -f              # flux VBAN : destination, réseau saturé
 journalctl -u audiopitx-sendspin -f          # Sendspin : connexion de MA, début et fin de flux
 journalctl -u audiopitx-dlna -f              # DLNA : lecteurs trouvés, lectures, relances
-journalctl -u audiopitx-snapcast -f          # Snapcast : serveur intégré, lecteurs, copie du flux
+journalctl -u audiopitx-snapcast -f          # Snapcast : serveur intégré, lecteurs, lecture du flux
 journalctl -u audiopitx-wifi                 # point d'accès de secours
-cat /dev/shm/audiopitx-level                 # niveaux et compteurs publiés par l'émetteur (20 fois par seconde)
+cat /dev/shm/audiopitx-level                 # niveaux et compteurs publiés par le moteur (20 fois par seconde)
+cat /run/audiopitx-vban/status.json          # état du flux VBAN (paquets envoyés, refusés, perdus)
+ls -l /run/audiopitx/audio                   # flux audio commun : présent tant que le moteur tourne
 cat /dev/shm/audiopitx-sendspin.json         # état de la passerelle Sendspin
 cat /dev/shm/audiopitx-dlna.json             # état du flux DLNA (lecteurs, auditeurs)
 sudo cat /run/audiopitx-snapcast/status.json # état du flux Snapcast (serveur, lecteurs, horloge)
@@ -115,9 +118,9 @@ vcgencmd get_throttled                       # 0x0 : aucune sous-tension
 
 Enregistrer 5 s directement depuis la carte, sans AudioPiTx :
 ```bash
-sudo systemctl stop audiopitx-emitter        # l'émetteur occupe la carte
+sudo systemctl stop audiopitx-engine         # le moteur audio occupe la carte
 arecord -D hw:CARD=I2SADC,DEV=0 -f S32_LE -r 96000 -c 2 -d 5 test.wav
-sudo systemctl start audiopitx-emitter
+sudo systemctl start audiopitx-engine
 ```
 
 Récupérer 5 s du flux DLNA :

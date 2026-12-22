@@ -59,7 +59,7 @@ Une rangée par flux :
 - **Sendspin** : connexion à Music Assistant, blocs audio par seconde, signal ;
 - **DLNA** : lecteurs à l'écoute, débit, paquets perdus ;
 - **Snapcast** : lecteurs à l'écoute, écart d'horloge de la carte (ppm) et trames corrigées, incidents ;
-- **Raspberry Pi** : processeur utilisé par l'émetteur, température, durée d'émission.
+- **Raspberry Pi** : processeur utilisé par le moteur audio et le flux VBAN, température, durée d'émission.
 
 ## Flux & réglages
 
@@ -69,14 +69,16 @@ En haut, la **chaîne audio** (entrée → égaliseur → VBAN / Sendspin / DLNA
 mène à ses réglages. Puis une zone par élément, chacune de sa couleur :
 
 1. **Source audio** (ambre, commune à tous les flux) : carte de capture, **carte ADC** (*Automatique*), **fréquence**,
-   **résolution** (16 ou 24 bits), canaux, tampon ALSA (marge contre les débordements, sans retard ajouté) et période
+   tampon ALSA (marge contre les débordements, sans retard ajouté) et période
    ALSA (*Auto* : 256 trames, soit 2,7 ms de retard de capture à 96 kHz).
 2. **Flux VBAN** (turquoise) : voir [Flux VBAN](Flux-VBAN).
 3. **Flux Sendspin** (violet) : voir [Flux Sendspin](Flux-Sendspin).
 4. **Flux DLNA** (rose) : voir [Flux DLNA](Flux-DLNA).
 5. **Flux Snapcast** (orange) : serveur, lecteurs (volume, coupure, retard propre), voir [Flux Snapcast](Flux-Snapcast).
 
-**Appliquer la source** redémarre l'émetteur : une à deux secondes de coupure, sur tous les flux.
+**Appliquer la source** redémarre le moteur audio : une à deux secondes de coupure, sur tous les flux, qui
+reprennent seuls. Résolution et canaux sont dans la zone Flux VBAN (depuis la 0.9.5) : les autres flux reçoivent
+toujours le flux commun en 24 bits stéréo.
 
 ## Plugins
 
@@ -94,7 +96,7 @@ Plugins installés (état, réglages, actions, journal) et catalogue : voir [Plu
   l'[Enregistreur](Plugin-Enregistreur#sur-une-clé-usb).
 - **Wi-Fi** (Pi avec Wi-Fi) : voir [Wi-Fi](WiFi).
 - **Sauvegarde de la configuration** : voir [Sauvegarde et entretien](Sauvegarde-et-entretien).
-- **Détails techniques** : paramètres réels de la capture ALSA, émetteur en cours (version, carte ADC, format,
-  tampon, paquets envoyés), journal de l'émetteur.
+- **Détails techniques** : paramètres réels de la capture ALSA, moteur audio et flux VBAN en cours (versions,
+  carte ADC, flux commun, format VBAN, tampon, paquets envoyés), journal du moteur et du flux VBAN.
 
-Le pied de page indique les versions : AudioPiTx, page web, émetteur, passerelles.
+Le pied de page indique les versions : AudioPiTx, page web, moteur audio, passerelles.

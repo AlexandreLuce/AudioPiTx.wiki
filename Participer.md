@@ -20,7 +20,7 @@ Ces retours alimentent la liste du matériel essayé ([Matériel](Matériel)), d
 
 [Ouvrez une issue « Problème »](https://github.com/AlexandreLuce/AudioPiTx/issues/new/choose) : modèle de Pi, carte
 ADC, version d'AudioPiTx (pied de page de la page web), ce que vous avez fait, ce qui se passe, et le journal (onglet
-*Système*, ou `journalctl -u audiopitx-emitter`). Consultez d'abord le [Dépannage](Dépannage).
+*Système*, ou `journalctl -u audiopitx-engine -u audiopitx-vban`). Consultez d'abord le [Dépannage](Dépannage).
 
 Faille de sécurité : voir [Sécurité](Sécurité#signaler-une-faille).
 

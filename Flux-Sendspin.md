@@ -23,8 +23,8 @@
 
 ## Format et débit
 
-Celui de la **Source audio** (par exemple 96 kHz, 24 bits, stéréo), envoyé en PCM sans conversion, après égaliseur
-et gains. Environ 4,6 Mbit/s en 96 kHz / 24 bits, **seulement pendant l'écoute**.
+PCM 24 bits stéréo à la fréquence de la **Source audio** (par exemple 96 kHz), au bit près, après égaliseur et
+gains (flux audio commun du moteur ; la résolution et les canaux de VBAN ne concernent que VBAN). Environ 4,6 Mbit/s en 96 kHz / 24 bits, **seulement pendant l'écoute**.
 
 ## Bon à savoir
 

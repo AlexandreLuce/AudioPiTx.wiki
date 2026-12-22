@@ -4,15 +4,17 @@
 ## Côté AudioPiTx
 
 Onglet **Flux & réglages**, zone **Flux VBAN** (turquoise) :
-- **Marche / Arrêt** de l'envoi, immédiat et sans redémarrer l'émetteur : l'écoute, Sendspin, DLNA et les plugins
-  continuent ;
+- **Marche / Arrêt** de l'envoi (service `audiopitx-vban`), sans toucher au moteur audio : l'écoute, Sendspin,
+  DLNA, Snapcast et les plugins continuent ;
 - **adresse de Music Assistant** (l'adresse IP de la machine qui fait tourner Music Assistant) ;
 - **port** : `6980` ;
 - **nom du flux** : `Stream1` (à reprendre à l'identique dans Music Assistant) ;
+- **résolution** (16 ou 24 bits) et **canaux** (stéréo, ou mono : moyenne des deux voies), propres à VBAN ;
 - en direct : paquets par seconde, débit et incidents.
 
-**Appliquer** l'adresse, le port ou le nom redémarre l'émetteur (une à deux secondes de coupure sur tous les flux).
-L'interrupteur Marche / Arrêt, lui, ne coupe rien d'autre.
+**Appliquer** ne redémarre que le flux VBAN (une fraction de seconde de coupure chez Music Assistant) ; comme
+l'interrupteur Marche / Arrêt, il ne coupe rien d'autre. Depuis la 0.9.5, VBAN est un service à part qui lit le flux
+audio commun du moteur, comme les autres protocoles.
 
 ## Côté Music Assistant
 
@@ -26,8 +28,9 @@ n'apparaît pas, mettez Music Assistant à jour.
 
 ## Format et débit
 
-Le format est celui de la **Source audio** (par exemple 96 kHz, 24 bits, stéréo), envoyé sans conversion, après
-l'égaliseur et les gains. Commencez en **16 bits** ; passez en 24 bits si Music Assistant l'accepte. Si rien n'est
+La fréquence est celle de la **Source audio** (par exemple 96 kHz) ; résolution et canaux se choisissent dans la
+zone Flux VBAN. Le son est pris après l'égaliseur et les gains : en 24 bits, au bit près ; en 16 bits, les 16 bits de
+poids fort du flux commun. Commencez en **16 bits** ; passez en 24 bits si Music Assistant l'accepte. Si rien n'est
 lu en 96 kHz, essayez 48 kHz (cavalier de la carte à quartz et page web ; page web seule avec la PCM1802) pour
 isoler le problème.
 
@@ -37,8 +40,10 @@ pendant les silences. Paquets attendus (onglet *Statut*) : ≈ 401,7 par seconde
 
 ## Réseau lent
 
-L'envoi ne bloque jamais l'émetteur : si le réseau est saturé (Wi-Fi lent), le paquet est abandonné et compté dans
-« paquets perdus ». La capture, l'écoute, Sendspin, DLNA et les plugins ne sont pas touchés. Si ce compteur
+L'envoi ne bloque jamais rien : si le réseau est saturé (Wi-Fi lent), le paquet est abandonné et compté dans
+« paquets perdus ». La capture, l'écoute, Sendspin, DLNA, Snapcast et les plugins ne sont pas touchés. Si le Pi
+est si chargé que le flux VBAN prend plus de 2,6 s de retard sur le moteur, il repart au son en cours et compte les
+trames sautées. Si ce compteur
 augmente : Ethernet, ou 16 bits / 48 kHz.
 
 ## VBAN ou Sendspin ?

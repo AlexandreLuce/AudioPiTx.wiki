@@ -23,11 +23,11 @@ qu'il joue avec le moins de retard (FLAC pour le Lecteur Windows Media).
 
 | Format       | Contenu                                                    | Conversion                 |
 |--------------|------------------------------------------------------------|----------------------------|
-| WAV natif    | format de la source (par exemple 96 kHz, 24 bits)          | aucune                     |
+| WAV natif    | fréquence de la source, 24 bits (par exemple 96 kHz)       | aucune                     |
 | WAV 16 bits  | 48 kHz (ou 44,1 kHz) au plus, 16 bits                      | ffmpeg (au-delà de 48 kHz) |
-| LPCM natif   | `audio/L24` ou `audio/L16`, format de la source            | aucune                     |
+| LPCM natif   | `audio/L24`, fréquence de la source                        | aucune                     |
 | LPCM 16 bits | `audio/L16` 48 ou 44,1 kHz : format LPCM obligatoire DLNA  | ffmpeg (au-delà de 48 kHz) |
-| FLAC         | format de la source, compressé sans perte                  | ffmpeg                     |
+| FLAC         | fréquence de la source, 24 bits, compressé sans perte      | ffmpeg                     |
 | MP3          | 320 kbit/s, 48 ou 44,1 kHz : le plus compatible            | ffmpeg                     |
 
 **Taille annoncée**, réglable aussi pour chaque lecteur. Le flux est en direct et sans fin, et les lecteurs
@@ -74,8 +74,8 @@ Votre lecteur n'est pas dans la liste ? Dites-nous ce qui marche : [Participer](
 
 ## Comportement
 
-- **Continuité** : si l'émetteur s'arrête (réglage appliqué, redémarrage), les lecteurs reçoivent du silence et
-  continuent ; si le format de la source change, ils sont relancés dans le nouveau format. Un lecteur arrêté sur
+- **Continuité** : si le moteur audio s'arrête (réglage appliqué, redémarrage), les lecteurs reçoivent du silence et
+  continuent ; si la fréquence de la source change, ils sont relancés dans le nouveau format. Un lecteur arrêté sur
   l'appareil (télécommande, autre source) n'est pas relancé.
 - **Redémarrage** : *Appliquer* redémarre le service DLNA ; les lecteurs qui jouaient reprennent seuls (dans les
   15 minutes). Désactiver le flux DLNA arrête les lecteurs.

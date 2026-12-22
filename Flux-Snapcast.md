@@ -1,8 +1,8 @@
 **En bref** : le flux Snapcast fait jouer l'entrée ligne **au même instant dans plusieurs pièces**, sur les lecteurs
 [Snapcast](https://github.com/badaix/snapcast) de la maison : Raspberry Pi ou PC avec `snapclient`, téléphone
 Android avec l'appli Snapcast, navigateur avec Snapweb. Le Pi peut être lui-même le serveur Snapcast, ou envoyer le
-son à un serveur déjà en place (Home Assistant, NAS…). Le son reste sans perte : FLAC au format de la source, par
-exemple 96 kHz / 24 bits. Désactivé par défaut.
+son à un serveur déjà en place (Home Assistant, NAS…). Le son reste sans perte : FLAC 24 bits à la fréquence de la
+source, par exemple 96 kHz / 24 bits. Désactivé par défaut.
 
 ## Mise en service
 
@@ -21,7 +21,7 @@ sur chaque appareil qui doit jouer le son :
 - **Home Assistant** : intégration *Snapcast*, à l'adresse du Pi.
 
 Les lecteurs connectés apparaissent dans la zone, avec pour chacun le **volume**, **Couper / Rétablir** et le
-**retard propre** (voir [Retard](#retard)). Le Pi ne demande le son à l'émetteur que tant qu'un lecteur est
+**retard propre** (voir [Retard](#retard)). Le Pi ne lit le flux audio commun que tant qu'un lecteur est
 connecté, puis encore 15 s après le départ du dernier.
 
 | Réglage            | Choix                                                                                    |
@@ -42,8 +42,9 @@ source = tcp://0.0.0.0:4953?name=AudioPiTx&mode=server&sampleformat=96000:24:2
 ```
 
 Redémarrez ensuite le serveur (`sudo systemctl restart snapserver`) : le flux **AudioPiTx** apparaît dans les
-applis Snapcast. Le format (`sampleformat`) doit être celui de la source : si le serveur en attend un autre, l'envoi
-est suspendu et la zone indique la ligne à corriger. Après un changement de format de la source, recopiez la ligne.
+applis Snapcast. Le format (`sampleformat`) est toujours 24 bits stéréo, à la fréquence de la source : si le serveur en attend un
+autre, l'envoi est suspendu et la zone indique la ligne à corriger. Après un changement de fréquence, recopiez la
+ligne (de même pour une ligne en 16 bits écrite avant la 0.9.5).
 
 Si le serveur a son API de contrôle sur le port habituel (1705), la zone liste aussi ses lecteurs qui jouent le flux,
 avec leur volume et leur retard propre.
@@ -79,21 +80,24 @@ pas à ce dossier.
 
 ## Comportement
 
-- **Son sans perte** : le son est celui de l'émetteur, égalisé, au format de la source. Vérifié au bit près entre
-  l'entrée du Pi et la sortie d'un lecteur, en serveur intégré comme en envoi vers un serveur existant.
-- **Horloges** : la carte ADC et le Pi n'ont pas exactement la même horloge. Le Pi mesure l'écart (quelques ppm,
+- **Son sans perte** : le son est celui du flux audio commun du moteur, égalisé, en 24 bits (quels que soient la
+  résolution et les canaux choisis pour VBAN). Vérifié au bit près entre l'entrée du Pi et la sortie d'un lecteur,
+  en serveur intégré comme en envoi vers un serveur existant ; de nouveau avec le moteur audio de la 0.9.5 (Pi 3
+  serveur, lecteur sur le Pi 2 : 30 s identiques, sans trame perdue ni doublée).
+- **Horloges** : la carte ADC et le Pi n'ont pas exactement la même horloge. Le Pi mesure l'écart, d'après l'heure
+  de capture de chaque bloc donnée par le moteur (quelques ppm,
   affiché dans l'onglet *Statut*) et le compense en retirant ou en doublant de loin en loin une trame, là où le
   signal varie le moins : inaudible.
-- **Format de la source changé** : le serveur intégré redémarre dans le nouveau format et les lecteurs se
+- **Fréquence de la source changée** : le serveur intégré redémarre dans le nouveau format et les lecteurs se
   reconnectent seuls, après une coupure de quelques secondes.
 - **Appliquer** redémarre le service : coupure de quelques secondes chez les lecteurs. Désactiver le flux arrête le
   serveur intégré.
-- **Priorité** : le serveur intégré tourne en temps réel, juste au-dessous de l'émetteur. Sans cela, un Pi 2 chargé
+- **Priorité** : le serveur intégré tourne en temps réel, juste au-dessous du moteur audio. Sans cela, un Pi 2 chargé
   le faisait recaler son flux toutes les 5 à 20 s, avec un petit saut chez les lecteurs.
 - **Débit** vers chaque lecteur, en 96 kHz / 24 bits : 6,1 Mbit/s en PCM (Snapcast range chaque échantillon de
   24 bits sur 4 octets) ; nettement moins en FLAC, selon la musique ; bien moins encore en Opus.
 - **Charge** sur un Pi 2, en 96 kHz / 24 bits avec un lecteur, en pourcentage d'un cœur : serveur 18 % (FLAC) ou
-  9 % (PCM), passerelle 11 %, émetteur + 6 %. Sans lecteur : moins de 2 %. Détail : [Mesures](Mesures).
+  9 % (PCM), passerelle 11 % (mesures de la 0.9.4, avant le moteur audio). Sans lecteur : moins de 2 %. Détail : [Mesures](Mesures).
 - **Ports** du serveur intégré : 1704 (son vers les lecteurs), 1705 (contrôle JSON-RPC), 1780 (Snapweb et contrôle
   HTTP). Ils se changent dans `/etc/default/audiopitx-snapcast`.
 

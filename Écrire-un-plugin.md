@@ -30,8 +30,8 @@ seuil = ap.setting("SEUIL_DB", -50, float)     # réglage de la page (str par d�
 ap.log("démarrage")                            # journal, visible dans la page
 suivant = 0
 
-with ap.Audio() as audio:                      # copie du flux de l'émetteur, après l'égaliseur
-    for pkt in audio:                          # un paquet VBAN toutes les ~2,5 ms ; None après 1 s sans son
+with ap.Audio() as audio:                      # flux audio commun du moteur, après l'égaliseur
+    for pkt in audio:                          # un bloc de 10 ms (24 bits stéréo) ; None après 1 s sans son
         if ap.stopping:                        # arrêt demandé (désactivation, mise à jour)
             break
         # pkt.pcm, pkt.rate, pkt.bits, pkt.ch : traiter ici chaque paquet si besoin
@@ -82,7 +82,7 @@ Python standard, déjà dans le chemin du plugin.
 | `ap.log(...)`                              | Ligne de journal, visible dans la page                                 |
 | `ap.status(texte, ok=True, data=None, **éléments)` | État affiché sur la carte du plugin ; à republier au moins toutes les 30 s. `data` : petit dictionnaire lisible par les autres plugins |
 | `ap.command()`                             | Bouton d'action pressé (son `id`), ou `None`                           |
-| `ap.Audio()`                               | Copie du flux : itérable de paquets (`pkt.pcm`, `pkt.rate`, `pkt.bits`, `pkt.ch` ; PCM entrelacé, petit-boutiste, 16 ou 24 bits), `None` après 1 s sans son |
+| `ap.Audio(timeout=1, bits=24, block_ms=10, prefill=0)` | Flux audio commun, lu à son rythme : itérable de blocs (`pkt.pcm`, `pkt.rate`, `pkt.bits`, `pkt.ch`, `pkt.frames`, `pkt.seq`, `pkt.t` heure de capture, `pkt.lost` trames sautées ; PCM stéréo entrelacé, petit-boutiste, 24 bits, ou 16 avec `bits=16`), `None` après `timeout` s sans son ; `prefill` : secondes déjà capturées fournies d'emblée. Un plugin lent ne gêne personne : au-delà de 2 s de retard, il saute le son perdu (`seq` avance d'autant) |
 | `ap.level()`, `ap.peak_db()`               | Niveaux et format publiés par l'émetteur, 20 fois par seconde           |
 | `ap.STATE_DIR`                             | Dossier de données conservées (effacé à la désinstallation)            |
 | `ap.stopping`                              | Arrêt demandé : finir proprement                                       |
@@ -104,8 +104,10 @@ Un serveur `http.server` sur le port `web_port`. Appelez `if not ap.web_guard(se
 - État : écrire `$RUNTIME_DIRECTORY/status.json`
   (`{"t": heure_unix, "text": "…", "ok": true, "items": [["clé", "valeur"]]}`).
 - Actions : lire `$RUNTIME_DIRECTORY/cmd`.
-- Flux audio : écrire chaque seconde, dans `$RUNTIME_DIRECTORY/monitor`, le port UDP local où recevoir les paquets
-  VBAN.
+- Flux audio : lire le flux commun `/run/audiopitx/audio` (mémoire partagée, lecture seule), décrit dans
+  [`engine/audiobus.h`](https://github.com/AlexandreLuce/AudioPiTx/blob/main/engine/audiobus.h) ; en C, inclure
+  ce fichier. Jusqu'à la 0.9.4, le moteur envoyait des paquets VBAN au port écrit dans `$RUNTIME_DIRECTORY/monitor` :
+  ce mécanisme n'existe plus.
 - Niveaux : `/dev/shm/audiopitx-level`.
 
 ## Environnement d'exécution

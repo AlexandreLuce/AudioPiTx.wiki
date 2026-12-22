@@ -34,10 +34,12 @@ sudo reboot
 ### Ce que fait `install.sh`
 
 - affiche le modèle et le système détectés (avertit si ce n'est pas un Pi 2 à 5 sous trixie) ;
-- installe les dépendances et compile l'émetteur `audiopitx-emitter` ;
+- installe les dépendances et compile le moteur audio `audiopitx-engine` et le flux VBAN `audiopitx-vban` (depuis
+  la 0.9.5 ; l'ancien émetteur `audiopitx-emitter` est retiré, ses réglages sont gardés) ;
 - compile et active l'overlay `i2s-adc-slave` (Pi esclave I2S) dans `/boot/firmware/config.txt`, valable quel que
   soit le modèle, et désactive l'audio intégré (jack) ;
-- installe les services `audiopitx-emitter` et `audiopitx-web` (démarrage automatique) ;
+- installe les services `audiopitx-engine`, `audiopitx-vban` (sauf si VBAN est arrêté) et `audiopitx-web`
+  (démarrage automatique) ;
 - installe la passerelle **Sendspin** (environnement Python séparé, téléchargé une fois : il faut un accès internet) ;
   son service ne tourne que si Sendspin est activé dans la page ;
 - installe le flux **DLNA** et `ffmpeg` (formats FLAC, MP3 et 16 bits / 48 kHz) ; son service ne tourne que si DLNA

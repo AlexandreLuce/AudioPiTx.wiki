@@ -18,7 +18,7 @@ fait ([Bilan WM8782](Bilan-WM8782)) ; celui de la PCM1802 est le chantier 2 de l
 | Snapcast, serveur intégré, un lecteur (FLAC / PCM) | voir ci-dessous     |                 |
 | Surface de contrôle MIDI                         | négligeable           |                 |
 
-Calcul des égaliseurs dans l'émetteur, sur un Pi 2 (sans page ouverte / avec une page qui affiche les indicateurs
+Calcul des égaliseurs dans le moteur audio, sur un Pi 2 (sans page ouverte / avec une page qui affiche les indicateurs
 de bande) :
 
 | Configuration                    | Égaliseurs seuls |
@@ -27,7 +27,17 @@ de bande) :
 | + 10 bandes en bypass            | 8,7 % / 19,2 %   |
 | + 10 bandes réglées              | 15,9 % / 26,5 %  |
 
-Le reste de l'émetteur (capture, paquets) ajoute environ 7 %.
+Le reste du moteur audio (capture, flux commun) ajoute environ 6 %.
+
+**Moteur audio** (0.9.5), Pi 2, 96 kHz / 24 bits, égaliseur en bypass, 60 s par mesure :
+
+| Configuration                          | Émetteur 1.14 (0.9.4)            | Moteur audio 2.0 (0.9.5)                     |
+|----------------------------------------|----------------------------------|----------------------------------------------|
+| VBAN seul                              | 16,4 %                           | 19,2 % (moteur 15,1 %, VBAN 4,1 %)           |
+| VBAN + un lecteur Snapcast (hors snapserver) | 33,6 % (émetteur 22,9 %, passerelle 10,7 %) | 29 % (moteur 16 %, VBAN 5 %, passerelle 8 %) |
+
+Le flux VBAN, maintenant un service à part, coûte surtout ses réveils (375 par seconde) ; en échange, un lecteur de
+plus (Snapcast, DLNA, écoute, plugin) ne coûte plus rien au moteur, et chacun lit le flux commun par blocs.
 
 Les ajouts de la 0.9.1 ne coûtent rien de mesurable (Pi 3, 2 min par mesure, même configuration) :
 - **émetteur 1.13** (remise en ordre des voies) : 8,8 et 9,2 % d'un cœur, contre 8,8 % pour la 1.12 ;
