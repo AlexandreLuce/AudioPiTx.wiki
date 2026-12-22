@@ -25,6 +25,9 @@ Les Pi doivent avoir AudioPiTx 0.9.2 ou plus récent.
   volume, coupure et retard propre de chaque lecteur).
 - **Système** : température, mémoire, carte SD, plugins (marche, actions, lien vers leur page), journal,
   redémarrage et extinction.
+- **Disposition** : dans Direct et Égaliseur, appui long sur le titre d'une carte puis glisser pour la déplacer ;
+  toucher le titre d'une carte de traitement la replie, comme dans la [console de la page web](Page-web#disposition-de-la-console).
+  Réglage propre au téléphone.
 
 Wi-Fi, sauvegarde et installation de plugins restent dans la page web (bouton « ouvrir dans le navigateur »).
 
