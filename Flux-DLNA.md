@@ -21,14 +21,21 @@ Deux façons d'écouter, utilisables ensemble :
 Au choix pour chaque lecteur. **Auto** prend le meilleur de ceux que le lecteur annonce et, à qualité égale, celui
 qu'il joue avec le moins de retard (FLAC pour le Lecteur Windows Media).
 
-| Format       | Contenu                                                    | Conversion                 |
-|--------------|------------------------------------------------------------|----------------------------|
-| WAV natif    | fréquence de la source, 24 bits (par exemple 96 kHz)       | aucune                     |
-| WAV 16 bits  | 48 kHz (ou 44,1 kHz) au plus, 16 bits                      | ffmpeg (au-delà de 48 kHz) |
-| LPCM natif   | `audio/L24`, fréquence de la source                        | aucune                     |
-| LPCM 16 bits | `audio/L16` 48 ou 44,1 kHz : format LPCM obligatoire DLNA  | ffmpeg (au-delà de 48 kHz) |
-| FLAC         | fréquence de la source, 24 bits, compressé sans perte      | ffmpeg                     |
-| MP3          | 320 kbit/s, 48 ou 44,1 kHz : le plus compatible            | ffmpeg                     |
+| Format       | Contenu                                                   | Conversion                                        |
+|--------------|-----------------------------------------------------------|---------------------------------------------------|
+| WAV natif    | fréquence de la source, 24 bits (par exemple 96 kHz)      | aucune                                            |
+| WAV 16 bits  | 48 kHz (ou 44,1 kHz) au plus, 16 bits                     | ffmpeg (sans lui : 48 kHz au plus, bits tronqués) |
+| LPCM natif   | `audio/L24`, fréquence de la source                       | aucune                                            |
+| LPCM 16 bits | `audio/L16` 48 ou 44,1 kHz : format LPCM obligatoire DLNA | ffmpeg (sans lui : 48 kHz au plus, bits tronqués) |
+| FLAC         | fréquence de la source, 24 bits, compressé sans perte     | ffmpeg                                            |
+| MP3          | 320 kbit/s, 48 ou 44,1 kHz : le plus compatible           | ffmpeg                                            |
+
+**Qualité des conversions.** ffmpeg passe des 24 bits de la source aux 16 bits avec un dither triangulaire (TPDF) :
+la distorsion de la troncature devient un bruit faible et régulier (sinus à −90 dBFS : harmoniques à −100 dBFS en
+tronquant, plus rien au-dessus de −130 dBFS avec le dither). De 96 à 48 kHz, il rééchantillonne avec soxr, présent
+dans le ffmpeg de Raspberry Pi OS : un son au-dessus de 24 kHz ne se replie plus dans l'audible (−131 dB au lieu de
+−52 dB). Charge sur un Pi 2 : environ 6 % d'un cœur par lecteur pour le seul dither, 9 % avec le changement de
+fréquence.
 
 **Taille annoncée**, réglable aussi pour chaque lecteur. Le flux est en direct et sans fin, et les lecteurs
 n'acceptent pas tous la même façon de l'annoncer : *sans taille* (comme une radio, par défaut), *par morceaux*

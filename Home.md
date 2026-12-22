@@ -25,7 +25,7 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 | Monter et installer votre premier émetteur     | **[Démarrage rapide](Démarrage-rapide)** : du carton au premier son, pas à pas |
 | Écouter dans Music Assistant                   | [Flux VBAN](Flux-VBAN) ou [Flux Sendspin](Flux-Sendspin)              |
 | Écouter sans Music Assistant                   | [Flux DLNA](Flux-DLNA), [Flux Snapcast](Flux-Snapcast) (plusieurs pièces synchronisées), ou l'écoute dans le navigateur ([Page web](Page-web)) |
-| Régler le son                                  | [Page web](Page-web) (gain d'entrée, vumètres), [Égaliseur](Égaliseur), [Filtre résonant](Plugin-Filtre-résonant) |
+| Régler le son                                  | [Page web](Page-web) (gain d'entrée, vumètres), [Égaliseur](Égaliseur), [Filtre résonant](Plugin-Filtre-résonant), [Écho et réverbération](Plugin-Écho-et-réverbération) |
 | Ajouter une fonction (enregistrer, mesurer…)   | [Plugins](Plugins)                                                    |
 | Résoudre un problème                           | [Dépannage](Dépannage)                                                |
 | Comprendre un terme (I2S, dBFS, VBAN…)         | [Glossaire](Glossaire)                                                |
@@ -61,7 +61,7 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 **Plugins** : [Plugins](Plugins) · [Alerte de signal](Plugin-Alerte-de-signal) ·
 [Enregistreur](Plugin-Enregistreur) · [Analyse audio](Plugin-Analyse-audio) ·
 [Égaliseur paramétrique](Égaliseur) · [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) ·
-[Filtre résonant](Plugin-Filtre-résonant) · [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) ·
+[Filtre résonant](Plugin-Filtre-résonant) · [Écho et réverbération](Plugin-Écho-et-réverbération) · [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) ·
 [Télécommande infrarouge](Plugin-Télécommande-infrarouge) · [Discord](Plugin-Discord) · [Écrire un plugin](Écrire-un-plugin)
 
 **Aide et projet** : [Dépannage](Dépannage) · [Questions fréquentes](Questions-fréquentes) ·

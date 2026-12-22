@@ -4,14 +4,16 @@ fonctionne dans tout navigateur récent, ordinateur ou téléphone.
 
 ## Repères communs
 
-- **En-tête**, réservé à l'état des flux : une pastille par flux (**VBAN**, **Sendspin**, **DLNA**, **Snapcast**),
+- **En-tête** : sous le nom AudioPiTx, le nom du Pi, son modèle et son adresse ; puis l'état des flux : une pastille par flux (**VBAN**, **Sendspin**, **DLNA**, **Snapcast**),
   puis **Santé** (incidents des flux en service sur la dernière minute : paquets perdus, débordements, recalages ;
   le détail flux par flux dans son infobulle, un clic ouvre l'onglet *Statut*) et **Connexion** (Wi-Fi et son signal,
   ou Ethernet ; temps de réponse de la box, mesuré par le Pi toutes les 10 s ; un clic ouvre l'onglet *Système*).
   Vert : tout va bien ; orange : à surveiller ; rouge : incidents. Un clic sur une pastille de flux ouvre sa zone.
   Bouton ⏻ : éteindre ou redémarrer le Pi.
+- **Onglets** : leur barre reste en haut de l'écran quand la page défile.
 - **Zones repliables** : les zones des onglets *Flux & réglages*, *Plugins* et *Système* sont **réduites au
   départ** ; un clic sur l'en-tête (ou sa flèche) les déplie. Le navigateur retient celles que vous avez dépliées.
+- **Aides** : les explications d'une zone sont repliées sous une pastille ⓘ titrée ; un clic les déplie.
 - **Appliquer / Annuler** : chaque zone a son bouton **Appliquer**, actif seulement après une modification ;
   **Annuler** revient aux valeurs enregistrées.
 - **Plusieurs pages ouvertes** (deux navigateurs, l'[appli Android](Appli-Android), le
@@ -73,6 +75,8 @@ Une rangée par flux :
 - **Snapcast** : lecteurs à l'écoute, écart d'horloge de la carte (ppm) et trames corrigées, incidents ;
 - **Santé des flux** : le même bilan que la pastille *Santé* de l'en-tête (incidents de la dernière minute) ;
 - **Raspberry Pi** : processeur utilisé par le moteur audio et le flux VBAN, température, durée d'émission.
+
+Un flux arrêté ou désactivé se réduit à sa ligne de titre ; un clic dessus ouvre ses réglages.
 
 ## Flux & réglages
 

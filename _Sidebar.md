@@ -29,6 +29,7 @@
 - [Égaliseur paramétrique](Égaliseur)
 - [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes)
 - [Filtre résonant](Plugin-Filtre-résonant)
+- [Écho et réverbération](Plugin-Écho-et-réverbération)
 - [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI)
 - [Télécommande infrarouge](Plugin-Télécommande-infrarouge)
 - [Discord](Plugin-Discord)

@@ -58,16 +58,16 @@ Mettez les deux fichiers dans un dossier, faites-en une archive ZIP, et envoyez-
 | Champ        | Rôle                                                                                       |
 |--------------|--------------------------------------------------------------------------------------------|
 | `id`         | Identifiant unique : 2 à 32 caractères `a-z`, `0-9`, `-`                                   |
-| `name`, `version`, `author`, `description` | Affichés dans la page ; `version` sert aux mises à jour (une version plus récente remplace l'installée en gardant les réglages) |
+| `name`, `version`, `author`, `description` | Affichés dans la page (`description` : 500 caractères au plus, sur une ligne) ; `version` sert aux mises à jour (une version plus récente remplace l'installée en gardant les réglages) |
 | `exec`       | Commande lancée dans le dossier du plugin : `python3`, `sh`, `bash` ou un programme du plugin, puis ses arguments |
 | `settings`   | Réglages de la page (40 max) : `key` (MAJUSCULES, passée en **variable d'environnement**), `label`, `type` (`text`, `password`, `number`, `bool`, `select`, `url`), `default`, `help`, `required` ; `min`, `max`, `step` (nombres), `options` (choix : `[["valeur", "libellé"], …]`), `maxlength` (textes) |
-| `actions`    | Boutons de la page (8 max) : `id`, `label`, `confirm` (question avant l'envoi, facultative) ; le plugin les lit avec `ap.command()` |
+| `actions`    | Boutons de la page (16 max) : `id`, `label`, `confirm` (question avant l'envoi, facultative) ; le plugin les lit avec `ap.command()` |
 | `web_port`   | Port de la page du plugin (lien « Ouvrir sa page »), ou clé du réglage qui le contient     |
 | `apt`        | Paquets Debian nécessaires (10 max, par exemple `["flac"]`) : installés avec le plugin, en root par la page, jamais par le plugin |
 | `groups`     | Accès matériel : `audio`, `gpio`, `i2c`, `spi`, `dialout`, `video`                         |
 | `api`        | API de la page web permise : `eq` (lire et changer l'égaliseur et le gain d'entrée), `plugins` (voir les plugins installés et leur état, déclencher leurs actions), `storage` (éjecter ou monter de nouveau la clé USB). Le plugin reçoit un jeton propre, valable même si la page a un mot de passe, et limité à ce qu'il déclare |
 | `storage`    | Supports où écrire en plus de `ap.STATE_DIR` : `usb` (clé ou disque USB montée par la page, dossier `AudioPiTx` seulement ; voir `ap.usb()`) |
-| `dsp`        | Traitement de l'émetteur mis en service tant que le plugin est activé : `geq10` (égaliseur 10 bandes) |
+| `dsp`        | Traitement du moteur audio mis en service tant que le plugin est activé : `peq` (égaliseur paramétrique), `geq10` (égaliseur 10 bandes), `filter` (filtre résonant), `echo` (écho et réverbération) |
 | `hardware`   | Matériel du connecteur GPIO mis en service par la page tant que le plugin est activé (overlay chargé tout de suite, et ligne dans `config.txt`) : `ir-tx` (LED infrarouge sur GPIO12, broche 32), `ir-rx` (récepteur infrarouge, `{"pin": "CLÉ"}` : réglage `select` qui donne le GPIO). La page choisit l'overlay et ses paramètres, jamais le plugin ; ajouter `"groups": ["video"]` pour ouvrir `/dev/lirc*` |
 | `requires`   | Programmes système nécessaires (`ffmpeg`…) : le plugin ne s'active pas s'ils manquent      |
 | `requirements.txt` | (fichier à côté de `plugin.json`) dépendances Python, installées dans un environnement propre au plugin |
@@ -80,7 +80,7 @@ Python standard, déjà dans le chemin du plugin.
 |--------------------------------------------|------------------------------------------------------------------------|
 | `ap.setting(clé, défaut, type)`            | Valeur d'un réglage (`str`, `int`, `float`, `bool`)                    |
 | `ap.log(...)`                              | Ligne de journal, visible dans la page                                 |
-| `ap.status(texte, ok=True, data=None, **éléments)` | État affiché sur la carte du plugin ; à republier au moins toutes les 30 s. `data` : petit dictionnaire lisible par les autres plugins |
+| `ap.status(texte, ok=True, data=None, **éléments)` | État affiché sur la carte du plugin ; à republier au moins toutes les 30 s. `data` : petit dictionnaire lisible par les autres plugins (20 clés au plus, valeurs simples seulement : texte de 200 caractères au plus, nombre, booléen ou null ; listes et dictionnaires sont écartés) |
 | `ap.command()`                             | Bouton d'action pressé (son `id`), ou `None`                           |
 | `ap.Audio(timeout=1, bits=24, block_ms=10, prefill=0)` | Flux audio commun, lu à son rythme : itérable de blocs (`pkt.pcm`, `pkt.rate`, `pkt.bits`, `pkt.ch`, `pkt.frames`, `pkt.seq`, `pkt.t` heure de capture, `pkt.lost` trames sautées ; PCM stéréo entrelacé, petit-boutiste, 24 bits, ou 16 avec `bits=16`), `None` après `timeout` s sans son ; `prefill` : secondes déjà capturées fournies d'emblée. Un plugin lent ne gêne personne : au-delà de 2 s de retard, il saute le son perdu (`seq` avance d'autant) |
 | `ap.level()`, `ap.peak_db()`               | Niveaux et format publiés par l'émetteur, 20 fois par seconde           |

@@ -14,7 +14,8 @@ l'égaliseur) ou les niveaux de l'émetteur, et en fait ce qu'il veut : enregist
 | [Égaliseur paramétrique](Égaliseur) | L'égaliseur 4 bandes de la console (kill, bypass, gain général) ; installé tout seul lors d'une mise à jour depuis une version où l'égaliseur faisait partie de la console | – |
 | [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) | Ajouter un égaliseur graphique à la console | – |
 | [Filtre résonant](Plugin-Filtre-résonant) | Ajouter à la console un filtre passe-bas, passe-haut ou passe-bande, 12 ou 24 dB, résonance réglable | – |
-| [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) | Régler les égaliseurs et le filtre (balayage « DJ »), piloter l'enregistreur avec un contrôleur MIDI USB (Akai MPK mini…) | port 8942 |
+| [Écho et réverbération](Plugin-Écho-et-réverbération) | Ajouter à la console un écho (tap tempo, ping-pong) et une réverbération, avec cinq préréglages | – |
+| [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) | Régler les égaliseurs, le filtre (balayage « DJ »), l'écho et la réverbération, piloter l'enregistreur avec un contrôleur MIDI USB (Akai MPK mini…) | port 8942 |
 | [Télécommande infrarouge](Plugin-Télécommande-infrarouge) | Piloter l'ampli et le lecteur CD par une LED infrarouge : allumage quand le son arrive, extinction après un silence, codes de 14 marques, Home Assistant | port 8943 |
 | [Discord](Plugin-Discord) | Diffuser l'entrée dans un salon vocal Discord | – |
 

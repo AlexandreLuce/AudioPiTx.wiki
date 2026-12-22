@@ -29,6 +29,7 @@ contrôleur et associe chaque bouton à une fonction.
 | **Égaliseur 10 bandes**         | Bouton rotatif : gain de chaque bande (±12 dB) ; pad : bypass, à plat (si son plugin est activé) |
 | **Filtre résonant** (1.2.0)     | Bouton rotatif : fréquence, résonance (0 à 100 %), gain ; pad : bypass, type suivant, pente 24 dB (si son plugin est activé) |
 | **Balayage DJ** (1.2.0)         | Un seul bouton rotatif : au milieu filtre neutre, à gauche passe-bas de 20 kHz à 60 Hz, à droite passe-haut de 20 Hz à 10 kHz ; pris en direct, sans attendre que le bouton rejoigne la valeur |
+| **Écho et réverbération** (1.3.0) | Bouton rotatif : niveau, temps, répétitions, tonalité de l'écho ; niveau, taille, durée, amortissement, pré-délai de la réverbération ; pad : bypass, ping-pong, tap tempo, préréglages 1 à 5, Rec (puis un préréglage : l'enregistrer) (si son plugin est activé) |
 | **Enregistreur**                | Pad : démarrer / arrêter, automatique marche / arrêt, nouveau fichier (s'il est installé et en marche) |
 
 Les fonctions de l'égaliseur paramétrique agissent tant que le plugin *Égaliseur paramétrique* est activé (voir
