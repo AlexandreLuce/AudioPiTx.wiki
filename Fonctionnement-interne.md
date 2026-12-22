@@ -1,5 +1,5 @@
-**En bref** : pour les curieux et les contributeurs. Un moteur audio en C capture la carte, applique le gain et
-les égaliseurs, et écrit le son une seule fois dans un **flux audio commun** en mémoire partagée ; chaque protocole
+**En bref** : pour les curieux et les contributeurs. Un moteur audio en C capture la carte, applique le gain, les
+égaliseurs et les effets (filtre, écho, réverbération), et écrit le son une seule fois dans un **flux audio commun** en mémoire partagée ; chaque protocole
 (VBAN, Sendspin, DLNA, Snapcast), l'écoute de la page web et les plugins le lisent de leur côté, à leur rythme. Une
 page web en Python règle tout. Le reste communique par de petits fichiers en mémoire vive.
 
@@ -11,7 +11,7 @@ page web en Python règle tout. Le reste communique par de petits fichiers en m�
 
 | Service               | Rôle                                                          | Utilisateur  | Ports            |
 |-----------------------|---------------------------------------------------------------|--------------|------------------|
-| `audiopitx-engine`    | Moteur audio : capture, gain, égaliseurs, niveaux, flux commun, horloge SCKI | root (accès matériel, temps réel) | – |
+| `audiopitx-engine`    | Moteur audio : capture, gain, égaliseurs, effets, niveaux, flux commun, horloge SCKI | root (accès matériel, temps réel) | – |
 | `audiopitx-vban`      | Flux VBAN (lit le flux commun)                                | sans droits (utilisateur créé par systemd) | UDP sortant 6980 |
 | `audiopitx-web`       | Page web et API, gestion des plugins, Wi-Fi, sauvegarde       | root         | TCP 80           |
 | `audiopitx-sendspin`  | Passerelle Sendspin (rôle source)                             | sans droits  | TCP 8928         |
@@ -22,7 +22,7 @@ page web en Python règle tout. Le reste communique par de petits fichiers en m�
 
 ## Moteur audio
 
-`audiopitx-engine` (version 2.2, ex-émetteur `audiopitx-emitter`) n'envoie rien sur le réseau : il produit le flux
+`audiopitx-engine` (version 2.4 ; écho et réverbération depuis la 2.3 ; ex-émetteur `audiopitx-emitter`) n'envoie rien sur le réseau : il produit le flux
 commun que tous les protocoles consomment. À l'origine, l'émetteur remplaçait `vban_emitter`
 ([quiniouben/vban](https://github.com/quiniouben/vban)) ; l'envoi VBAN est maintenant le service `audiopitx-vban`.
 - il lit la carte directement en `S32_LE`, sans dsnoop ni conversion, par périodes entières de 256 trames (2,7 ms à
@@ -33,16 +33,38 @@ commun que tous les protocoles consomment. À l'origine, l'émetteur remplaçait
   recopiés tels quels. Les filtres passent par blocs, les deux voies ensemble (le Cortex-A7 du Pi 2 n'exécute pas
   dans le désordre : deux calculs indépendants à la fois l'occupent mieux). Le paramétrique en bypass reste calculé
   10 s (retour sans transitoire), puis plus du tout ; à son retour, ses filtres tournent 0,1 s à blanc avant le fondu ;
-- chaîne : gain d'entrée → égaliseur paramétrique → égaliseur 10 bandes → **filtre résonant** → flux commun. Les
-  trois traitements sont mis en service par leur plugin (`EQ_ON`, `GEQ_ON`, `FLT_ON` du fichier de réglage, écrits
-  par la page web seule d'après le champ `dsp` des plugins activés : `peq`, `geq10`, `filter`) ; hors service, ils
-  ne sont pas calculés ;
+- chaîne : gain d'entrée → égaliseur paramétrique → égaliseur 10 bandes → **filtre résonant** → **écho** →
+  **réverbération** → flux commun. Ces traitements sont mis en service par leur plugin (`EQ_ON`, `GEQ_ON`,
+  `FLT_ON`, `FX_ON` du fichier de réglage, écrits par la page web seule d'après le champ `dsp` des plugins activés :
+  `peq`, `geq10`, `filter`, `echo`) ; hors service, ils ne sont pas calculés ;
 - **filtre résonant** : filtre à variables d'état à intégrateurs trapézoïdaux (même réponse que les filtres du
   *Audio EQ Cookbook*), un étage en 12 dB, deux en 24 dB (Q de Butterworth à 0 % de résonance) ; fréquence,
   résonance et gain lissés sur ~10 ms, coefficients recalculés toutes les 32 trames quand un réglage bouge ; type ou
   pente changés : fondu de 20 ms vers le son d'avant le filtre, changement, puis retour. Stable même balayé très vite ;
+- **écho et réverbération** (moteur 2.3, plugin [Écho et réverbération](Plugin-Écho-et-réverbération)), avec un
+  bypass commun (`FX_BYPASS`). Les niveaux sont des **envois** : au bypass, ou niveau à zéro, plus rien n'entre dans
+  l'effet et sa traîne s'éteint d'elle-même. Quand elle reste sous le demi-bit de poids faible (2⁻²⁵) pendant un tour
+  complet de l'effet, plus rien n'est calculé et la sortie redevient identique au son d'entrée, au bit près ; une
+  traîne encore audible 30 s après l'arrêt de l'envoi est coupée par un fondu de 20 ms. Plugin désactivé : retours
+  coupés en 20 ms. Champ `fx` du fichier des niveaux : écho, réverbération en calcul ;
+  - **écho « à bande »** (`ECHO_LEVEL`, `ECHO_TIME` 10 ms à 2 s, `ECHO_FB` jusqu'à 95 %, `ECHO_TONE`, `ECHO_PING`) :
+    changer le temps fait glisser la tête de lecture (approche en ~50 ms, lecture entre 0,5 et 1,5 fois la vitesse
+    normale), d'où l'effet de hauteur d'un écho à bande ; temps arrêté, retard entier lu sans interpolation.
+    Tonalité : passe-bas à un pôle sur chaque répétition, de plus en plus sombre. Ping-pong : son mono envoyé à
+    gauche, répétitions croisées gauche, droite, gauche… ;
+  - **réverbération** (`REV_LEVEL`, `REV_SIZE`, `REV_TIME`, `REV_DAMP`, `REV_PRE` jusqu'à 250 ms) : pré-délai,
+    4 diffuseurs passe-tout par voie, puis 8 lignes bouclées par une matrice de Hadamard (sans perte), de 37 à 85 ms
+    à taille 100 % (20 % de cela à taille 0), en trames entières, interpolées seulement pendant un changement de
+    taille. Le gain de chaque ligne vient de sa longueur : la durée réglée est la vraie RT60 (décroissance de 60 dB)
+    aux basses fréquences ; un passe-bas par ligne la réduit à 4 kHz selon l'amortissement (100 % : 8 % de la durée).
+    La gauche entre dans les lignes paires, la droite dans les impaires : l'image stéréo est gardée au début de la
+    traîne. Sortie normalisée : changer la durée ne change pas le niveau de la traîne ;
+  - lignes à retard en `float`, réservées une seule fois au démarrage (≈ 3 Mo à 96 kHz, mémoire réellement prise
+    seulement une fois l'effet en service) ; nombres dénormalisés mis à zéro (ils ralentiraient le calcul des
+    traînes qui s'éteignent, bien en dessous du dernier des 24 bits) ;
 - **BitPerfect** : le moteur compte les trames recalculées ; `bitperfect` à 1 dans le fichier des niveaux quand
-  aucune ne l'a été pendant la dernière publication ;
+  aucune ne l'a été pendant la dernière publication (gain nul, égaliseurs, filtre, écho et réverbération en bypass,
+  traîne finie) ;
 - **indicateurs de bande** calculés seulement tant que la page web rafraîchit `/run/audiopitx/bands`, en simple
   précision, quatre bandes à la fois avec NEON (instructions vectorielles des Pi 2 et suivants). Le compilateur de
   Raspberry Pi OS 32 bits vise l'ARMv6 du premier Pi et ne s'en sert pas de lui-même : `install.sh` ajoute
