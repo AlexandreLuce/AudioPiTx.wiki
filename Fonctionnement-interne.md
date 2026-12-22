@@ -5,23 +5,7 @@ page web en Python règle tout. Le reste communique par de petits fichiers en m�
 
 ## Vue d'ensemble
 
-```
-                       ┌──────────────────────── Raspberry Pi ──────────────────────────────────────┐
- carte ADC ──I2S──► ALSA ──► audiopitx-engine (C, root) : gain, égaliseurs, niveaux
-                       │            │ écrit une fois
-                       │            ▼
-                       │   /run/audiopitx/audio : flux audio commun (24 bits stéréo, ≈ 2,7 s à 96 kHz)
-                       │            │ chacun lit à son rythme
-                       │            ├─► audiopitx-vban ──VBAN/UDP─────────────────────────────► Music Assistant…
-                       │            ├─► audiopitx-sendspin ───────────────────────────────────► Music Assistant
-                       │            ├─► audiopitx-dlna ──HTTP─────────────────────────────────► lecteurs DLNA
-                       │            ├─► audiopitx-snapcast ─► snapserver ─────────────────────► lecteurs Snapcast
-                       │            ├─► audiopitx-web (écoute dans le navigateur et l'appli)
-                       │            └─► audiopitx-plugin-ID (Enregistreur, Analyse, Discord…)
-                       │  /dev/shm/audiopitx-level (niveaux, 20/s) ◄── lu par la page, les passerelles, les plugins
-                       │  /run/audiopitx/* (commandes : égaliseur en cours, indicateurs) ◄── écrit par la page
-                       └────────────────────────────────────────────────────────────────────────────┘
-```
+![Vue d'ensemble : la carte ADC envoie le son en I2S à ALSA ; audiopitx-engine (C, root) applique gain, égaliseurs et effets et écrit une fois le flux audio commun /run/audiopitx/audio (24 bits stéréo, ≈ 2,7 s à 96 kHz), que lisent à leur rythme audiopitx-vban et audiopitx-sendspin (vers Music Assistant), audiopitx-dlna (lecteurs DLNA), audiopitx-snapcast avec snapserver (lecteurs Snapcast), audiopitx-web (navigateur, appli) et les plugins. Niveaux dans /dev/shm/audiopitx-level, lus par la page, les passerelles et les plugins ; commandes de la page dans /run/audiopitx/*](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/fonctionnement-interne.svg)
 
 ## Services
 

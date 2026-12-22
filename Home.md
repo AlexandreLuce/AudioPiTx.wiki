@@ -5,13 +5,7 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 
 ![La console d'AudioPiTx : gain d'entrée, vumètres d'entrée et de sortie, égaliseur paramétrique et égaliseur 10 bandes](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/interface-console.png)
 
-```
- Source audio ──► carte ADC ──I2S──► Raspberry Pi ───┬─ VBAN ─────┬─► Music Assistant ──► vos lecteurs
- (niveau ligne)   WM8782 ou          (AudioPiTx :    ├─ Sendspin ─┘
-                  PCM1802            gain, égaliseur) ├─ DLNA ──────────► lecteurs DLNA (PC, Volumio, ampli…)
-                                                      └─ Snapcast ──────► lecteurs Snapcast synchronisés
-                                     + page web, plugins, appli Android
-```
+![Chaîne audio d'AudioPiTx : source au niveau ligne, carte ADC WM8782 ou PCM1802 reliée en I2S au Raspberry Pi 2 à 5 (moteur audio : gain, égaliseurs, effets, flux commun), puis VBAN (UDP 6980) et Sendspin (TCP 8928) vers Music Assistant, DLNA (TCP 8930) vers les lecteurs DLNA, Snapcast (TCP 1704) vers des lecteurs synchronisés, écoute dans le navigateur et l'appli Android, plugins (enregistreur, analyse, Discord)](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/schema-chaine.svg)
 
 > **Version 0.9 (préversion).** AudioPiTx tourne au quotidien sur les Pi de test, mais n'a pas encore été essayé
 > sur assez de configurations différentes pour être déclaré prêt pour la production. Vos essais nous aident :

@@ -18,8 +18,10 @@ d'une télécommande. Ces broches ne gênent pas la carte ADC. **Pi éteint et d
 propose pas ces broches. Les cartes infrarouges toutes faites pour Raspberry Pi (« IR HAT », « LIRC board »)
 utilisent souvent **GPIO18 (broche 12)**, déjà prise par la carte ADC : elles ne conviennent pas.
 
+![Connecteur GPIO avec la carte ADC et la télécommande infrarouge. LED : alimentation 5 V sur la broche 4, commande GPIO12 sur la 32 (1 kΩ vers la base du transistor), masse sur la 34. Récepteur : sortie GPIO27 sur la 13, alimentation 3,3 V sur la 17, masse sur la 14. Carte ADC : broches 2, 6, 12, 35 et 38 ; SCKI de la PCM1802 sur la 7 ; broche 40 réservée à l'I2S](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/branchement-infrarouge-gpio.svg)
+
 <details>
-<summary>Connecteur GPIO, avec la carte ADC</summary>
+<summary>Version texte du schéma</summary>
 
 ```
   Raspberry Pi 2 à 4 · connecteur GPIO 40 broches, vu de dessus
@@ -54,22 +56,7 @@ récepteur OUT ──► GPIO27      <13> <14>  GND             ◄── récep
 Un GPIO ne fournit que quelques milliampères, trop peu pour une LED infrarouge qui porte à plusieurs mètres. Il
 commande donc un transistor, et c'est le 5 V qui alimente la LED (70 à 100 mA, par impulsions).
 
-```
-  5 V (broche 4) ──────────┬──────────────┬──────────┐
-                           │              │          │
-                         47 Ω           + │          │
-                           │          100 µF       100 nF
-                           │              │          │
-                     anode ┴ (patte longue)│          │
-                   LED IR  ▼              │          │
-                   cathode ┬ (côté plat)  │          │
-                           │              │          │
-                           C              │          │
-  GPIO12 (broche 32) ─ 1 kΩ ─ B  BC337    │          │
-                           E              │          │
-                           │              │          │
-  GND (broche 34) ─────────┴──────────────┴──────────┘
-```
+![Circuit de l'émetteur : 5 V (broche 4), résistance de 47 Ω, LED infrarouge (anode en haut, patte longue), collecteur du transistor BC337 ; émetteur du transistor à la masse (broche 34) ; base commandée par GPIO12 (broche 32) à travers 1 kΩ. Entre 5 V et masse, au plus près du transistor : 100 µF électrolytique (+ vers le 5 V) et 100 nF céramique](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/circuit-led-infrarouge.svg)
 
 | Composant              | Conseillé                                       | Équivalents                                          |
 |------------------------|-------------------------------------------------|------------------------------------------------------|
