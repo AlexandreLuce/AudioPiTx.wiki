@@ -1,5 +1,5 @@
 **En bref** : un Raspberry Pi 2 à 5, une carte ADC I2S (WM8782 ou PCM1802), cinq ou six fils, et de préférence un
-câble Ethernet. Aucune soudure avec une WM8782 à cavaliers ; quelques ponts à souder sur la plupart des PCM1802.
+câble Ethernet. Aucune soudure avec une WM8782 à cavaliers ; quelques fils à ajouter sur la carte avec une PCM1802.
 
 ## Raspberry Pi
 
@@ -34,7 +34,7 @@ automatiquement les deux types de carte ci-dessous : rien à régler dans la pag
 | Horloge              | Son quartz de 24,576 MHz                       | Fournie par le Pi (un fil de plus, broche 7)     |
 | Raspberry Pi         | 2, 3, 4 et 5                                   | 2, 3, 4, Zero 2 W, CM3, CM4 (**pas le Pi 5**)    |
 | Fréquence            | Choisie par cavalier sur la carte (et dans la page) | Choisie dans la page seulement               |
-| Préparation          | Cavaliers                                      | Ponts à souder ou fils vers le 3,3 V             |
+| Préparation          | Cavaliers                                      | Fils vers la broche 3,3 V de la carte            |
 | Qualité              | Référence                                      | Un peu moins bonne dans les aigus (gigue de l'horloge du Pi) |
 | Branchement          | [Branchement WM8782](Branchement-WM8782)       | [Branchement PCM1802](Branchement-PCM1802)       |
 

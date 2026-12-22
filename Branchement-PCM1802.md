@@ -18,18 +18,18 @@ LRCK : le Pi reste esclave I2S, comme avec la WM8782.
 | **SCK** (SCKI)| GPIO4 (GPCLK0)    | **7**             | Horloge système (Pi → ADC)                   |
 | **+5V**       | 5 V               | **2**             | Alimentation (régulateur 3,3 V sur la carte) |
 | **GND**       | GND               | **6** (ou 9, 39)  | Masse                                        |
-| **POW**       | 3,3 V de la carte | –                 | À relier au **3.3V** de la carte : à l'état bas, la PCM1802 est en veille |
+| **PDW** (ou POW) | 3,3 V de la carte | –              | À relier au **3.3V** de la carte : à l'état bas, la PCM1802 est en veille |
 | FSY           | *non connecté*    | –                 | Sortie en mode maître                        |
-| 3.3V          | –                 | –                 | Sortie du régulateur de la carte : sert à POW et aux réglages ci-dessous |
+| 3.3V          | –                 | –                 | Sortie du régulateur de la carte (alimenté par le +5V) : sert à PDW et aux réglages ci-dessous ; rien à brancher sur le Pi |
 
-![Branchement de la carte PCM1802 sans quartz sur le connecteur GPIO 40 broches : +5V sur la broche 2, GND sur la 6, SCK sur la 7 (GPIO4, horloge fournie par le Pi), BCK sur la 12 (GPIO18), LRCK sur la 35 (GPIO19), DOUT sur la 38 (GPIO20) ; sur la carte, POW, MD0, MD1 et FMT0 reliés au 3.3V, OSR à 0, FSY non connecté](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/branchement-pcm1802.svg)
+![Branchement de la carte PCM1802 sans quartz sur le connecteur GPIO 40 broches : +5V sur la broche 2, GND sur la 6, SCK sur la 7 (GPIO4, horloge fournie par le Pi), BCK sur la 12 (GPIO18), LRCK sur la 35 (GPIO19), DOUT sur la 38 (GPIO20) ; sur la carte, fils à ajouter de la broche 3.3V (sortie du régulateur) vers PDW, MD0, MD1 et FMT0, OSR à 0, FSY non connecté](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/branchement-pcm1802.svg)
 
 Pour repérer les broches du Pi : voir [Branchement WM8782](Branchement-WM8782#les-cinq-fils) (même connecteur).
 
 ## Réglages de la carte
 
-Plots à souder, ou fils vers la broche **3.3V** de la carte. Sans rien, chaque broche est à 0 (résistance interne
-de la PCM1802).
+Fils vers la broche **3.3V** de la carte (souder les ponts ne suffit pas : voir la note sous le tableau). Sans rien,
+chaque broche est à 0 (résistance interne de la PCM1802).
 
 | Broche          | Niveau        | Pourquoi                                                                 |
 |-----------------|---------------|--------------------------------------------------------------------------|
@@ -40,8 +40,14 @@ de la PCM1802).
 | **OSR**         | **0**         | Obligatoire à 88,2 et 96 kHz. Certaines cartes le tirent à 1 par une résistance de 10 kΩ : le relier alors à GND |
 | BYPAS           | 0             | Filtre de la composante continue actif                                   |
 
-Sur certaines cartes, les plots « + » de la face inférieure ne sont reliés à rien : il faut alors un fil entre eux
-et la broche **3.3V** de la carte. **Vérifiez au voltmètre**, carte alimentée : MD0, MD1, FMT0 et POW à 3,3 V.
+> **À savoir : les plots « + » ne sont pas reliés au 3,3 V.** Sur la carte CJMCU ci-dessous (et d'autres), le
+> régulateur de la carte produit bien le 3,3 V à partir du +5V et le sort sur sa broche **3.3V**, mais le côté « + »
+> des ponts BYPAS, MODE0, MODE1, FMT0 et FMT1 n'y est pas relié : un pont soudé seul laisse la broche à 0. Ajoutez
+> un fil, **sur la carte**, entre sa broche **3.3V** et le côté « + » de **MODE0**, **MODE1** et **FMT0**, ainsi que
+> la broche **PDW**. Rien de plus à brancher sur le Pi. **Vérifiez au voltmètre**, carte alimentée : PDW, MODE0,
+> MODE1 et FMT0 à 3,3 V.
+
+![Dos de la carte CJMCU PCM1802 : broches SCK, PDW, LRCK, FSY, BCK, DOUT, GND, 3.3V et +5V à gauche ; au centre, ponts BYPAS, MODE0, MODE1, FMT0, FMT1 et OSR, chacun avec un plot « + » (« − » pour OSR)](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/pcm1802-cjmcu-dessous.png)
 
 ## Fréquence et reconnaissance
 

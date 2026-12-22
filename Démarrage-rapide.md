@@ -16,7 +16,7 @@ Détails et conseils d'achat : [Matériel](Matériel).
 
 Avant de la brancher, mettez la carte en **maître** (c'est elle qui donne la cadence) et en format **I2S** :
 - **WM8782** : cavaliers *M/S* sur *Master*, format *I2S*, fréquence *96 kHz* ([détails](Branchement-WM8782#cavaliers-et-ponts-de-soudure)) ;
-- **PCM1802** : MODE0, MODE1, FMT0 et POW reliés au 3,3 V de la carte ([détails](Branchement-PCM1802#réglages-de-la-carte)).
+- **PCM1802** : MODE0, MODE1, FMT0 et PDW reliés par un fil à la broche 3.3V de la carte ; les plots « + » des ponts n'y sont pas reliés ([détails](Branchement-PCM1802#réglages-de-la-carte)).
 
 ## 2. Brancher la carte au Pi
 

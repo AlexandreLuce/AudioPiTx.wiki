@@ -10,7 +10,7 @@ et le journal.
 | Pas de carte `I2S-ADC` dans `arecord -l`         | Overlay non chargé : vérifier `/boot/firmware/config.txt` (`dtparam=i2s=on`, `dtoverlay=i2s-adc-slave`), redémarrer le Pi après l'installation |
 | « Pas de signal I2S » sur la page                | Aucun échantillon depuis 1 s : carte pas en **Master**, non alimentée, BCK / LRCK mal branchés |
 | `arecord` bloque, « Input/output error »         | Pas d'horloges : carte pas en **Master**, BCK / LRCK inversés, ou carte non alimentée |
-| PCM1802 : « Pas de signal I2S »                  | POW pas à 3,3 V (veille), MD0 / MD1 pas à 3,3 V (carte esclave), SCK pas sur la broche 7, ou Pi 5 ([Branchement PCM1802](Branchement-PCM1802)) |
+| PCM1802 : « Pas de signal I2S »                  | PDW pas à 3,3 V (veille), MD0 / MD1 pas à 3,3 V (carte esclave ; plots « + » non reliés à la broche 3.3V de la carte), SCK pas sur la broche 7, ou Pi 5 ([Branchement PCM1802](Branchement-PCM1802)) |
 | PCM1802 : silence ou bruit à 88,2 / 96 kHz seulement | OSR à 1 : le relier à GND                           |
 | Vumètre au plancher, pas d'erreur                | DOUT mal branché (GPIO20, broche 38), ou pas de signal de la source |
 | Son trop rapide, trop lent ou haché              | Carte à quartz : fréquence de la page différente de celle du cavalier |
