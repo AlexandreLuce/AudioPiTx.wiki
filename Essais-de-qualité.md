@@ -232,39 +232,67 @@ trouvés.
 
 ### Méthode d'analyse
 
-Le bilan de la WM8782 a suivi ces étapes, avec Python, `numpy` et `scipy`. Elles valent pour toute carte.
+`analyser.py` fait tout le bilan d'une capture, plage par plage. Il demande Python et `numpy`, environ 2 Go de
+mémoire et 3 min par tour : le lancer sur le PC, pas sur le Pi.
 
-1. **Recaler la capture sur le fichier.** `recaler.py` le fait :
+```
+python analyser.py cap.wav [--ref cap_bypass.wav] [--json resultats.json]
+```
+
+Il recale la capture, analyse chaque tour complet et affiche le bilan ; `--json` garde tous les résultats. Une
+valeur sous le bruit est donnée comme limite (« < »). Une harmonique ou une diaphonie qui tombe sur une raie déjà
+présente au silence est marquée « * » ; une telle harmonique est retirée de la THD. Les étapes valent pour toute
+carte :
+
+1. **Recaler la capture sur le fichier.** `recaler.py` le fait, seul ou appelé par `analyser.py` :
    `python recaler.py cap.wav plan.tsv` (WAV 16, 24 ou 32 bits ; un FLAC se décode d'abord avec `flac -d`).
    Il donne la position de chaque repère à une fraction d'échantillon près, l'ordre et la polarité des voies, leur
-   décalage, l'écart d'horloge sur un tour complet, et l'heure de chaque plage dans la capture. Il lit le WAV par
-   morceaux (quelques dizaines de Mo de mémoire), mais une capture décodée est grosse : le lancer sur le PC. Chaque
-   plage se découpe ensuite à partir du plan, avec 1 s de marge au début et 0,5 s à la fin, pour ignorer les fondus.
-2. **Mesurer l'écart d'horloge.** `recaler.py` le donne sur un tour complet. Sans les deux repères, on lit la
-   fréquence du sinus long (plage 37) par moindres carrés : 3 150 Hz × (1 + écart). Pour le bilan WM8782, l'écart
-   entre le lecteur et la carte était de −7,7 ppm. On en tient compte partout où l'on compare au fichier : rapport de
-   rééchantillonnage = 96 000 / 44 100 / (1 + écart).
+   décalage, l'écart d'horloge sur un tour complet, et l'heure de chaque plage dans la capture. Chaque plage est
+   découpée avec 1 s de marge au début et 0,5 s à la fin, pour ignorer les fondus.
+2. **Mesurer l'écart d'horloge.** Les deux repères le donnent sur un tour complet ; le sinus long (plage 37) le
+   confirme : 3 150 Hz × (1 + écart), et son pleurage. Pour le bilan WM8782, l'écart entre le lecteur et la carte
+   était de −7,7 ppm. Chaque fréquence du fichier est lue à f × (1 + écart) dans la capture.
 3. **Sinus** : on ajuste par moindres carrés, sur toute la durée du palier, le fondamental et les harmoniques 2 à 10,
-   à leur fréquence exacte. On obtient le niveau, la THD (harmoniques) et la THD+N (le reste, filtré de 20 Hz à
-   20 kHz). Sur 8 s, une harmonique se lit à plus de 40 dB sous le bruit de fond. Sur une capture à 96 kHz, on
-   garde les harmoniques jusqu'à la bande de l'ADC (43 kHz) : la THD des plages 41 à 66 va alors jusqu'à 20 kHz. On
-   vérifie aussi, sur le silence, qu'aucune raie parasite ne tombe sur une harmonique (6 000,3 Hz pour le bilan
-   WM8782).
-4. **Bruit** : sur le silence numérique, valeur RMS après un filtre de 20 Hz à 20 kHz, puis avec la pondération A.
-   Le spectre (Welch, 16 384 points) montre la forme du bruit et les raies parasites. La cohérence entre voies dit si
-   le bruit est commun (masse, alimentation) ou propre à chaque voie.
+   à leur fréquence exacte. On obtient le niveau, la THD (harmoniques) et la THD+N (le reste, de 20 Hz à 20 kHz). Sur
+   6 s, une harmonique se lit à plus de 40 dB sous le bruit de fond. Sur une capture à 96 kHz, la THD prend les
+   harmoniques jusqu'à la bande de l'ADC (43 kHz) : celle des plages 41 à 66 va alors jusqu'à 20 kHz. La THD
+   « jusqu'à 20 kHz » est donnée aussi.
+4. **Bruit** : sur le silence numérique, valeur RMS de 20 Hz à 20 kHz, avec la pondération A et sur toute la bande.
+   Ronflement et raies parasites sont lus sur une densité spectrale fine (cases de 0,37 Hz), qui tolère la dérive du
+   secteur. La cohérence entre voies dit si le bruit est commun (masse, alimentation) ou propre à chaque voie.
 5. **Diaphonie** : sur les sinus d'une seule voie (plages 13, 14 et 41 à 66), on ajuste sur l'autre voie un sinus à
    la fréquence exacte du signal : le rapport des amplitudes donne la diaphonie à cette fréquence, bien sous le bruit
-   de fond. Sur le bruit rose (plages 15, 16) ou les balayages d'une voie (34, 35), interspectre entre la voie
-   alimentée et l'autre : seule la part cohérente compte, le bruit de fond de l'autre voie ne fausse pas le
-   résultat.
-6. **Réponse en fréquence et polarité** : fonction de transfert entre le fichier rééchantillonné et la capture
-   (interspectre sur le bruit rose), et niveau de chaque palier de fréquence. Le signe du gain donne la polarité ; la
-   pente de la phase donne l'écart de temps entre les voies.
-7. **Intermodulation** : SMPTE, raies à 7 kHz ± 60 Hz, ± 120 Hz… sur la plage 31, rapportées à la raie de 7 kHz ;
-   CCIF, raies à 1 kHz, 18 et 21 kHz sur la plage 67, rapportées à l'un des deux sinus.
-8. **Deux tours** : chaque mesure est faite sur chacun des tours. Les deux résultats doivent concorder à quelques
+   de fond. Sur les balayages d'une voie (34, 35), par tiers d'octave ; le bruit est mesuré sur la même réponse,
+   2,5 s plus loin (« < » : sous ce bruit).
+6. **Réponse en fréquence et polarité** : niveau de chaque palier de fréquence, et balayage des deux voies (33)
+   déconvolué (méthode de Farina). La réponse impulsionnelle est prise de 0,25 s avant à 0,5 s après son pic : une
+   fenêtre plus courte avant le pic fausse le grave. Elle est rapportée à la même déconvolution du balayage du
+   fichier, qui corrige les bords de bande et les fondus. Le signe du pic donne la polarité, la pente de la phase
+   l'écart de temps entre les voies.
+7. **Intermodulation et gigue** : SMPTE, raies à 7 kHz ± 60 Hz, ± 120 Hz… sur la plage 31, rapportées à la raie de
+   7 kHz ; CCIF, raies à 1 kHz, 18 et 21 kHz sur la plage 67, rapportées à l'un des deux sinus. J-test (36) : le
+   carré de 1 LSB du signal a lui-même des harmoniques sur 11 025 Hz ± k × 229,7 Hz, vers −122 dBc. Seule une
+   raie de la capture plus forte de 6 dB que celle du disque compte comme gigue.
+8. **Impulsions et traîne** : filtre adapté à l'impulsion, au-dessus de 300 Hz pour écarter le passe-haut de la
+   chaîne et le ronflement, crête interpolée entre les échantillons. Donne le gain et la polarité du son direct, puis
+   chaque écho : temps, niveau, voie, au-dessus de 6 fois le bruit (vers −64 dB). Salves de bruit rose : décroissance
+   par octave, moyenne des cinq salves, RT60 par la pente de −5 à −25 dB. La même mesure sur le fichier donne la
+   limite : sans réverbération, on lit « < » la décroissance du filtre d'octave seul (15 à 50 ms).
+9. **Deux tours** : chaque mesure est faite sur chacun des tours. Les deux résultats doivent concorder à quelques
    centièmes de dB.
+
+`analyser.py` a été vérifié sur une fausse capture d'une chaîne connue :
+
+- gain, passe-haut de 8 Hz, coupure à 60 kHz ;
+- diaphonie qui monte de 6 dB par octave ;
+- distorsion d'ordres 2 et 3 ;
+- ronflement, raie parasite, bruit ;
+- −7,7 ppm d'écart d'horloge, polarité inversée.
+
+Il retrouve chaque valeur à 0,1 dB près, et la diaphonie jusqu'à −93 dB. Sur des effets simulés, il a donné :
+
+- l'écho de 120 ms à −12 dB et l'écho croisé de 240 ms à −18 dB, sans faux écho sur la chaîne seule ;
+- une réverbération de RT60 0,8 s et 2 s à 10 % près.
 
 ### Pièges
 
@@ -285,11 +313,11 @@ Le disque sert aussi à essayer le traitement d'AudioPiTx plutôt que la chaîne
   fréquence (plages 17 à 30) et compare la sortie du moteur à la théorie
   (voir [Plugin Filtre résonant](Plugin-Filtre-résonant)) : `python3 mesure_filtre.py` (deux tours par défaut).
   Les plages d'une seule voie (41 à 66) sont écartées.
-- **Filtre et égaliseurs, hors ligne** : capturer un tour en bypass, puis un tour avec le réglage à essayer. Le
-  rapport des deux captures, sur les balayages (plages 33 à 35) ou le multiton (39), donne la réponse du moteur
-  seul : celle de la chaîne s'annule.
-- **Écho et réverbération** : les impulsions (plage 68) donnent le temps et le niveau de chaque répétition de l'écho,
-  et le ping-pong (une voie à la fois). Les salves de bruit rose (38) donnent la durée de la traîne (RT60) par octave.
+- **Filtre et égaliseurs, hors ligne** : capturer un tour en bypass, puis un tour avec le réglage à essayer.
+  `python analyser.py reglage.wav --ref bypass.wav` donne la réponse du moteur seul, rapport des deux captures sur
+  le balayage (plage 33) et sur chaque palier de fréquence : celle de la chaîne s'annule.
+- **Écho et réverbération** : avec `analyser.py`, les impulsions (plage 68) donnent le temps et le niveau de chaque
+  répétition de l'écho, et le ping-pong (une voie à la fois). Les salves de bruit rose (38) donnent la durée de la traîne (RT60) par octave.
   La musique sans réverbération (69) sert à l'écoute. Les impulsions sont espacées de 6 s : au-delà d'une traîne de
   6 s environ, la réverbération déborde sur l'impulsion suivante.
 
