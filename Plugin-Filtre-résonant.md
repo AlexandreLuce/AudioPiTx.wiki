@@ -25,6 +25,18 @@ Installer le plugin puis l'**activer** (onglet *Plugins*) : la carte **Filtre r�
 Tous les changements (bouton tourné, type, pente, bypass) se font **sans clic** : réglages lissés sur 10 ms ; type
 ou pente changés et bypass par un fondu de 20 ms.
 
+## Préréglages
+
+Trois boutons **1** **2** **3** et **Rec** dans l'en-tête de la carte (visibles aussi carte repliée) :
+- un appui **rappelle** le préréglage (type, pente, fréquence, résonance et gain, sans toucher au bypass) ; le numéro du préréglage en cours est
+  allumé tant qu'on n'a rien changé ; le survol d'un numéro montre son nom et ses réglages ;
+- **Rec** puis un numéro **enregistre** le réglage en cours dans ce préréglage (Rec de nouveau, Échap ou 8 s sans
+  choix : annulé).
+
+Préréglages d'usine : 1 sourdine (passe-bas 700 Hz, 24 dB), 2 téléphone (passe-bande 1,5 kHz), 3 coupe-graves (passe-haut 200 Hz, 24 dB). Ils sont gardés sur le Pi par le plugin (communs à tous les navigateurs). La carte
+du plugin (onglet *Plugins*) a les mêmes boutons, ainsi que **Préréglages d'usine** (plugin Filtre résonant 1.1.0 ou plus
+récent ; avec une version plus ancienne, les boutons de la console restent grisés).
+
 ## Avec la surface de contrôle MIDI
 
 Le [plugin MIDI](Plugin-Surface-de-contrôle-MIDI) (1.2.0 ou plus) propose, dans le groupe *Filtre résonant* :

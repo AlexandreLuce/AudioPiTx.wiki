@@ -15,6 +15,18 @@ Installer le plugin puis l'**activer** (onglet *Plugins*) : l'égaliseur appara�
   **Bypass** et **À plat**. Le [plugin MIDI](Plugin-Surface-de-contrôle-MIDI) et l'[appli Android](Appli-Android)
   peuvent aussi le piloter.
 
+## Préréglages
+
+Trois boutons **1** **2** **3** et **Rec** dans l'en-tête de la carte (visibles aussi carte repliée) :
+- un appui **rappelle** le préréglage (les dix bandes, sans toucher au bypass) ; le numéro du préréglage en cours est
+  allumé tant qu'on n'a rien changé ; le survol d'un numéro montre son nom et ses réglages ;
+- **Rec** puis un numéro **enregistre** le réglage en cours dans ce préréglage (Rec de nouveau, Échap ou 8 s sans
+  choix : annulé).
+
+Préréglages d'usine : 1 loudness, 2 voix, 3 rock. Ils sont gardés sur le Pi par le plugin (communs à tous les navigateurs). La carte
+du plugin (onglet *Plugins*) a les mêmes boutons, ainsi que **Préréglages d'usine** (plugin Égaliseur 10 bandes 1.1.0 ou plus
+récent ; avec une version plus ancienne, les boutons de la console restent grisés).
+
 ## Avec l'égaliseur paramétrique
 
 Il agit **après** l'égaliseur paramétrique (s'il est installé), et chacun a son bypass : les deux marchent ensemble

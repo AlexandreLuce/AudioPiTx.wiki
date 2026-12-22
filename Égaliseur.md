@@ -52,6 +52,18 @@ l'autre ne fait pas de clic : la bande repasse par 0 dB.
 - **Remise à zéro** : bandes et gain général à 0 dB, kill et bypass des bandes relâchés (fréquences, largeurs et
   formes conservées).
 
+## Préréglages
+
+Trois boutons **1** **2** **3** et **Rec** dans l'en-tête de la carte (visibles aussi carte repliée) :
+- un appui **rappelle** le préréglage (gain général, et pour chaque bande forme, gain, fréquence, largeur, kill et bypass, sans toucher au bypass) ; le numéro du préréglage en cours est
+  allumé tant qu'on n'a rien changé ; le survol d'un numéro montre son nom et ses réglages ;
+- **Rec** puis un numéro **enregistre** le réglage en cours dans ce préréglage (Rec de nouveau, Échap ou 8 s sans
+  choix : annulé).
+
+Préréglages d'usine : 1 loudness, 2 voix, 3 chaleur. Ils sont gardés sur le Pi par le plugin (communs à tous les navigateurs). La carte
+du plugin (onglet *Plugins*) a les mêmes boutons, ainsi que **Préréglages d'usine** (plugin Égaliseur paramétrique 1.1.0 ou plus
+récent ; avec une version plus ancienne, les boutons de la console restent grisés).
+
 ## Enregistrement des réglages
 
 Les changements s'appliquent **en direct** (moins de 100 ms, transitions lissées) et sont **enregistrés
