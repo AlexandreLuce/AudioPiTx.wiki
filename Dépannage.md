@@ -55,6 +55,13 @@ et le journal.
 | DLNA : Lecteur Windows Media absent de la liste  | Lecteur fermé, ou *Autoriser le contrôle à distance* non coché ; réseau Windows en profil *Public* |
 | DLNA : « annonces impossibles (port 1900 occupé) » | Un autre serveur DLNA tourne sur le Pi (minidlna…) : l'arrêter |
 | DLNA : FLAC, MP3, 16 bits grisés                 | ffmpeg absent : relancer `sudo ./install.sh` avec un accès internet |
+| Snapcast : le lecteur ne trouve pas le Pi        | Autre sous-réseau (mDNS non relayé) : donner l'adresse du Pi au lecteur (`snapclient -h IP-du-pi`) ; pare-feu (TCP 1704) |
+| Snapcast : « Serveur arrêté » (ports déjà pris ?) | Un autre snapserver tourne sur le Pi : l'arrêter (`sudo systemctl disable --now snapserver`), ou choisir *Serveur existant*, adresse `127.0.0.1` |
+| Snapcast : « Serveur injoignable »               | Adresse ou port faux, source TCP pas ajoutée au serveur, ou serveur pas redémarré après l'ajout |
+| Snapcast : « Format refusé »                     | La ligne ajoutée au serveur n'a pas le format de la source (après un changement de format) : la recopier depuis la zone |
+| Snapcast : « Flux absent du serveur »            | Nom du flux différent entre la page et la ligne du serveur |
+| Snapcast : un lecteur décale par rapport aux autres | Lui donner un *retard propre* (ampli, barre de son, Bluetooth) ; en Wi-Fi, augmenter le *retard de lecture* |
+| Snapcast : coupures en Wi-Fi                     | Augmenter le *retard de lecture* (2 s), ou passer au codec Opus (débit plus faible) |
 
 ## Plugins
 
@@ -89,14 +96,16 @@ et le journal.
 Sur le Pi, par `ssh` :
 ```bash
 arecord -l                                   # la carte "I2S-ADC" doit apparaître
-systemctl status audiopitx-emitter audiopitx-web audiopitx-sendspin audiopitx-dlna
+systemctl status audiopitx-emitter audiopitx-web audiopitx-sendspin audiopitx-dlna audiopitx-snapcast
 journalctl -u audiopitx-emitter -f           # journal de l'émetteur, en direct
 journalctl -u audiopitx-sendspin -f          # Sendspin : connexion de MA, début et fin de flux
 journalctl -u audiopitx-dlna -f              # DLNA : lecteurs trouvés, lectures, relances
+journalctl -u audiopitx-snapcast -f          # Snapcast : serveur intégré, lecteurs, copie du flux
 journalctl -u audiopitx-wifi                 # point d'accès de secours
 cat /dev/shm/audiopitx-level                 # niveaux et compteurs publiés par l'émetteur (20 fois par seconde)
 cat /dev/shm/audiopitx-sendspin.json         # état de la passerelle Sendspin
 cat /dev/shm/audiopitx-dlna.json             # état du flux DLNA (lecteurs, auditeurs)
+sudo cat /run/audiopitx-snapcast/status.json # état du flux Snapcast (serveur, lecteurs, horloge)
 cat /etc/default/audiopitx-emitter           # réglages de la source et du flux VBAN
 cat /etc/default/audiopitx-eq                # réglage enregistré de l'égaliseur
 systemctl list-units 'audiopitx-plugin-*'    # plugins installés et leur état

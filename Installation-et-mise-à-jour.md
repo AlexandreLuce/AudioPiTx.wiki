@@ -42,6 +42,9 @@ sudo reboot
   son service ne tourne que si Sendspin est activé dans la page ;
 - installe le flux **DLNA** et `ffmpeg` (formats FLAC, MP3 et 16 bits / 48 kHz) ; son service ne tourne que si DLNA
   est activé dans la page ;
+- installe le flux **Snapcast** et le serveur `snapserver` (paquet Debian, dont le service propre est désactivé : la
+  page le lance elle-même) ; un snapserver déjà installé n'est pas touché. Le service ne tourne que si Snapcast est
+  activé dans la page ;
 - copie les **plugins** fournis dans le catalogue (aucun n'est installé d'office) ;
 - sur un Pi avec Wi-Fi : installe le service du **point d'accès de secours**, crée son nom et son mot de passe,
   propres à ce Pi, et les **affiche à la fin** : notez-les ([Wi-Fi](WiFi)).
@@ -53,7 +56,8 @@ Ouvrir **http://audiopitx.local** (ou `http://IP-du-pi`), onglet **Flux & régla
 - **Fréquence** : `96 kHz` (celle du cavalier d'une carte à quartz) ;
 - **Résolution** : `16 bits` pour commencer, puis `24 bits` si votre lecteur ou Music Assistant l'accepte.
 
-Puis choisir un ou plusieurs flux : [Flux VBAN](Flux-VBAN), [Flux Sendspin](Flux-Sendspin), [Flux DLNA](Flux-DLNA).
+Puis choisir un ou plusieurs flux : [Flux VBAN](Flux-VBAN), [Flux Sendspin](Flux-Sendspin), [Flux DLNA](Flux-DLNA),
+[Flux Snapcast](Flux-Snapcast).
 
 ## Mise à jour
 

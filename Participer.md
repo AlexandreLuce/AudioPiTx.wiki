@@ -7,7 +7,7 @@ même si tout a marché.
 [Ouvrez une issue « Retour d'essai »](https://github.com/AlexandreLuce/AudioPiTx/issues/new/choose) avec :
 - le **modèle de Pi** et le système (32 ou 64 bits) ;
 - la **carte ADC** (modèle, vendeur, photo si possible) et la fréquence utilisée ;
-- les **flux** utilisés (VBAN, Sendspin, DLNA) et les **lecteurs** (Music Assistant et sa version, modèle d'ampli,
+- les **flux** utilisés (VBAN, Sendspin, DLNA, Snapcast) et les **lecteurs** (Music Assistant et sa version, modèle d'ampli,
   de TV, logiciel…) ;
 - ce qui a marché, ce qui n'a pas marché, et le journal en cas d'erreur ;
 - si vous avez le plugin [Analyse audio](Plugin-Analyse-audio) : le bruit de fond à vide, le rapport signal/bruit,
@@ -27,8 +27,8 @@ Faille de sécurité : voir [Sécurité](Sécurité#signaler-une-faille).
 ## Proposer une idée
 
 Ouvrez une issue pour en discuter. Les grands chantiers prévus sont dans la
-[feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md) : mesures des cartes ADC,
-Snapcast, plugins filtre résonant et émetteur infrarouge, stockage USB pour l'enregistreur.
+[feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md) : mesures de la carte PCM1802,
+plugin filtre résonant.
 
 ## Contribuer au code
 

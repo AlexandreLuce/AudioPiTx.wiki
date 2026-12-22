@@ -15,6 +15,7 @@ fait ([Bilan WM8782](Bilan-WM8782)) ; celui de la PCM1802 est le chantier 2 de l
 | Enregistreur WAV / FLAC (niveau 5)               | 17 % / 33 %           |                 |
 | Analyse audio, page fermée / ouverte             | 18 % / 39 %           | 10 % / 20 %     |
 | Discord en diffusion / hors du salon             | ≈ 45 % / 2 %          |                 |
+| Snapcast, serveur intégré, un lecteur (FLAC / PCM) | voir ci-dessous     |                 |
 | Surface de contrôle MIDI                         | négligeable           |                 |
 
 Calcul des égaliseurs dans l'émetteur, sur un Pi 2 (sans page ouverte / avec une page qui affiche les indicateurs
@@ -33,6 +34,23 @@ Les ajouts de la 0.9.1 ne coûtent rien de mesurable (Pi 3, 2 min par mesure, m�
 - **Analyse audio 1.1.0** : 9,7 % page fermée et 20,5 % page ouverte, contre 9,8 et 19,9 % pour la 1.0.1, sur le
   même disque de test.
 
+**Snapcast** (0.9.4), Pi 2, 96 kHz / 24 bits, serveur intégré, un lecteur sur le Pi 3, 40 s par mesure :
+
+| Processus                         | Un lecteur à l'écoute | Aucun lecteur |
+|-----------------------------------|-----------------------|---------------|
+| `snapserver`, codec FLAC / PCM    | 18,5 % / 8,8 %        | 0,7 à 1,4 %   |
+| Passerelle `audiopitx-snapcast`   | 10,7 %                | 1,1 à 1,5 %   |
+| Émetteur (copie locale du flux)   | + 6 % (22,9 % contre 17,1 %) | + 0    |
+
+La passerelle passe surtout son temps à recevoir les paquets (375 par seconde) : conversion 24 → 32 bits 1,4 %,
+traitement des paquets 0,9 %, envoi et réception 2 %. Lire les paquets par lots de 10 ms n'a rien changé.
+
+Son vérifié au bit près entre la capture du Pi 2 et la sortie d'un lecteur sur le Pi 3 : 6,2 M trames (65 s) avec
+le serveur intégré, 4,3 M trames (45 s) vers un serveur existant ; seules différences, 10 trames doublées une à une
+par le lecteur lui-même pour se synchroniser. Écart d'horloge de la PCM1802 du Pi 2 : + 1,9 à 2 ppm. Avec la priorité
+temps réel, aucun recalage du serveur ni correction chez le lecteur en 5 min ; sans elle, un recalage toutes les 5 à
+20 s (FLAC, Pi 2).
+
 Avec tous les services en marche (émetteur, DLNA, page web, Wi-Fi, égaliseur 10 bandes, MIDI, Enregistreur), le
 Pi 3 est occupé à environ 10 % au total ; 0 débordement ALSA.
 
@@ -47,6 +65,7 @@ Pi 3 est occupé à environ 10 % au total ; 0 débordement ALSA.
 | DLNA vers Lecteur Windows Media (FLAC)      | 1,3 s                                            |
 | DLNA vers Lecteur Windows Media (WAV · L16 · MP3) | 3,2 · 3,7 à 5,7 · 6,2 s                    |
 | Discord (plugin seul)                       | 60 à 150 ms, plus le réseau et le client         |
+| Snapcast                                    | retard de lecture choisi (1 s par défaut), le même pour tous les lecteurs |
 
 Les conversions DLNA (FLAC, MP3, 16 bits) passent par ffmpeg sans analyse préalable de l'entrée ; l'audio accumulé
 pendant son lancement (environ 1 s sur un Pi 2) est écarté : la conversion n'ajoute que quelques dizaines de

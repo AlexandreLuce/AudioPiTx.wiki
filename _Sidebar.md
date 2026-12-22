@@ -20,6 +20,7 @@
 - [VBAN (Music Assistant)](Flux-VBAN)
 - [Sendspin (Music Assistant)](Flux-Sendspin)
 - [DLNA (sans Music Assistant)](Flux-DLNA)
+- [Snapcast (multipièce)](Flux-Snapcast)
 
 **Plugins**
 - [Présentation](Plugins)

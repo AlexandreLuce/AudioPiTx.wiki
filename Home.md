@@ -8,7 +8,8 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 ```
  Source audio ──► carte ADC ──I2S──► Raspberry Pi ───┬─ VBAN ─────┬─► Music Assistant ──► vos lecteurs
  (niveau ligne)   WM8782 ou          (AudioPiTx :    ├─ Sendspin ─┘
-                  PCM1802            gain, égaliseur) └─ DLNA ──────────► lecteurs DLNA (PC, Volumio, ampli…)
+                  PCM1802            gain, égaliseur) ├─ DLNA ──────────► lecteurs DLNA (PC, Volumio, ampli…)
+                                                      └─ Snapcast ──────► lecteurs Snapcast synchronisés
                                      + page web, plugins, appli Android
 ```
 
@@ -23,7 +24,7 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 | Savoir si AudioPiTx est fait pour vous         | [Questions fréquentes](Questions-fréquentes), puis [Matériel](Matériel) |
 | Monter et installer votre premier émetteur     | **[Démarrage rapide](Démarrage-rapide)** : du carton au premier son, pas à pas |
 | Écouter dans Music Assistant                   | [Flux VBAN](Flux-VBAN) ou [Flux Sendspin](Flux-Sendspin)              |
-| Écouter sans Music Assistant                   | [Flux DLNA](Flux-DLNA), ou l'écoute dans le navigateur ([Page web](Page-web)) |
+| Écouter sans Music Assistant                   | [Flux DLNA](Flux-DLNA), [Flux Snapcast](Flux-Snapcast) (plusieurs pièces synchronisées), ou l'écoute dans le navigateur ([Page web](Page-web)) |
 | Régler le son                                  | [Page web](Page-web) (gain d'entrée, vumètres) et [Égaliseur](Égaliseur) |
 | Ajouter une fonction (enregistrer, mesurer…)   | [Plugins](Plugins)                                                    |
 | Résoudre un problème                           | [Dépannage](Dépannage)                                                |
@@ -32,8 +33,8 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 
 ## Ce que fait AudioPiTx
 
-- **Trois flux réseau, utilisables ensemble** : VBAN et Sendspin pour Music Assistant, DLNA pour les lecteurs du
-  réseau (PC Windows, Volumio, amplis et TV).
+- **Quatre flux réseau, utilisables ensemble** : VBAN et Sendspin pour Music Assistant, DLNA pour les lecteurs du
+  réseau (PC Windows, Volumio, amplis et TV), Snapcast pour jouer au même instant dans plusieurs pièces.
 - **Haute résolution** : jusqu'à 96 kHz / 24 bits stéréo, transmis sans conversion.
 - **Réglage du son** : gain d'entrée, égaliseur paramétrique 4 bandes, égaliseur graphique 10 bandes (plugin),
   vumètres, appliqués en direct et sans clic.
@@ -54,7 +55,7 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 **Utiliser** : [Page web](Page-web) · [Égaliseur](Égaliseur) · [Wi-Fi](WiFi) ·
 [Sauvegarde et entretien](Sauvegarde-et-entretien) · [Sécurité](Sécurité) · [Appli Android](Appli-Android)
 
-**Flux** : [Flux VBAN](Flux-VBAN) · [Flux Sendspin](Flux-Sendspin) · [Flux DLNA](Flux-DLNA)
+**Flux** : [Flux VBAN](Flux-VBAN) · [Flux Sendspin](Flux-Sendspin) · [Flux DLNA](Flux-DLNA) · [Flux Snapcast](Flux-Snapcast)
 
 **Plugins** : [Plugins](Plugins) · [Alerte de signal](Plugin-Alerte-de-signal) ·
 [Enregistreur](Plugin-Enregistreur) · [Analyse audio](Plugin-Analyse-audio) ·

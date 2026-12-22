@@ -87,6 +87,7 @@ Une ou plusieurs de ces voies, selon votre installation :
 | Music Assistant 2.11 ou plus     | Activez **Sendspin** (onglet *Flux & réglages*), puis approuvez l'entrée dans Music Assistant : [Flux Sendspin](Flux-Sendspin) |
 | Music Assistant, autre version   | Ajoutez le fournisseur **VBAN Receiver** dans Music Assistant : [Flux VBAN](Flux-VBAN) |
 | Des lecteurs DLNA (PC Windows, Volumio, ampli réseau, TV) | Activez **DLNA**, puis **Lire** sur un lecteur : [Flux DLNA](Flux-DLNA) |
+| Plusieurs pièces à faire jouer ensemble, sans Music Assistant | Activez **Snapcast**, puis installez `snapclient` (ou l'appli Snapcast) dans chaque pièce : [Flux Snapcast](Flux-Snapcast) |
 
 ## 9. Et ensuite ?
 

@@ -1,15 +1,15 @@
 ## À quoi sert AudioPiTx ?
 
 À écouter une source **analogique** (platine vinyle avec préampli, lecteur CD, cassette, TV, radio…) sur les
-lecteurs **réseau** de la maison : enceintes et groupes de Music Assistant, lecteurs DLNA, navigateur, téléphone,
+lecteurs **réseau** de la maison : enceintes et groupes de Music Assistant, lecteurs DLNA et Snapcast, navigateur, téléphone,
 salon Discord. Il peut aussi l'enregistrer et la mesurer.
 
 ## Faut-il Music Assistant ?
 
 Non. Avec Music Assistant, le Pi devient une source de plus (flux [VBAN](Flux-VBAN) ou [Sendspin](Flux-Sendspin)),
 avec l'écoute synchronisée dans plusieurs pièces. Sans lui, le [flux DLNA](Flux-DLNA) joue directement sur un PC
-Windows, Volumio, un ampli réseau ou une TV, et la page web comme l'[appli Android](Appli-Android) savent écouter
-le flux.
+Windows, Volumio, un ampli réseau ou une TV ; le [flux Snapcast](Flux-Snapcast) joue au même instant dans plusieurs
+pièces ; la page web comme l'[appli Android](Appli-Android) savent écouter le flux.
 
 ## Quel Raspberry Pi choisir ?
 
@@ -29,7 +29,7 @@ platines, ou dans l'ampli : prenez sa sortie *Rec Out* ou *Tape Out*).
 
 ## Quelle qualité ?
 
-Jusqu'à **96 kHz / 24 bits** stéréo, transmis sans conversion en VBAN, Sendspin et DLNA (WAV ou FLAC). Égaliseur en
+Jusqu'à **96 kHz / 24 bits** stéréo, transmis sans conversion en VBAN, Sendspin, DLNA (WAV ou FLAC) et Snapcast (FLAC). Égaliseur en
 bypass et gain à 0 dB, le son est identique au bit près à ce que fournit la carte. La qualité dépend surtout de la
 carte ADC et de la source : les mesures de référence sont en cours ([Mesures](Mesures)).
 
@@ -38,13 +38,14 @@ carte ADC et de la source : les mesures de référence sont en cours ([Mesures](
 - Capture : 2,7 ms.
 - Écoute dans le navigateur : environ 0,25 s.
 - DLNA : de 0,1 s (Volumio) à 1,3 s (Lecteur Windows Media), selon le lecteur ([Flux DLNA](Flux-DLNA#retard)).
+- Snapcast : le retard de lecture choisi, 1 s par défaut, le même pour tous les lecteurs ([Flux Snapcast](Flux-Snapcast#retard)).
 - Music Assistant : selon ses lecteurs et ses réglages.
 
 AudioPiTx convient à l'écoute ; pour un retour de scène en direct, le retard des lecteurs réseau est trop grand.
 
 ## Plusieurs flux à la fois ?
 
-Oui : VBAN, Sendspin, DLNA (plusieurs lecteurs), l'écoute dans le navigateur et les plugins reçoivent le même son en
+Oui : VBAN, Sendspin, DLNA (plusieurs lecteurs), Snapcast, l'écoute dans le navigateur et les plugins reçoivent le même son en
 même temps.
 
 ## Wi-Fi ou Ethernet ?

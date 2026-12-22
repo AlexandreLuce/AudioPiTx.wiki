@@ -32,8 +32,10 @@ Environment=AUDIOPITX_WEB_HOSTS=mon-nom,autre.exemple.fr
   dans le navigateur ne peut pas éteindre le Pi à votre insu. La page refuse aussi d'être affichée dans le cadre
   d'un autre site.
 - **Services sans droits** : les passerelles Sendspin et DLNA et chaque plugin tournent sous un utilisateur créé
-  par systemd (`DynamicUser`), sans droits. Seuls l'émetteur (accès matériel), la page web et le service Wi-Fi
-  tournent en root.
+  par systemd (`DynamicUser`), sans droits ; la passerelle Snapcast et son serveur sous l'utilisateur système
+  `audiopitx-snapcast`, sans droits lui aussi (un utilisateur fixe, pour qu'Avahi annonce le serveur). Seuls
+  l'émetteur (accès matériel), la page web et le service Wi-Fi tournent en root. Le serveur Snapcast reçoit une
+  priorité temps réel bornée (`LimitRTPRIO=10`, sous l'émetteur), sans autre droit.
 - **Fichiers de commande** des services root (égaliseur en cours, VBAN, écoute, Wi-Fi, appairage Sendspin) : dans
   `/run/audiopitx`, où seul root écrit. Les fichiers écrits par les services sans droits ne sont lus que s'ils sont
   ordinaires (ni lien, ni tube nommé).
@@ -46,6 +48,9 @@ Environment=AUDIOPITX_WEB_HOSTS=mon-nom,autre.exemple.fr
 
 - **DLNA** : comme tout serveur DLNA, le flux (port 8930) et le serveur de médias sont accessibles sans mot de passe
   depuis le réseau local.
+- **Snapcast** : le son vers les lecteurs (port 1704) est en clair ; l'API de contrôle de Snapcast (ports 1705 et
+  1780) n'a pas de mot de passe : tout appareil du réseau local peut changer les volumes ou ajouter une source au
+  serveur intégré. *Contrôle : réservé à cette page* la ferme au réseau ([Flux Snapcast](Flux-Snapcast#sécurité)).
 - **VBAN** : le flux part en clair, en UDP, vers l'adresse réglée.
 - **Plugins** : un plugin peut utiliser le réseau et lire le son. **N'installez que des plugins de confiance**.
 - **Sauvegarde** : un fichier exporté avec les mots de passe les contient en clair.

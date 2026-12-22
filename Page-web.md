@@ -4,7 +4,7 @@ fonctionne dans tout navigateur récent, ordinateur ou téléphone.
 
 ## Repères communs
 
-- **En-tête** : une pastille par flux (**VBAN**, **Sendspin**, **DLNA**), l'état de l'égaliseur et le format
+- **En-tête** : une pastille par flux (**VBAN**, **Sendspin**, **DLNA**, **Snapcast**), l'état de l'égaliseur et le format
   transmis ; un clic sur une pastille ouvre la zone correspondante. Bouton ⏻ : éteindre ou redémarrer le Pi.
 - **Zones repliables** : les zones des onglets *Flux & réglages*, *Plugins* et *Système* sont **réduites au
   départ** ; un clic sur l'en-tête (ou sa flèche) les déplie. Le navigateur retient celles que vous avez dépliées.
@@ -58,13 +58,14 @@ Une rangée par flux :
   (paquets perdus quand le réseau est trop lent, envois refusés, débordements de la capture) ;
 - **Sendspin** : connexion à Music Assistant, blocs audio par seconde, signal ;
 - **DLNA** : lecteurs à l'écoute, débit, paquets perdus ;
+- **Snapcast** : lecteurs à l'écoute, écart d'horloge de la carte (ppm) et trames corrigées, incidents ;
 - **Raspberry Pi** : processeur utilisé par l'émetteur, température, durée d'émission.
 
 ## Flux & réglages
 
 ![Onglet Flux & réglages : chaîne audio, zones Source audio, Flux VBAN, Flux Sendspin et Flux DLNA](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/interface-flux.png)
 
-En haut, la **chaîne audio** (entrée → égaliseur → VBAN / Sendspin / DLNA) résume l'état de chaque étage ; un clic
+En haut, la **chaîne audio** (entrée → égaliseur → VBAN / Sendspin / DLNA / Snapcast) résume l'état de chaque étage ; un clic
 mène à ses réglages. Puis une zone par élément, chacune de sa couleur :
 
 1. **Source audio** (ambre, commune à tous les flux) : carte de capture, **carte ADC** (*Automatique*), **fréquence**,
@@ -73,6 +74,7 @@ mène à ses réglages. Puis une zone par élément, chacune de sa couleur :
 2. **Flux VBAN** (turquoise) : voir [Flux VBAN](Flux-VBAN).
 3. **Flux Sendspin** (violet) : voir [Flux Sendspin](Flux-Sendspin).
 4. **Flux DLNA** (rose) : voir [Flux DLNA](Flux-DLNA).
+5. **Flux Snapcast** (orange) : serveur, lecteurs (volume, coupure, retard propre), voir [Flux Snapcast](Flux-Snapcast).
 
 **Appliquer la source** redémarre l'émetteur : une à deux secondes de coupure, sur tous les flux.
 

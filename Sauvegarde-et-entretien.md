@@ -6,7 +6,7 @@ enregistrez beaucoup.
 
 Onglet **Système**, carte **Sauvegarde de la configuration** :
 
-- **Exporter la configuration** télécharge un fichier JSON : source audio, flux VBAN, égaliseur, Sendspin, DLNA,
+- **Exporter la configuration** télécharge un fichier JSON : source audio, flux VBAN, égaliseur, Sendspin, DLNA, Snapcast,
   Wi-Fi (point d'accès de secours, pays, réseaux connus) et plugins installés (marche / arrêt, réglages). Avec
   **Inclure les mots de passe**, il contient aussi ceux du Wi-Fi et des plugins (jeton Discord…) : à garder en
   lieu sûr.
@@ -18,7 +18,8 @@ Onglet **Système**, carte **Sauvegarde de la configuration** :
 
 **Remplacer un Pi** : exporter sur l'ancien, [installer](Installation-et-mise-à-jour) AudioPiTx sur le nouveau,
 restaurer. Ne sont pas copiés : le nom du Pi, son identité Sendspin (Music Assistant le voit comme un nouvel
-appareil, à approuver), son identifiant DLNA et le nom de son point d'accès de secours. Les flux redémarrent pendant
+appareil, à approuver), son identifiant DLNA, les réglages de ses lecteurs Snapcast (volume, retard propre : gardés par le serveur
+Snapcast) et le nom de son point d'accès de secours. Les flux redémarrent pendant
 la restauration (quelques secondes de coupure).
 
 ## Éteindre et redémarrer

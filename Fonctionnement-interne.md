@@ -1,5 +1,5 @@
 **En bref** : pour les curieux et les contributeurs. Un émetteur en C capture la carte et envoie le son ; une page
-web en Python règle tout ; des services séparés (Sendspin, DLNA, plugins) reçoivent une copie locale du flux. Tout
+web en Python règle tout ; des services séparés (Sendspin, DLNA, Snapcast, plugins) reçoivent une copie locale du flux. Tout
 communique par de petits fichiers en mémoire vive et par UDP local.
 
 ## Vue d'ensemble
@@ -11,6 +11,7 @@ communique par de petits fichiers en mémoire vive et par UDP local.
                        │                                 ├─ copie UDP locale ─► audiopitx-web (écoute dans le navigateur)
                        │                                 ├─ copie UDP locale ─► audiopitx-sendspin ──────────► Music Assistant
                        │                                 ├─ copie UDP locale ─► audiopitx-dlna ──HTTP────────► lecteurs DLNA
+                       │                                 ├─ copie UDP locale ─► audiopitx-snapcast ─► snapserver ─► lecteurs Snapcast
                        │                                 └─ copie UDP locale ─► audiopitx-plugin-ID (8 au plus)
                        │  /dev/shm/audiopitx-level (niveaux, 20/s) ◄── lu par la page, les passerelles, les plugins
                        │  /run/audiopitx/* (commandes : égaliseur en cours, VBAN, écoute) ◄── écrit par la page
@@ -25,6 +26,7 @@ communique par de petits fichiers en mémoire vive et par UDP local.
 | `audiopitx-web`       | Page web et API, gestion des plugins, Wi-Fi, sauvegarde       | root         | TCP 80           |
 | `audiopitx-sendspin`  | Passerelle Sendspin (rôle source)                             | sans droits  | TCP 8928         |
 | `audiopitx-dlna`      | Serveur de médias, point de contrôle, flux HTTP               | sans droits  | TCP 8930, UDP 1900 |
+| `audiopitx-snapcast`  | Passerelle Snapcast ; lance le serveur `snapserver` intégré   | sans droits (`audiopitx-snapcast`) | TCP 1704, 1705, 1780 (serveur intégré) |
 | `audiopitx-wifi`      | Point d'accès de secours (surveillance du réseau)             | root         | –                |
 | `audiopitx-plugin-ID` | Un service par plugin activé                                  | sans droits  | selon le plugin (8940 à 8943 pour ceux fournis) |
 
@@ -56,7 +58,7 @@ paquets identiques (en-tête VBAN, 239 trames par paquet en 24 bits stéréo, 25
 
 **Copies locales du flux** : chaque destinataire écrit, chaque seconde, le port UDP local où il attend les paquets,
 dans un fichier : la page web (`/run/audiopitx/monitor`), Sendspin (`/dev/shm/audiopitx-monitor-sendspin`), DLNA
-(`/dev/shm/audiopitx-monitor-dlna`), les plugins (`/run/audiopitx-plugin-ID/monitor`, découverts toutes les 0,5 s).
+(`/dev/shm/audiopitx-monitor-dlna`), Snapcast (`/run/audiopitx-snapcast/monitor`), les plugins (`/run/audiopitx-plugin-ID/monitor`, découverts toutes les 0,5 s).
 L'émetteur relit ces fichiers toutes les 100 ms et n'envoie de copie que s'ils ont moins de 3 s. Ceux écrits par des
 services sans droits ne sont lus que s'ils sont ordinaires (ni lien, ni tube nommé).
 
@@ -98,6 +100,17 @@ ceux chargés au démarrage restent jusqu'au suivant. Le plugin ouvre `/dev/lirc
   passent par un processus `ffmpeg` par lecteur. Chaque lecteur a sa file d'attente (≈ 3,7 s) : s'il lit plus
   lentement que la source, les paquets les plus anciens sont perdus. Identifiant UPnP et préférences des lecteurs :
   `/var/lib/audiopitx-dlna`.
+- **Snapcast** (Python standard) : regroupe les paquets en blocs de 20 ms, passe le 24 bits sur 4 octets (format
+  Snapcast, signe étendu) et compense l'écart entre l'horloge de la carte et celle du Pi. L'écart est mesuré sur
+  l'enveloppe de l'avance des trames reçues sur le temps écoulé (maximum par seconde, sur 6 s), après 10 s de mise en
+  route ; au-delà de 0,5 ms, une trame par bloc est retirée ou doublée là où le signal varie le moins ; un saut de
+  plus de 5 ms (débordement de l'émetteur) est accepté tel quel. Serveur intégré : `snapserver`, lancé par la
+  passerelle avec une configuration écrite d'après le format de la source (`/run/audiopitx-snapcast/snapserver.conf`),
+  lit un tube privé (`pipe://`, mode `read`) ; il tourne en temps réel (`SCHED_RR` 10, sous l'émetteur), sans quoi
+  il recale son flux dès qu'un tour de lecture et de codage FLAC prend du retard. Copie du flux demandée seulement
+  tant qu'un lecteur est connecté (API JSON-RPC interrogée chaque seconde). Serveur existant : connexion à sa source
+  `tcp://…?mode=server`, réserve de 0,2 s, format attendu lu dans son API. Lecteurs, volumes et retards :
+  `/var/lib/audiopitx-snapcast` (fichier `server.json` de snapserver).
 
 ## API HTTP de la page web
 
@@ -129,6 +142,7 @@ Utilisée par la page elle-même et par l'[appli Android](Appli-Android). Répon
 | `/api/service`       | Démarrer, arrêter, redémarrer l'émetteur                            |
 | `/api/sendspin`, `/api/sendspin/pair` | Réglages et appairage Sendspin                      |
 | `/api/dlna`, `/api/dlna/cmd` | Réglages DLNA, lecture et volume des lecteurs               |
+| `/api/snapcast`, `/api/snapcast/client` | Réglages Snapcast ; volume et coupure (`{"id", "volume", "muted"}`) ou retard propre (`{"id", "latency"}`) d'un lecteur |
 | `/api/plugins`, `/api/plugins/upload` | Gérer les plugins, envoyer une archive              |
 | `/api/wifi`          | Réseaux, point d'accès de secours, pays                             |
 | `/api/storage`       | Clé USB : `{"action": "eject"}` (après fermeture des fichiers par les plugins, 15 s au plus) ou `"mount"` |
@@ -144,13 +158,14 @@ Pour le détail des champs, le code fait référence :
 |-------------------------------------|----------------------------------------------------------|
 | `/usr/local/bin/audiopitx-emitter`  | Émetteur compilé                                         |
 | `/opt/audiopitx-web`                | Page web et catalogue des plugins                        |
-| `/opt/audiopitx-sendspin`, `/opt/audiopitx-dlna` | Passerelles                                 |
+| `/opt/audiopitx-sendspin`, `/opt/audiopitx-dlna`, `/opt/audiopitx-snapcast` | Passerelles (et Snapweb, s'il est installé) |
 | `/opt/audiopitx-plugins/lib`        | Bibliothèque des plugins                                 |
-| `/etc/default/audiopitx-*`          | Réglages (émetteur, égaliseur, Sendspin, DLNA, Wi-Fi)    |
+| `/etc/default/audiopitx-*`          | Réglages (émetteur, égaliseur, Sendspin, DLNA, Snapcast, Wi-Fi) |
 | `/var/lib/audiopitx-*`, `/var/lib/private/audiopitx-plugin-*` | Identités, préférences, données des plugins |
 | `/run/audiopitx`                    | Commandes vers les services root, état de la clé USB (`usb.json`) (mémoire vive) |
 | `/media/audiopitx/usb`              | Clé ou disque USB des plugins, monté par la page web (groupe `audiopitx-usb`) |
 | `/dev/shm/audiopitx-*`              | Niveaux et états publiés (mémoire vive)                  |
+| `/run/audiopitx-snapcast`           | Snapcast : état (`status.json`), tube vers snapserver, configuration écrite (dossier du service) |
 
 ## Fichiers du dépôt
 
@@ -171,6 +186,7 @@ Pour le détail des champs, le code fait référence :
 | `web/index.html`                 | Page web (un seul fichier, sans bibliothèque)                          |
 | `sendspin/`                      | Passerelle Sendspin et versions figées de ses dépendances              |
 | `dlna/audiopitx_dlna.py`         | Flux DLNA (Python standard)                                            |
+| `snapcast/audiopitx_snapcast.py` | Flux Snapcast (Python standard)                                        |
 | `plugins/sdk/audiopitx_plugin.py`| Bibliothèque des plugins                                               |
 | `plugins/*/`                     | Plugins fournis                                                        |
 | `tools/ir/`                      | Bibliothèque de codes infrarouges (`make_codes.py`), tests des protocoles |
@@ -183,4 +199,6 @@ Installées sur le Pi par `install.sh`, non incluses dans le dépôt :
 - [alsa-lib](https://github.com/alsa-project/alsa-lib) (LGPL-2.1), pour la capture audio de l'émetteur ;
 - [aiosendspin](https://github.com/Sendspin/aiosendspin) (Apache-2.0) et ses dépendances, dont `cpace` (Apache-2.0),
   `noiseprotocol` (MIT), `aiohttp` et `zeroconf`, pour la passerelle Sendspin ;
-- [FFmpeg](https://ffmpeg.org/) (paquet Debian, LGPL/GPL), pour les formats DLNA FLAC, MP3 et 16 bits.
+- [FFmpeg](https://ffmpeg.org/) (paquet Debian, LGPL/GPL), pour les formats DLNA FLAC, MP3 et 16 bits ;
+- [Snapcast](https://github.com/badaix/snapcast) (`snapserver`, paquet Debian, GPL-3.0), serveur Snapcast intégré ;
+  [Snapweb](https://github.com/snapcast/snapweb) (GPL-3.0), facultatif, installé à la main.

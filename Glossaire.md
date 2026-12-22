@@ -62,6 +62,9 @@ c'est.
 **Sendspin** : protocole natif de Music Assistant (2.11 et plus) pour échanger du son entre appareils ; AudioPiTx
 s'y présente comme une entrée ligne.
 
+**Snapcast** : logiciel libre de son multipièce synchronisé : un serveur (`snapserver`) envoie le son horodaté à
+des lecteurs (`snapclient`, appli Android, Snapweb dans un navigateur) qui le jouent au même instant.
+
 **SSDP** : protocole de découverte des appareils DLNA / UPnP (UDP 1900).
 
 **THD** (distorsion harmonique totale) : part des harmoniques ajoutées à un sinus pur par la chaîne audio.
