@@ -9,7 +9,7 @@ fait ([Bilan WM8782](Bilan-WM8782)) ; celui de la PCM1802 est le chantier 2 de l
 
 | Élément                                          | Pi 2                  | Pi 3            |
 |--------------------------------------------------|-----------------------|-----------------|
-| Émetteur, égaliseur paramétrique compris         | ≈ 15 %                | 9 % (en bypass) |
+| Moteur audio 2.4, paramétrique en bypass         | 12,7 % (indicateurs affichés) | 5,9 % (7,7 % console ouverte) |
 | Ancienne chaîne (`vban_emitter` + `arecord`)     | 2 cœurs à 100 %       |                 |
 | Écoute dans le navigateur (page web, Python)     | ≈ 15 %                |                 |
 | Enregistreur WAV / FLAC (niveau 5)               | 17 % / 33 %           |                 |
@@ -18,7 +18,28 @@ fait ([Bilan WM8782](Bilan-WM8782)) ; celui de la PCM1802 est le chantier 2 de l
 | Snapcast, serveur intégré, un lecteur (FLAC / PCM) | voir ci-dessous     |                 |
 | Surface de contrôle MIDI                         | négligeable           |                 |
 
-Calcul des égaliseurs dans le moteur audio, sur un Pi 2 (sans page ouverte / avec une page qui affiche les indicateurs
+**Moteur audio 2.4** (indicateurs de bande sur NEON, calculs sautés en bypass), 96 kHz / 24 bits, 60 s par mesure,
+réglages de tous les jours de chaque Pi :
+
+| Pi et réglages                                                         | Moteur 2.3 | Moteur 2.4 |
+|------------------------------------------------------------------------|------------|------------|
+| Pi 2, paramétrique en bypass, une page affiche les indicateurs         | 20,1 %     | 12,7 %     |
+| Pi 3, paramétrique en bypass, 10 bandes à plat, filtre en bypass        | 8,7 %      | 5,9 %      |
+| Pi 3, mêmes réglages, console ouverte (indicateurs)                    | 13,8 %     | 7,7 %      |
+
+Calcul seul (banc sur un Pi 2, sans la capture) :
+
+| Configuration                                       | Moteur 2.3 | Moteur 2.4 |
+|-----------------------------------------------------|------------|------------|
+| Tout en bypass (au bit près)                        | 4,6 %      | 2,2 %      |
+| Paramétrique en bypass depuis plus de 10 s          | 6,7 %      | 2,2 %      |
+| Paramétrique + 10 bandes + filtre 24 dB             | 17,3 %     | 13,7 %     |
+| Mêmes réglages + indicateurs                        | 27,8 %     | 17,3 %     |
+
+Le son ne change pas : sur 576 000 échantillons par essai, au plus 2 diffèrent du dernier bit (24 bits), et le bypass
+reste au bit près. Les indicateurs s'écartent de 0,002 dB en moyenne (0,07 dB au plus) du calcul en double précision.
+
+Calcul des égaliseurs avant le moteur 2.4, sur un Pi 2 (sans page ouverte / avec une page qui affiche les indicateurs
 de bande) :
 
 | Configuration                    | Égaliseurs seuls |

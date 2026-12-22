@@ -31,7 +31,8 @@ commun que tous les protocoles consomment. À l'origine, l'émetteur remplaçait
 - **égaliseurs** en double précision (filtres biquadratiques du *Audio EQ Cookbook*), réglages lissés sur ~10 ms,
   fondu de 20 ms pour chaque bypass ; en bypass établi (ou 10 bandes absent ou à plat), les échantillons sont
   recopiés tels quels. Les filtres passent par blocs, les deux voies ensemble (le Cortex-A7 du Pi 2 n'exécute pas
-  dans le désordre : deux calculs indépendants à la fois l'occupent mieux) ;
+  dans le désordre : deux calculs indépendants à la fois l'occupent mieux). Le paramétrique en bypass reste calculé
+  10 s (retour sans transitoire), puis plus du tout ; à son retour, ses filtres tournent 0,1 s à blanc avant le fondu ;
 - chaîne : gain d'entrée → égaliseur paramétrique → égaliseur 10 bandes → **filtre résonant** → flux commun. Les
   trois traitements sont mis en service par leur plugin (`EQ_ON`, `GEQ_ON`, `FLT_ON` du fichier de réglage, écrits
   par la page web seule d'après le champ `dsp` des plugins activés : `peq`, `geq10`, `filter`) ; hors service, ils
@@ -42,7 +43,10 @@ commun que tous les protocoles consomment. À l'origine, l'émetteur remplaçait
   pente changés : fondu de 20 ms vers le son d'avant le filtre, changement, puis retour. Stable même balayé très vite ;
 - **BitPerfect** : le moteur compte les trames recalculées ; `bitperfect` à 1 dans le fichier des niveaux quand
   aucune ne l'a été pendant la dernière publication ;
-- **indicateurs de bande** calculés seulement tant que la page web rafraîchit `/run/audiopitx/bands` ;
+- **indicateurs de bande** calculés seulement tant que la page web rafraîchit `/run/audiopitx/bands`, en simple
+  précision, quatre bandes à la fois avec NEON (instructions vectorielles des Pi 2 et suivants). Le compilateur de
+  Raspberry Pi OS 32 bits vise l'ARMv6 du premier Pi et ne s'en sert pas de lui-même : `install.sh` ajoute
+  `-march=armv7-a -mfpu=neon-vfpv4` quand le processeur le permet ;
 - **réglage en cours** lu dans `/run/audiopitx/eq` (écrit par la page web, mémoire vive), sinon dans
   `/etc/default/audiopitx-eq` (écrit 2 s après le dernier changement) ;
 - **trame I2S décalée** : le contrôleur I2S du Pi, esclave, peut ranger les échantillons en commençant par celui de
