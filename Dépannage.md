@@ -75,7 +75,8 @@ et le journal.
 | Discord : « salon introuvable »                  | Bot pas invité sur ce serveur, ou identifiant d'un autre salon (copier celui du salon **vocal**) |
 | Discord : « permissions … manquantes »           | Rôle du bot sans *Se connecter* / *Parler* dans ce salon (réglages du salon → Permissions) |
 | Discord : le bot est dans le salon, muet         | Son sous le seuil (*Se taire pendant les silences*), ou salon de conférence : lui donner la parole |
-| MIDI : le contrôleur ne réagit pas               | Câble USB de charge seule, ou contrôleur sur un autre programme / canal : voir *Activité MIDI* sur la page du plugin |
+| MIDI : le contrôleur ne réagit pas               | Câble USB de charge seule, ou contrôleur sur un autre programme / template / canal que sa configuration d'usine : voir *Activité MIDI* sur la page du plugin, puis choisir le profil *Autre contrôleur (générique)* ou utiliser *Apprendre* |
+| MIDI : un bouton rotatif saute ou part à l'envers | Encodeur relatif lu en absolu, ou codage relatif mal deviné : choisir son mode dans le tableau des correspondances (*Relatif 1 / 127*, *65 / 63* ou *1 / 65*) |
 
 ### Télécommande infrarouge
 
