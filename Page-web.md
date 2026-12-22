@@ -86,8 +86,10 @@ Plugins installés (état, réglages, actions, journal) et catalogue : voir [Plu
 
 - **Émetteur** : démarrer, arrêter, redémarrer. L'arrêter coupe tous les flux, l'écoute et les plugins ; pour
   n'arrêter que l'envoi VBAN, utilisez l'interrupteur de la zone *Flux VBAN*.
-- **Raspberry Pi** : modèle, système, mémoire, place libre et **écritures sur la carte SD**, **alimentation**
-  (sous-tension détectée) ; **Redémarrer** et **Éteindre**.
+- **Raspberry Pi** : modèle, système, mémoire, place libre et **écritures sur la carte SD**, **clé ou disque
+  USB** (nom, format, place libre ; **Éjecter** avant de la retirer, **Monter de nouveau**), **alimentation**
+  (sous-tension détectée) ; **Redémarrer** et **Éteindre**. La clé sert aux plugins, comme
+  l'[Enregistreur](Plugin-Enregistreur#sur-une-clé-usb).
 - **Wi-Fi** (Pi avec Wi-Fi) : voir [Wi-Fi](WiFi).
 - **Sauvegarde de la configuration** : voir [Sauvegarde et entretien](Sauvegarde-et-entretien).
 - **Détails techniques** : paramètres réels de la capture ALSA, émetteur en cours (version, carte ADC, format,

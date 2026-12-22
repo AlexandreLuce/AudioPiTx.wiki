@@ -18,8 +18,9 @@ Raspberry Pi Zero 2 W et modules CM3 à CM5 : même brochage, même installation
   suivants ont davantage de marge (plugins gourmands comme Discord ou l'analyse audio).
 - **Alimentation** : utilisez une alimentation adaptée au modèle. Une sous-tension rend le Pi instable et peut abîmer
   la carte microSD ; la page la signale (onglet *Système*).
-- **Carte microSD** : 8 Go ou plus. Si vous comptez enregistrer beaucoup (plugin Enregistreur), choisissez une carte
-  d'endurance (« High Endurance ») : voir [Sauvegarde et entretien](Sauvegarde-et-entretien#carte-sd--limiter-lusure).
+- **Carte microSD** : 8 Go ou plus. Si vous comptez enregistrer beaucoup (plugin Enregistreur), enregistrez sur une
+  **clé USB** (FAT32, exFAT ou ext4), ou choisissez une carte d'endurance (« High Endurance ») : voir
+  [Sauvegarde et entretien](Sauvegarde-et-entretien#carte-sd--limiter-lusure).
 - **Réseau** : l'Ethernet est conseillé. Le Wi-Fi fonctionne (Pi 3, 4, 5), mais un Wi-Fi chargé ou un Pi loin de la
   box peut faire des trous dans le flux.
 

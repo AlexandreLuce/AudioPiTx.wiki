@@ -42,8 +42,9 @@ Pourquoi si peu :
 Ce qui écrit beaucoup, et seulement quand on s'en sert :
 - **le plugin [Enregistreur](Plugin-Enregistreur)** : environ 1,4 Go par heure en FLAC 96 kHz / 24 bits, 2 Go en
   WAV. En automatique, il efface les plus anciens fichiers pour faire de la place, ce qui use la carte en continu.
-  Choisissez le FLAC (par défaut) et une carte d'endurance (« High Endurance ») ; l'enregistrement sur clé USB est
-  prévu ([feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md), chantier 8) ;
+  **Enregistrez sur une clé USB** (réglage *Support des enregistrements*, voir
+  [Enregistreur](Plugin-Enregistreur#sur-une-clé-usb)) : la carte n'écrit alors plus rien pour lui. Sinon, gardez le
+  FLAC (par défaut) et prenez une carte d'endurance (« High Endurance ») ;
 - les installations et mises à jour (AudioPiTx, plugins, système) : quelques dizaines à quelques centaines de Mo,
   de temps en temps.
 
@@ -53,7 +54,8 @@ Ce qui écrit beaucoup, et seulement quand on s'en sert :
 Pour aller plus loin :
 - **Système en lecture seule** (`sudo raspi-config` → *Performance Options* → *Overlay File System*) : plus aucune
   écriture sur la carte. Mais tout changement est perdu au redémarrage : réglages, plugins installés,
-  enregistrements, appairages. À n'activer qu'une fois tout réglé.
+  enregistrements sur la carte, appairages. À n'activer qu'une fois tout réglé ; les enregistrements sur clé USB,
+  eux, sont gardés.
 - **Alimentation** : une sous-tension (signalée dans l'onglet Système) ou une coupure de courant pendant une
   écriture peut abîmer la carte. Utilisez une alimentation adaptée, et éteignez le Pi depuis la page.
 

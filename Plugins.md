@@ -9,7 +9,7 @@ l'égaliseur) ou les niveaux de l'émetteur, et en fait ce qu'il veut : enregist
 | Plugin | À quoi il sert | Page propre |
 |--------|----------------|-------------|
 | [Alerte de signal](Plugin-Alerte-de-signal) | Appeler une adresse web quand le son arrive et quand il s'arrête : allumer un ampli, lancer une scène Home Assistant, notification | – |
-| [Enregistreur](Plugin-Enregistreur) | Enregistrer l'entrée en FLAC ou WAV, à la demande ou dès que le son arrive | port 8940 |
+| [Enregistreur](Plugin-Enregistreur) | Enregistrer l'entrée en FLAC ou WAV, sur la carte SD ou une clé USB, à la demande ou dès que le son arrive | port 8940 |
 | [Analyse audio](Plugin-Analyse-audio) | Mesurer la chaîne d'entrée : niveaux, rapport signal/bruit, spectre, ronflement, diaphonie | port 8941 |
 | [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) | Ajouter un égaliseur graphique à la console | – |
 | [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) | Régler l'égaliseur et piloter l'enregistreur avec un contrôleur MIDI USB (Akai MPK mini…) | port 8942 |
@@ -38,6 +38,8 @@ systemd** :
 - pas d'accès aux réglages d'AudioPiTx ni aux autres plugins, sauf ce que son champ `api` déclare (affiché dans le
   catalogue) ;
 - pas d'accès aux périphériques, sauf groupes demandés (`audio`, `gpio`, `i2c`…) ;
+- pas d'accès à la clé USB, sauf champ `storage` (son dossier `AudioPiTx` seulement, affiché « Écrit sur la clé
+  USB ») ;
 - mémoire limitée à 300 Mo, priorité plus basse que l'émetteur et les flux, processus des autres services
   invisibles ;
 - dépendances Python installées sous l'utilisateur `nobody`, jamais en root.

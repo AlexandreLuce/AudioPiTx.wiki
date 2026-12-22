@@ -65,7 +65,8 @@ Mettez les deux fichiers dans un dossier, faites-en une archive ZIP, et envoyez-
 | `web_port`   | Port de la page du plugin (lien « Ouvrir sa page »), ou clé du réglage qui le contient     |
 | `apt`        | Paquets Debian nécessaires (10 max, par exemple `["flac"]`) : installés avec le plugin, en root par la page, jamais par le plugin |
 | `groups`     | Accès matériel : `audio`, `gpio`, `i2c`, `spi`, `dialout`, `video`                         |
-| `api`        | API de la page web permise : `eq` (lire et changer l'égaliseur et le gain d'entrée), `plugins` (voir les plugins installés et leur état, déclencher leurs actions). Le plugin reçoit un jeton propre, valable même si la page a un mot de passe, et limité à ce qu'il déclare |
+| `api`        | API de la page web permise : `eq` (lire et changer l'égaliseur et le gain d'entrée), `plugins` (voir les plugins installés et leur état, déclencher leurs actions), `storage` (éjecter ou monter de nouveau la clé USB). Le plugin reçoit un jeton propre, valable même si la page a un mot de passe, et limité à ce qu'il déclare |
+| `storage`    | Supports où écrire en plus de `ap.STATE_DIR` : `usb` (clé ou disque USB montée par la page, dossier `AudioPiTx` seulement ; voir `ap.usb()`) |
 | `dsp`        | Traitement de l'émetteur mis en service tant que le plugin est activé : `geq10` (égaliseur 10 bandes) |
 | `requires`   | Programmes système nécessaires (`ffmpeg`…) : le plugin ne s'active pas s'ils manquent      |
 | `requirements.txt` | (fichier à côté de `plugin.json`) dépendances Python, installées dans un environnement propre au plugin |
@@ -86,6 +87,7 @@ Python standard, déjà dans le chemin du plugin.
 | `ap.stopping`                              | Arrêt demandé : finir proprement                                       |
 | `ap.eq()`, `ap.set_eq(b1_gain=3.0, bypass=0)` | Lire et changer l'égaliseur (avec `"api": ["eq"]`) ; clés de `/api/eq`, dont `geq_bypass` et `geq_1` à `geq_10` |
 | `ap.plugins()`, `ap.plugin_command(id, action)` | Plugins installés et leur état ; déclencher une action (avec `"api": ["plugins"]`) |
+| `ap.usb()`                                 | Clé USB (avec `"storage": ["usb"]`) : `state`, `dir` (dossier où écrire, ou `None`), `free`, `total`, `label`, `fs_name`, `msg`. À relire souvent : à `ejecting`, fermer ses fichiers tout de suite |
 | `ap.ApiError`                              | Erreur d'un appel à l'API                                              |
 | `ap.web_guard(handler)`, `ap.SEC_HEADERS`  | Page propre au plugin : voir ci-dessous                                |
 
@@ -110,6 +112,13 @@ Un serveur `http.server` sur le port `web_port`. Appelez `if not ap.web_guard(se
 Chaque plugin tourne dans son service `audiopitx-plugin-ID`, sous un utilisateur sans droits : système en lecture
 seule (son propre code compris), données dans `ap.STATE_DIR` (`/var/lib/private/audiopitx-plugin-ID`), mémoire
 limitée à 300 Mo, pas de périphériques sauf `groups`. Voir [Plugins](Plugins#sécurité).
+
+Clé USB (`"storage": ["usb"]`) : la page web monte la clé dans `/media/audiopitx/usb`, dossier ouvert au seul groupe
+`audiopitx-usb`, auquel le plugin est ajouté. Écrivez dans `ap.usb()["dir"]` (le dossier `AudioPiTx` de la clé,
+lisible et modifiable par le groupe). Pour l'éjection, la page publie l'état `ejecting` et retente le démontage
+pendant 15 s : relisez `ap.usb()` au moins chaque seconde et fermez vos fichiers dès que `dir` devient `None`. Une
+clé arrachée fait échouer l'écriture (`OSError`) avant même que l'état ne change. L'[Enregistreur](Plugin-Enregistreur)
+en est l'exemple complet.
 
 ## Essayer et déboguer
 

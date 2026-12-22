@@ -106,6 +106,7 @@ Utilisée par la page elle-même et par l'[appli Android](Appli-Android). Répon
 | `/api/console`       | Cartes de plugins affichées dans la console (Enregistreur)         |
 | `/api/plugins`, `/api/plugins/log` | Plugins installés, catalogue, journaux                |
 | `/api/wifi`, `/api/wifi/scan` | Wi-Fi                                                      |
+| `/api/storage`       | Clé ou disque USB des plugins : état, format, place libre           |
 | `/api/backup`, `/api/backup/export` | Sauvegarde                                           |
 
 | Commande (POST)      | Effet                                                               |
@@ -118,6 +119,7 @@ Utilisée par la page elle-même et par l'[appli Android](Appli-Android). Répon
 | `/api/dlna`, `/api/dlna/cmd` | Réglages DLNA, lecture et volume des lecteurs               |
 | `/api/plugins`, `/api/plugins/upload` | Gérer les plugins, envoyer une archive              |
 | `/api/wifi`          | Réseaux, point d'accès de secours, pays                             |
+| `/api/storage`       | Clé USB : `{"action": "eject"}` (après fermeture des fichiers par les plugins, 15 s au plus) ou `"mount"` |
 | `/api/backup/import` | Restaurer une sauvegarde                                            |
 | `/api/power`         | Redémarrer ou éteindre le Pi                                        |
 
@@ -134,7 +136,8 @@ Pour le détail des champs, le code fait référence :
 | `/opt/audiopitx-plugins/lib`        | Bibliothèque des plugins                                 |
 | `/etc/default/audiopitx-*`          | Réglages (émetteur, égaliseur, Sendspin, DLNA, Wi-Fi)    |
 | `/var/lib/audiopitx-*`, `/var/lib/private/audiopitx-plugin-*` | Identités, préférences, données des plugins |
-| `/run/audiopitx`                    | Commandes vers les services root (mémoire vive)          |
+| `/run/audiopitx`                    | Commandes vers les services root, état de la clé USB (`usb.json`) (mémoire vive) |
+| `/media/audiopitx/usb`              | Clé ou disque USB des plugins, monté par la page web (groupe `audiopitx-usb`) |
 | `/dev/shm/audiopitx-*`              | Niveaux et états publiés (mémoire vive)                  |
 
 ## Fichiers du dépôt
@@ -150,6 +153,7 @@ Pour le détail des champs, le code fait référence :
 | `web/audiopitx_web.py`           | Serveur web et API (Python standard, aucune dépendance)                |
 | `web/audiopitx_plugins.py`       | Gestion des plugins : installation, services isolés, réglages, état     |
 | `web/audiopitx_wifi.py`          | Wi-Fi (NetworkManager), point d'accès de secours                       |
+| `web/audiopitx_storage.py`       | Clé ou disque USB : montage automatique, place libre, éjection         |
 | `web/audiopitx_backup.py`        | Sauvegarde et restauration de la configuration                         |
 | `web/index.html`                 | Page web (un seul fichier, sans bibliothèque)                          |
 | `sendspin/`                      | Passerelle Sendspin et versions figées de ses dépendances              |
