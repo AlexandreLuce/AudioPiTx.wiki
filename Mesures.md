@@ -73,18 +73,19 @@ fréquence (chantier 2).
 
 ## Carte WM8782
 
-Raspberry Pi 3, 96 kHz / 24 bits, lecteur CD Yamaha CD-S300 et disque de signaux de test. Tableau complet et
+Raspberry Pi 3, 96 kHz / 24 bits, lecteur CD Yamaha CD-S300, préampli Rotel (il règle le niveau : la carte n'a pas
+de potentiomètre) et disque de signaux de test. Tableau complet et
 figures : [Bilan WM8782](Bilan-WM8782) ; disque de test, mise en œuvre et méthode : [Essais de qualité](Essais-de-qualité).
 
-| Mesure                                   | Résultat (chaîne complète, lecteur compris)          |
+| Mesure                                   | Résultat (chaîne complète, lecteur et préampli compris) |
 |------------------------------------------|------------------------------------------------------|
 | Bruit de fond, 20 Hz – 20 kHz            | −84,8 dBFS RMS (−88,0 dBFS pondéré A)                |
-| Dynamique (sinus pleine échelle / bruit) | 81,8 dB (85,0 dB A)                                  |
+| Dynamique (sinus pleine échelle / bruit) | 81,8 dB (85,0 dB A), limitée par le bruit du préampli |
 | THD à 1 kHz, −6 dBFS                     | −90,5 dB                                             |
 | THD+N à 1 kHz, −1 dBFS                   | −77,6 dB (limitée par le bruit)                      |
 | Réponse 20 Hz – 19 kHz                   | −0,7 à +0,0 dB (±0,04 dB de 125 Hz à 8 kHz)          |
 | Diaphonie à 1 kHz                        | −88 / −91 dB                                         |
-| Niveau d'entrée                          | 0 dBFS d'un lecteur CD (2 V) → −2,5 dBFS : pas de saturation |
+| Niveau d'entrée                          | Volume du préampli réglé pour 0 dBFS du CD → −2,5 dBFS : pas de saturation |
 | Ronflement                               | 50 Hz −92,7 dBFS, 100 Hz −91,4 dBFS                  |
 | Horloge de la carte                      | 95 999,53 Hz (−4,9 ppm)                              |
 

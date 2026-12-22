@@ -16,6 +16,11 @@ bilan publié est celui de la [carte WM8782](Bilan-WM8782).
 Ce qu'on mesure est **toute la chaîne** : lecteur, câble, carte et Pi. Un bon lecteur CD fait mieux que les cartes ADC
 courantes, mais il n'est pas parfait. Un second lecteur aide à savoir d'où vient un défaut.
 
+**Niveau** : une carte sans réglage de niveau peut saturer avec les 2 V d'un lecteur CD (la WM8782 accepte 1 V eff.).
+Un préampli entre les deux règle le niveau, mais son bruit et sa distorsion s'ajoutent à la mesure. Pour le bilan
+de la WM8782, c'est le bruit du préampli qui limite la dynamique à 82 dB. Un atténuateur passif (deux résistances
+par voie) ajoute moins de bruit.
+
 ## Les fichiers de test
 
 `generer_bilan.py` crée le disque de test : 32 séquences, soit 7 min 37 s, en 44,1 kHz / 16 bits stéréo.
@@ -75,8 +80,8 @@ l'afficheur du lecteur.
 3. **Onglet Système** : la ligne « Trame I2S » doit dire « alignée ». Avec une version plus ancienne que l'émetteur
    1.13, vérifier que le son de la plage 12 sort bien à gauche.
 4. **Format du flux** : `VBAN_FORMAT=24I` dans `/etc/default/audiopitx-emitter` pour un bilan complet. Pour le
-   reste, le 16 bits par défaut suffit : sur la WM8782, il ne change ni le bruit (+0,04 dB) ni la THD. Le bruit propre
-   de la carte (deux pas du 16 bits) sert de dither.
+   reste, le 16 bits par défaut suffit tant que le bruit de la chaîne reste vers −85 dBFS. Lors du bilan de la
+   WM8782, il ne changeait ni le bruit (+0,04 dB) ni la THD : ce bruit (deux pas du 16 bits) servait de dither.
 5. **Plugin Analyse audio** en marche, et sa **page ouverte** pendant tout le bilan (port 8941). Page fermée,
    l'analyse ne se fait qu'une fois par seconde, et les valeurs n'ont pas le temps de se stabiliser sur un palier de
    10 s.
@@ -206,9 +211,9 @@ Le bilan de la WM8782 a suivi ces étapes, avec Python, `numpy` et `scipy`. Elle
 
 ## Bilans publiés
 
-| Carte   | Pi   | Source          | Dynamique         | THD à −1 dBFS | Page                       |
+| Carte   | Pi   | Source          | Dynamique de la chaîne | THD à −1 dBFS | Page                  |
 |---------|------|-----------------|-------------------|---------------|----------------------------|
-| WM8782  | Pi 3 | Yamaha CD-S300  | 81,8 dB (85,0 dB A) | −89 à −90 dB | [Bilan WM8782](Bilan-WM8782) |
+| WM8782  | Pi 3 | Yamaha CD-S300 + préampli Rotel | 81,8 dB (85,0 dB A), limitée par le préampli | −89 à −90 dB | [Bilan WM8782](Bilan-WM8782) |
 | PCM1802 | Pi 2 | —               | à mesurer         |               | [Feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md) |
 
 Un bilan d'une autre carte ou d'un autre lecteur est bienvenu : voir [Participer](Participer). Joindre le relevé, le

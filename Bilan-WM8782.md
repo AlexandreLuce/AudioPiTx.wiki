@@ -1,7 +1,8 @@
-**En bref** : la carte WM8782 a été mesurée sur un Raspberry Pi 3 avec un lecteur CD et un disque de signaux de test.
-Elle est **très linéaire, plate et peu distordue**. Sa réponse varie de moins de 0,7 dB entre 20 Hz et 19 kHz, et sa
-THD est de −90 dB à fort niveau. Elle ne sature pas avec une source de 2 V. Son point faible est le **bruit de fond** :
-−85 dBFS RMS, soit **82 dB de dynamique** (85 dB pondérés A), environ 15 dB de moins que la fiche technique.
+**En bref** : la carte WM8782 a été mesurée sur un Raspberry Pi 3 avec un lecteur CD, un préampli Rotel et un disque
+de signaux de test. Le préampli règle le niveau : la carte n'a pas de potentiomètre. La chaîne est **très linéaire,
+plate et peu distordue**. Sa réponse varie de moins de 0,7 dB entre 20 Hz et 19 kHz, et sa THD est de −90 dB à fort
+niveau. Son **bruit de fond**, −85 dBFS RMS, soit **82 dB de dynamique** (85 dB pondérés A), vient du **préampli** :
+c'est la limite de la mesure, pas celle de la carte (100 dB A selon sa fiche technique).
 
 Le bilan a aussi trouvé un **défaut du Raspberry Pi**, corrigé dans l'émetteur 1.13. Le Pi peut prendre la trame I2S
 avec un échantillon de décalage, ce qui inverse les voies gauche et droite. Il a aussi conduit à sept corrections du
@@ -16,7 +17,8 @@ plugin [Analyse audio](Plugin-Analyse-audio) (1.1.0).
 | Pi et carte         | Raspberry Pi 3 modèle B, carte WM8782 à quartz (maître), alimentée par le Pi, Wi-Fi seul   |
 | Format              | 96 kHz / 24 bits, stéréo                                                                   |
 | AudioPiTx           | 0.9.0 (émetteur 1.12), gain d'entrée 0 dB, égaliseur et égaliseur 10 bandes en **bypass** : flux transmis au bit près |
-| Source              | Lecteur CD Yamaha CD-S300, sortie ligne (2 V à 0 dBFS selon le constructeur), câble RCA    |
+| Source              | Lecteur CD Yamaha CD-S300, sortie ligne (2 V à 0 dBFS selon le constructeur)               |
+| Préampli            | Rotel, entre le lecteur et la carte : il règle le niveau, la carte n'ayant pas de potentiomètre ; câbles RCA |
 | Signaux             | CD-R de 32 plages (44,1 kHz / 16 bits) : silence, sinus de 1 kHz de −70 à −1 dBFS, une seule voie, bruit rose, 14 fréquences de 20 Hz à 19 kHz, intermodulation, opposition de phase |
 
 Le disque tournait en boucle (un tour dure 459,9 s). La mesure couvre plus de deux tours : chaque séquence a été
@@ -35,7 +37,7 @@ Disque de test, outils et mode opératoire détaillés : [Essais de qualité](Es
 3. **Plugin Analyse audio** relevé toutes les 0,5 s pendant la capture, page ouverte, pour comparer ses valeurs à
    l'analyse hors ligne.
 
-Les chiffres décrivent **toute la chaîne**, lecteur compris. Le fichier du disque lui-même a été vérifié : niveaux
+Les chiffres décrivent **toute la chaîne**, lecteur et préampli compris. Le fichier du disque lui-même a été vérifié : niveaux
 exacts au centième de dB, harmoniques à −136 dBFS.
 
 ## Résultats
@@ -45,15 +47,14 @@ Valeurs gauche / droite. Un niveau « dBFS » de sinus est en amplitude (pleine 
 
 | Mesure                                    | Gauche          | Droite          | Remarque                                       |
 |-------------------------------------------|-----------------|-----------------|------------------------------------------------|
-| Gain (0 dBFS du CD → AudioPiTx)           | −2,56 dB        | −2,42 dB        | Écart G/D 0,13 dB                              |
-| Pleine échelle de la carte                | ≈ 2,7 V eff.    |                 | Si le lecteur sort bien 2,0 V à 0 dBFS          |
+| Gain (0 dBFS du CD → AudioPiTx)           | −2,56 dB        | −2,42 dB        | Réglé par le volume du préampli ; écart G/D 0,13 dB |
 | Saturation                                | aucune          | aucune          | Jusqu'à −1 dBFS sur le CD (−3,4 dBFS à la carte) |
 | Linéarité de −40 à −1 dBFS                | ±0,002 dB       | ±0,002 dB       | Gain identique à chaque marche                  |
 | Linéarité à −60 / −70 dBFS                | −0,19 / −0,77 dB | −0,20 / −0,80 dB | Légère compression aux très bas niveaux      |
 | Bruit de fond, 20 Hz – 20 kHz             | −84,8 dBFS RMS  | −84,8 dBFS RMS  | Silence numérique du CD, début et fin du tour   |
 | Bruit pondéré A                           | −88,0 dBFS      | −88,0 dBFS      |                                                |
 | Bruit, 0 – 48 kHz                         | −82,3 dBFS RMS  | −82,4 dBFS RMS  | Plat jusqu'à 45 kHz                             |
-| **Dynamique** (sinus pleine échelle / bruit) | **81,8 dB** (85,0 dB A) | **81,8 dB** (85,0 dB A) | Fiche technique : 100 dB A        |
+| **Dynamique** (sinus pleine échelle / bruit) | **81,8 dB** (85,0 dB A) | **81,8 dB** (85,0 dB A) | Limitée par le préampli ; fiche technique de la carte : 100 dB A |
 | Composante continue                       | −127 dBFS       | −127 dBFS       | Négligeable                                     |
 | Ronflement : 50 / 100 / 150 / 200 Hz      | −92,7 / −91,4 / −106 / −99 dBFS | −92,8 / −91,4 / −105 / −99 dBFS | Commun aux deux voies |
 | Autres raies au silence                   | 6 000,3 Hz à −98,6 dBFS, 16,1 kHz à −101 dBFS, 302 Hz à −99 dBFS | | Parasites de la chaîne      |
@@ -73,31 +74,35 @@ Valeurs gauche / droite. Un niveau « dBFS » de sinus est en amplitude (pleine 
 
 ## Ce que disent les résultats
 
-**Bruit de fond.** C'est la seule limite. Le bruit est blanc et plat (−129 dB/Hz) de 500 Hz jusqu'à 45 kHz, où le
-filtre de décimation de l'ADC le coupe. Il ne vient donc pas du signal numérique du CD, qui s'arrête à 22 kHz.
-Au-dessus de 2 kHz, il est **indépendant sur chaque voie** (cohérence 0,02) : ni l'alimentation ni la masse
-communes ne l'expliquent. C'est le bruit analogique de l'étage d'entrée de la carte, ou celui de la sortie du
-lecteur. La THD+N suit ce bruit à tous les niveaux. Sur un sinus à −1 dBFS, la chaîne donne −77,5 dB, alors que le
+**Bruit de fond.** C'est la seule limite, et elle vient du **préampli**. Le bruit est blanc et plat (−129 dB/Hz) de
+500 Hz jusqu'à 45 kHz, où le filtre de décimation de l'ADC le coupe. Il ne vient donc pas du signal numérique du CD,
+qui s'arrête à 22 kHz. Au-dessus de 2 kHz, il est **indépendant sur chaque voie** (cohérence 0,02) : ni
+l'alimentation ni la masse communes ne l'expliquent. C'est le bruit analogique d'un étage de ligne, ici celui du
+préampli Rotel. La carte seule fait donc mieux que 82 dB ; sa propre valeur reste à mesurer. La THD+N suit ce
+bruit à tous les niveaux. Sur un sinus à −1 dBFS, la chaîne donne −77,5 dB, alors que le
 disque permettait −90,5 dB : la limite du 16 bits n'est pas atteinte.
 
 **Distorsion.** La THD de −89 à −91 dB à fort niveau est proche des −93 dB de la fiche technique. Aux bas niveaux,
 les harmoniques restent à environ −102 dBFS quel que soit le niveau. Avec la compression de 0,8 dB à −70 dBFS, c'est
-un défaut de linéarité de la chaîne, du lecteur ou de la carte. Une seule source ne permet pas de dire laquelle.
+un défaut de linéarité de la chaîne : du lecteur, du préampli ou de la carte. Cette mesure seule ne permet pas de
+dire lequel.
 
 **Réponse en fréquence.** Plate à ±0,04 dB de 125 Hz à 8 kHz. La légère baisse dans le grave (−0,7 dB à 20 Hz)
 correspond à un filtre passe-haut vers 8 Hz, celui des condensateurs de liaison. La baisse de −0,4 dB à 19 kHz est
 inaudible.
 
-**Niveau d'entrée.** Le 0 dBFS du CD arrive à −2,5 dBFS. Une source à 2 V ne sature donc jamais, avec 2,5 dB de
-marge. La WM8782 seule accepte 1 V eff. à 5 V d'alimentation : la carte a donc un étage d'entrée qui atténue le
-signal. Avec une source plus faible, le gain d'entrée peut remonter le niveau, mais sans gagner de dynamique.
+**Niveau d'entrée.** Le volume du préampli était réglé pour que le 0 dBFS du CD arrive à −2,5 dBFS : aucune
+saturation, avec 2,5 dB de marge. La WM8782 seule accepte 1 V eff. à 5 V d'alimentation, et la carte n'a pas de
+réglage de niveau. Une source de 2 V branchée directement peut donc saturer : l'escalier du disque (plages 10 et 11,
+à −3 et −1 dBFS) le montre. Le gain d'entrée d'AudioPiTx agit après la conversion : il ne peut pas éviter une
+saturation de la carte, ni gagner de dynamique.
 
-**Polarité inversée.** Un signal positif à l'entrée sort négatif, sur les deux voies. L'étage d'entrée qui atténue
-le signal est sans doute un montage inverseur, mais le lecteur pourrait aussi inverser. La polarité absolue est
-très peu audible ; une option pour la remettre pourrait venir plus tard.
+**Polarité inversée.** Un signal positif sur le disque sort négatif, sur les deux voies. Le lecteur, le préampli
+ou la carte peuvent inverser : une mesure sans le préampli dira lequel. La polarité absolue est très peu audible ;
+une option pour la remettre pourrait venir plus tard.
 
 **Ronflement.** Les raies de 50 et 100 Hz, à −92 dBFS, sont communes aux deux voies : c'est une boucle de masse
-entre le lecteur et le Pi. Elles dépassent de 35 à 40 dB le bruit voisin, mais restent près de 10 dB sous le bruit de
+entre les appareils (lecteur, préampli) et le Pi. Elles dépassent de 35 à 40 dB le bruit voisin, mais restent près de 10 dB sous le bruit de
 fond total.
 
 ## Défauts trouvés et corrigés
@@ -138,18 +143,20 @@ compte comme 6ᵉ harmonique d'un sinus de 1 kHz : avec une résolution de 11,7 
 ## Réglages conseillés
 
 - **Émetteur 1.13 ou plus**, pour la remise en ordre automatique des voies.
-- **Gain d'entrée à 0 dB** avec une source de 2 V : la marge de 2,5 dB suffit.
-- **Format du flux** : le 16 bits par défaut suffit avec cette carte. Tronquer la capture à 16 bits ne change ni
-  le bruit (+0,04 dB) ni la THD, car le bruit de la carte (deux pas du 16 bits) sert de dither. Le 24 bits
-  (`VBAN_FORMAT=24I`) n'apporte quelque chose que pour une mesure ou un traitement ultérieur.
-- Contre le ronflement de 50 et 100 Hz : lecteur et Pi sur la même multiprise, câbles RCA courts, et pas de câble
-  d'antenne ou de terre sur le lecteur.
+- **Niveau** : régler celui de la source (préampli, sortie à volume variable) pour que ses pointes restent sous
+  −1 dBFS, et laisser le gain d'entrée à 0 dB. Le gain d'entrée ne protège pas la carte de la saturation.
+- **Format du flux** : avec ce bruit de fond, le 16 bits par défaut suffit. Tronquer la capture à 16 bits ne change
+  ni le bruit (+0,04 dB) ni la THD : le bruit de la chaîne (deux pas du 16 bits) sert de dither. Avec une source
+  moins bruyante que ce préampli, le 24 bits (`VBAN_FORMAT=24I`) garde toute la dynamique de la carte.
+- Contre le ronflement de 50 et 100 Hz : tous les appareils et le Pi sur la même multiprise, câbles RCA courts, et pas
+  de câble d'antenne ou de terre sur le lecteur.
 
 ## Reste à mesurer
 
-- **Bruit de la carte seule**, entrée court-circuitée (ou câble débranché du côté du lecteur), pour savoir si les
-  −85 dBFS viennent de la carte ou du lecteur.
-- **Une seconde source**, pour attribuer la polarité inversée et la compression aux bas niveaux.
+- **Bruit de la carte seule**, entrée court-circuitée, pour connaître sa propre dynamique : le préampli limite cette
+  mesure à 82 dB.
+- **Sans le préampli** (source au bon niveau, ou atténuateur passif), pour attribuer la polarité inversée et la
+  compression aux bas niveaux.
 - **Carte PCM1802** (chantier 2 de la [feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md))
   avec le même disque et la même méthode, pour comparer les deux cartes.
 
