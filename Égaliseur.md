@@ -43,7 +43,8 @@ l'autre ne fait pas de clic : la bande repasse par 0 dB.
 - **ON/BYP** : met la bande hors service (0 dB) sans perdre ses réglages.
 - **Indicateur** à côté du gain de chaque bande : niveau du son en sortie autour de la bande (une octave autour de
   sa fréquence ; en plateau, tout ce que couvre le plateau). Il montre ce qu'un réglage change vraiment : une bande
-  coupée voit son indicateur tomber. Calculé seulement tant qu'une page l'affiche.
+  coupée voit son indicateur tomber. Calculé seulement tant qu'une page l'affiche (carte dépliée, onglet *Console*
+  ouvert).
 - **Bypass** : le son passe sans égaliseur paramétrique ni gain général (le gain d'entrée reste appliqué), avec un
   fondu de 20 ms. Identique au bit près à ce que fournit la carte (voyant **BitPerfect** allumé) si le gain d'entrée
   est à 0 dB, si l'égaliseur 10 bandes est absent, à plat ou lui aussi en bypass, et le filtre résonant absent ou en

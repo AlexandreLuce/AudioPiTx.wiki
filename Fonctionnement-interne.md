@@ -65,7 +65,8 @@ commun que tous les protocoles consomment. À l'origine, l'émetteur remplaçait
 - **BitPerfect** : le moteur compte les trames recalculées ; `bitperfect` à 1 dans le fichier des niveaux quand
   aucune ne l'a été pendant la dernière publication (gain nul, égaliseurs, filtre, écho et réverbération en bypass,
   traîne finie) ;
-- **indicateurs de bande** calculés seulement tant que la page web rafraîchit `/run/audiopitx/bands`, en simple
+- **indicateurs de bande** calculés seulement tant que la page web rafraîchit `/run/audiopitx/bands` (flux
+  `/api/level?bands=1`, ouvert par la console affichée quand un égaliseur y est déplié), en simple
   précision, quatre bandes à la fois avec NEON (instructions vectorielles des Pi 2 et suivants). Le compilateur de
   Raspberry Pi OS 32 bits vise l'ARMv6 du premier Pi et ne s'en sert pas de lui-même : `install.sh` ajoute
   `-march=armv7-a -mfpu=neon-vfpv4` quand le processeur le permet ;

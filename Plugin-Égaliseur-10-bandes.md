@@ -10,6 +10,7 @@ Installer le plugin puis l'**activer** (onglet *Plugins*) : l'égaliseur appara�
 - Boutons rotatifs comme ceux du paramétrique : glisser, molette, flèches, double-clic : 0 dB. Changements appliqués
   en direct, sans clic, enregistrés avec le reste de l'égaliseur.
 - **Indicateurs** : niveau du son de chaque bande en sortie (après les deux égaliseurs), une octave de large.
+  Calculés seulement tant qu'une page les affiche (carte dépliée, onglet *Console* ouvert).
 - La carte du plugin (onglet *Plugins*) montre son état (en service, en bypass, bandes réglées) et a deux boutons :
   **Bypass** et **À plat**. Le [plugin MIDI](Plugin-Surface-de-contrôle-MIDI) et l'[appli Android](Appli-Android)
   peuvent aussi le piloter.

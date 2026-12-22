@@ -27,6 +27,9 @@ réglages de tous les jours de chaque Pi :
 | Pi 3, paramétrique en bypass, 10 bandes à plat, filtre en bypass        | 8,7 %      | 5,9 %      |
 | Pi 3, mêmes réglages, console ouverte (indicateurs)                    | 13,8 %     | 7,7 %      |
 
+Depuis la page web 2.26.0, les indicateurs ne sont demandés que si un égaliseur est déplié dans l'onglet *Console*
+affiché. Pi 3, console ouverte, sur de la musique, 45 s par mesure : 7,0 et 7,3 % égaliseurs dépliés, 6,2 % repliés.
+
 Calcul seul (banc sur un Pi 2, sans la capture) :
 
 | Configuration                                       | Moteur 2.3 | Moteur 2.4 |

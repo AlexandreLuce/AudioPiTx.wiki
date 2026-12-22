@@ -13,6 +13,7 @@ fonctionne dans tout navigateur récent, ordinateur ou téléphone.
 - **Onglets** : leur barre reste en haut de l'écran quand la page défile.
 - **Zones repliables** : les zones des onglets *Flux & réglages*, *Plugins* et *Système* sont **réduites au
   départ** ; un clic sur l'en-tête (ou sa flèche) les déplie. Le navigateur retient celles que vous avez dépliées.
+  Dans la *Console*, les cartes se replient et se déplacent (voir [Disposition de la console](#disposition-de-la-console)).
 - **Aides** : les explications d'une zone sont repliées sous une pastille ⓘ titrée ; un clic les déplie.
 - **Appliquer / Annuler** : chaque zone a son bouton **Appliquer**, actif seulement après une modification ;
   **Annuler** revient aux valeurs enregistrées.
@@ -62,6 +63,18 @@ console le rappelle, avec un lien vers l'onglet *Plugins*.
 - **Égaliseur 10 bandes** : voir [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes).
 - **Filtre résonant** : voir [Filtre résonant](Plugin-Filtre-résonant).
 - **Enregistreur**, au-dessus des vumètres, si son plugin est en marche : voir [Enregistreur](Plugin-Enregistreur).
+
+### Disposition de la console
+
+- **Replier** : les cartes des traitements du son (égaliseurs, filtre, écho et réverbération) se réduisent à leur
+  ligne de titre, de la hauteur de celle de l'enregistreur, d'un clic sur le titre (flèche ⌄). Leurs boutons de titre
+  (**Bypass**, **À plat**, type de filtre…) restent à portée.
+- **Déplacer** : la poignée ⠿, à gauche du titre de chaque carte (visible au survol à la souris), se glisse vers le
+  haut ou le bas. Pendant le geste, toutes les cartes se réduisent à leur titre pour tenir dans l'écran. Au clavier :
+  la touche Tab jusqu'à la poignée, puis les flèches haut et bas.
+- Le navigateur retient l'ordre et les cartes repliées ; une nouvelle carte (plugin ajouté) prend sa place habituelle.
+- Les indicateurs de bande des égaliseurs ne sont calculés par le Pi que si l'un d'eux est déplié dans la console
+  affichée : les replier allège le processeur (voir [Mesures](Mesures)).
 
 ## Statut
 
