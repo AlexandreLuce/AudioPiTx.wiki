@@ -1,1 +1,64 @@
-Welcome to the AudioPiTx wiki!
+**AudioPiTx** transforme un Raspberry Pi équipé d'une petite carte de conversion analogique-numérique (ADC) en
+**entrée ligne réseau** : une platine vinyle (avec son préampli), un lecteur CD, une platine cassette ou la sortie
+audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les lecteurs de la maison, avec ou sans
+[Music Assistant](https://music-assistant.io/).
+
+![La console d'AudioPiTx : gain d'entrée, vumètres d'entrée et de sortie, égaliseur paramétrique et égaliseur 10 bandes](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/interface-console.png)
+
+```
+ Source audio ──► carte ADC ──I2S──► Raspberry Pi ───┬─ VBAN ─────┬─► Music Assistant ──► vos lecteurs
+ (niveau ligne)   WM8782 ou          (AudioPiTx :    ├─ Sendspin ─┘
+                  PCM1802            gain, égaliseur) └─ DLNA ──────────► lecteurs DLNA (PC, Volumio, ampli…)
+                                     + page web, plugins, appli Android
+```
+
+> **Version 0.9 (préversion).** AudioPiTx tourne au quotidien sur les Pi de test, mais n'a pas encore été essayé
+> sur assez de configurations différentes pour être déclaré prêt pour la production. Vos essais nous aident :
+> voir [Participer](Participer).
+
+## Par où commencer ?
+
+| Vous voulez…                                   | Lisez                                                                 |
+|------------------------------------------------|-----------------------------------------------------------------------|
+| Savoir si AudioPiTx est fait pour vous         | [Questions fréquentes](Questions-fréquentes), puis [Matériel](Matériel) |
+| Monter et installer votre premier émetteur     | **[Démarrage rapide](Démarrage-rapide)** : du carton au premier son, pas à pas |
+| Écouter dans Music Assistant                   | [Flux VBAN](Flux-VBAN) ou [Flux Sendspin](Flux-Sendspin)              |
+| Écouter sans Music Assistant                   | [Flux DLNA](Flux-DLNA), ou l'écoute dans le navigateur ([Page web](Page-web)) |
+| Régler le son                                  | [Page web](Page-web) (gain d'entrée, vumètres) et [Égaliseur](Égaliseur) |
+| Ajouter une fonction (enregistrer, mesurer…)   | [Plugins](Plugins)                                                    |
+| Résoudre un problème                           | [Dépannage](Dépannage)                                                |
+| Comprendre un terme (I2S, dBFS, VBAN…)         | [Glossaire](Glossaire)                                                |
+| Écrire un plugin ou contribuer au code         | [Écrire un plugin](Écrire-un-plugin), [Fonctionnement interne](Fonctionnement-interne) |
+
+## Ce que fait AudioPiTx
+
+- **Trois flux réseau, utilisables ensemble** : VBAN et Sendspin pour Music Assistant, DLNA pour les lecteurs du
+  réseau (PC Windows, Volumio, amplis et TV).
+- **Haute résolution** : jusqu'à 96 kHz / 24 bits stéréo, transmis sans conversion.
+- **Réglage du son** : gain d'entrée, égaliseur paramétrique 4 bandes, égaliseur graphique 10 bandes (plugin),
+  vumètres, appliqués en direct et sans clic.
+- **Page web** (sur le Pi, port 80) : tout se règle depuis un navigateur, y compris l'**écoute du flux**.
+- **Appli Android** [Companion](Appli-Android) : pilote tous les émetteurs depuis un téléphone.
+- **Wi-Fi** géré depuis la page, avec un **point d'accès de secours** si le Pi perd son réseau.
+- **Plugins** : enregistreur, analyse audio, contrôleur MIDI, diffusion Discord, alerte vers Home Assistant…
+- **Léger** : un Raspberry Pi 2 suffit (environ 15 % d'un cœur).
+
+## Toutes les pages
+
+**Démarrer** : [Démarrage rapide](Démarrage-rapide) · [Matériel](Matériel) ·
+[Branchement WM8782](Branchement-WM8782) · [Branchement PCM1802](Branchement-PCM1802) ·
+[Installation et mise à jour](Installation-et-mise-à-jour)
+
+**Utiliser** : [Page web](Page-web) · [Égaliseur](Égaliseur) · [Wi-Fi](Wi-Fi) ·
+[Sauvegarde et entretien](Sauvegarde-et-entretien) · [Sécurité](Sécurité) · [Appli Android](Appli-Android)
+
+**Flux** : [Flux VBAN](Flux-VBAN) · [Flux Sendspin](Flux-Sendspin) · [Flux DLNA](Flux-DLNA)
+
+**Plugins** : [Plugins](Plugins) · [Alerte de signal](Plugin-Alerte-de-signal) ·
+[Enregistreur](Plugin-Enregistreur) · [Analyse audio](Plugin-Analyse-audio) ·
+[Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) · [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) ·
+[Discord](Plugin-Discord) · [Écrire un plugin](Écrire-un-plugin)
+
+**Aide et projet** : [Dépannage](Dépannage) · [Questions fréquentes](Questions-fréquentes) ·
+[Glossaire](Glossaire) · [Mesures](Mesures) · [Fonctionnement interne](Fonctionnement-interne) ·
+[Participer](Participer)

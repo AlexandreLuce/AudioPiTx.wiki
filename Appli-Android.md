@@ -1,0 +1,36 @@
+**En bref** : [AudioPiTx Companion](https://github.com/AlexandreLuce/AudioPiTx-AndroidCompanion) pilote tous vos
+émetteurs depuis un téléphone Android : vumètres, écoute, enregistreur, égaliseurs au doigt, flux et plugins. Rien
+à installer sur les Pi : elle utilise la même API que la page web.
+
+## Installation
+
+Android 8.0 ou plus récent. Télécharger l'APK de la
+[dernière version](https://github.com/AlexandreLuce/AudioPiTx-AndroidCompanion/releases/latest) sur le téléphone et
+l'ouvrir (autoriser l'installation d'applications inconnues pour le navigateur ou le gestionnaire de fichiers).
+Installation hors Play Store ; chaque version s'installe par-dessus la précédente en gardant la liste des serveurs.
+
+Les Pi doivent avoir AudioPiTx 0.9.0 ou plus récent.
+
+## Ce qu'elle fait
+
+- **Accueil** : tous les émetteurs et leur état en direct ; flux VBAN en marche ou à l'arrêt sans ouvrir le
+  serveur. Recherche automatique sur le Wi-Fi du téléphone, ou ajout par adresse.
+- **Direct** : vumètres, **écoute** du flux sur le téléphone (continue écran verrouillé), marche et arrêt de
+  l'émetteur, carte de l'**Enregistreur** si son plugin est en marche.
+- **Égaliseur** : gain d'entrée, courbe et bandes réglables au doigt, kill, gain général, bypass ; égaliseur
+  10 bandes si son plugin est activé.
+- **Flux** : VBAN, Sendspin (appairage), DLNA (lecture, arrêt et volume des lecteurs).
+- **Système** : température, mémoire, carte SD, plugins (marche, actions, lien vers leur page), journal,
+  redémarrage et extinction.
+
+Wi-Fi, sauvegarde et installation de plugins restent dans la page web (bouton « ouvrir dans le navigateur »).
+
+## Bon à savoir
+
+- Ajoutez les Pi par leur **adresse IP** ou leur **nom** (`audiopitx`, `audiopitx.local`) : la page web refuse les
+  autres noms (erreur 421, voir [Sécurité](Sécurité#nom-de-la-page)).
+- Page protégée par un mot de passe : saisissez-le dans la fiche du serveur.
+- La liste des serveurs (mots de passe compris) ne part pas dans la sauvegarde en ligne d'Android ; elle suit
+  seulement le transfert direct vers un nouveau téléphone.
+
+Documentation complète, captures et compilation : [dépôt de l'appli](https://github.com/AlexandreLuce/AudioPiTx-AndroidCompanion).

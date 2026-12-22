@@ -1,0 +1,59 @@
+**En bref** : sans mot de passe, toute personne du réseau local peut tout régler sur la page, éteindre le Pi et
+lire la sauvegarde complète. Sur un réseau partagé, **mettez un mot de passe**. Le reste est protégé d'office.
+
+## Mot de passe de la page
+
+Recommandé si le réseau n'est pas de confiance. Sur le Pi :
+```bash
+sudo systemctl edit audiopitx-web
+#   ajouter :
+#   [Service]
+#   Environment=AUDIOPITX_WEB_PASSWORD=monmotdepasse
+sudo systemctl restart audiopitx-web
+```
+Le navigateur demande alors un identifiant (n'importe lequel) et ce mot de passe. Le même mot de passe protège les
+pages des plugins (Enregistreur, Analyse audio, MIDI…). Dans l'[appli Android](Appli-Android), saisissez-le dans la
+fiche du serveur.
+
+## Nom de la page
+
+La page (et celles des plugins) ne s'ouvre que par l'**adresse IP** du Pi, son **nom** (`audiopitx`,
+`audiopitx.local`, `.lan`, `.home`…) ou `localhost` ; tout autre nom reçoit une **erreur 421**. Cela empêche un site
+extérieur ouvert dans le navigateur de faire pointer son propre nom vers le Pi pour le piloter (*DNS rebinding*).
+
+Pour un autre nom (alias DNS, proxy), dans le même `systemctl edit` :
+```
+Environment=AUDIOPITX_WEB_HOSTS=mon-nom,autre.exemple.fr
+```
+
+## Protections en place
+
+- **Commandes** : chaque commande de la page (requête POST) exige l'en-tête `X-AudioPiTx` ; un autre site ouvert
+  dans le navigateur ne peut pas éteindre le Pi à votre insu. La page refuse aussi d'être affichée dans le cadre
+  d'un autre site.
+- **Services sans droits** : les passerelles Sendspin et DLNA et chaque plugin tournent sous un utilisateur créé
+  par systemd (`DynamicUser`), sans droits. Seuls l'émetteur (accès matériel), la page web et le service Wi-Fi
+  tournent en root.
+- **Fichiers de commande** des services root (égaliseur en cours, VBAN, écoute, Wi-Fi, appairage Sendspin) : dans
+  `/run/audiopitx`, où seul root écrit. Les fichiers écrits par les services sans droits ne sont lus que s'ils sont
+  ordinaires (ni lien, ni tube nommé).
+- **Plugins** : système en lecture seule, pas d'accès aux réglages ni aux autres plugins sauf ce que le plugin
+  déclare, mémoire limitée ; détails dans [Plugins](Plugins#sécurité).
+- **Sendspin** : liaison chiffrée (protocole Noise) ; *Appairage obligatoire* réserve l'entrée aux serveurs
+  appairés ([Flux Sendspin](Flux-Sendspin)).
+
+## Ce qui reste ouvert
+
+- **DLNA** : comme tout serveur DLNA, le flux (port 8930) et le serveur de médias sont accessibles sans mot de passe
+  depuis le réseau local.
+- **VBAN** : le flux part en clair, en UDP, vers l'adresse réglée.
+- **Plugins** : un plugin peut utiliser le réseau et lire le son. **N'installez que des plugins de confiance**.
+- **Sauvegarde** : un fichier exporté avec les mots de passe les contient en clair.
+
+AudioPiTx est prévu pour un **réseau local**. Ne rendez pas la page accessible depuis internet (redirection de port
+de la box) ; pour un accès à distance, passez par un VPN.
+
+## Signaler une faille
+
+Ouvrez une [issue](https://github.com/AlexandreLuce/AudioPiTx/issues) **sans détail exploitable**, en demandant
+un contact privé : les détails seront échangés hors du ticket public.

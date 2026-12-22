@@ -1,0 +1,126 @@
+**En bref** : un plugin est un dossier (ou une archive ZIP de ce dossier) avec un manifeste `plugin.json` et un
+programme. La bibliothèque Python `audiopitx_plugin` (SDK 1.2) lui donne ses réglages, une copie du son, les niveaux,
+et publie son état dans la page. Les plugins fournis, dans
+[`plugins/`](https://github.com/AlexandreLuce/AudioPiTx/tree/main/plugins), servent d'exemples complets.
+
+## Un premier plugin en 5 minutes
+
+`plugin.json` :
+```json
+{
+  "id": "mon-plugin",
+  "name": "Mon plugin",
+  "version": "1.0.0",
+  "author": "Moi",
+  "description": "Affiche le niveau de sortie (affiché dans la page).",
+  "exec": ["python3", "main.py"],
+  "settings": [
+    {"key": "SEUIL_DB", "label": "Seuil (dBFS)", "type": "number", "min": -90, "max": 0, "step": 1, "default": -50}
+  ],
+  "actions": [{"id": "test", "label": "Tester"}]
+}
+```
+
+`main.py` :
+```python
+import time
+import audiopitx_plugin as ap
+
+seuil = ap.setting("SEUIL_DB", -50, float)     # réglage de la page (str par défaut, ou int, float, bool)
+ap.log("démarrage")                            # journal, visible dans la page
+suivant = 0
+
+with ap.Audio() as audio:                      # copie du flux de l'émetteur, après l'égaliseur
+    for pkt in audio:                          # un paquet VBAN toutes les ~2,5 ms ; None après 1 s sans son
+        if ap.stopping:                        # arrêt demandé (désactivation, mise à jour)
+            break
+        # pkt.pcm, pkt.rate, pkt.bits, pkt.ch : traiter ici chaque paquet si besoin
+        if time.monotonic() < suivant:         # état et boutons : une fois par seconde suffit
+            continue
+        suivant = time.monotonic() + 1
+        if ap.command() == "test":             # bouton d'action pressé
+            ap.log("test !")
+        if pkt is None:
+            ap.status("Pas de son", ok=None)   # ok : True vert, False orange, None gris
+            continue
+        db = ap.peak_db()
+        ap.status("Son présent" if db > seuil else "Silence", ok=True, Niveau=f"{db:.0f} dBFS")
+```
+
+> Ne publiez pas l'état à chaque paquet (400 par seconde) : une fois par seconde suffit. La page le tient pour
+> périmé s'il n'a pas été republié depuis 30 s.
+
+Mettez les deux fichiers dans un dossier, faites-en une archive ZIP, et envoyez-la depuis l'onglet **Plugins**
+(**Ajouter** → archive). Activez-le : sa carte affiche l'état et le niveau.
+
+## Le manifeste `plugin.json`
+
+| Champ        | Rôle                                                                                       |
+|--------------|--------------------------------------------------------------------------------------------|
+| `id`         | Identifiant unique : 2 à 32 caractères `a-z`, `0-9`, `-`                                   |
+| `name`, `version`, `author`, `description` | Affichés dans la page ; `version` sert aux mises à jour (une version plus récente remplace l'installée en gardant les réglages) |
+| `exec`       | Commande lancée dans le dossier du plugin : `python3`, `sh`, `bash` ou un programme du plugin, puis ses arguments |
+| `settings`   | Réglages de la page (40 max) : `key` (MAJUSCULES, passée en **variable d'environnement**), `label`, `type` (`text`, `password`, `number`, `bool`, `select`, `url`), `default`, `help`, `required` ; `min`, `max`, `step` (nombres), `options` (choix : `[["valeur", "libellé"], …]`), `maxlength` (textes) |
+| `actions`    | Boutons de la page (8 max) : `id`, `label`, `confirm` (question avant l'envoi, facultative) ; le plugin les lit avec `ap.command()` |
+| `web_port`   | Port de la page du plugin (lien « Ouvrir sa page »), ou clé du réglage qui le contient     |
+| `apt`        | Paquets Debian nécessaires (10 max, par exemple `["flac"]`) : installés avec le plugin, en root par la page, jamais par le plugin |
+| `groups`     | Accès matériel : `audio`, `gpio`, `i2c`, `spi`, `dialout`, `video`                         |
+| `api`        | API de la page web permise : `eq` (lire et changer l'égaliseur et le gain d'entrée), `plugins` (voir les plugins installés et leur état, déclencher leurs actions). Le plugin reçoit un jeton propre, valable même si la page a un mot de passe, et limité à ce qu'il déclare |
+| `dsp`        | Traitement de l'émetteur mis en service tant que le plugin est activé : `geq10` (égaliseur 10 bandes) |
+| `requires`   | Programmes système nécessaires (`ffmpeg`…) : le plugin ne s'active pas s'ils manquent      |
+| `requirements.txt` | (fichier à côté de `plugin.json`) dépendances Python, installées dans un environnement propre au plugin |
+
+## La bibliothèque `audiopitx_plugin`
+
+Python standard, déjà dans le chemin du plugin.
+
+| Fonction                                   | Rôle                                                                   |
+|--------------------------------------------|------------------------------------------------------------------------|
+| `ap.setting(clé, défaut, type)`            | Valeur d'un réglage (`str`, `int`, `float`, `bool`)                    |
+| `ap.log(...)`                              | Ligne de journal, visible dans la page                                 |
+| `ap.status(texte, ok=True, data=None, **éléments)` | État affiché sur la carte du plugin ; à republier au moins toutes les 30 s. `data` : petit dictionnaire lisible par les autres plugins |
+| `ap.command()`                             | Bouton d'action pressé (son `id`), ou `None`                           |
+| `ap.Audio()`                               | Copie du flux : itérable de paquets (`pkt.pcm`, `pkt.rate`, `pkt.bits`, `pkt.ch` ; PCM entrelacé, petit-boutiste, 16 ou 24 bits), `None` après 1 s sans son |
+| `ap.level()`, `ap.peak_db()`               | Niveaux et format publiés par l'émetteur, 20 fois par seconde           |
+| `ap.STATE_DIR`                             | Dossier de données conservées (effacé à la désinstallation)            |
+| `ap.stopping`                              | Arrêt demandé : finir proprement                                       |
+| `ap.eq()`, `ap.set_eq(b1_gain=3.0, bypass=0)` | Lire et changer l'égaliseur (avec `"api": ["eq"]`) ; clés de `/api/eq`, dont `geq_bypass` et `geq_1` à `geq_10` |
+| `ap.plugins()`, `ap.plugin_command(id, action)` | Plugins installés et leur état ; déclencher une action (avec `"api": ["plugins"]`) |
+| `ap.ApiError`                              | Erreur d'un appel à l'API                                              |
+| `ap.web_guard(handler)`, `ap.SEC_HEADERS`  | Page propre au plugin : voir ci-dessous                                |
+
+### Page propre au plugin
+
+Un serveur `http.server` sur le port `web_port`. Appelez `if not ap.web_guard(self): return` au début de `do_GET` et
+`do_POST` : il applique le mot de passe et le contrôle du nom de la page web. Ajoutez `ap.SEC_HEADERS` aux réponses
+(en-têtes contre l'affichage dans un cadre). Exemples : `plugins/recorder/main.py`, `plugins/analyzer/`.
+
+### Dans un autre langage
+
+- Réglages : variables d'environnement.
+- État : écrire `$RUNTIME_DIRECTORY/status.json`
+  (`{"t": heure_unix, "text": "…", "ok": true, "items": [["clé", "valeur"]]}`).
+- Actions : lire `$RUNTIME_DIRECTORY/cmd`.
+- Flux audio : écrire chaque seconde, dans `$RUNTIME_DIRECTORY/monitor`, le port UDP local où recevoir les paquets
+  VBAN.
+- Niveaux : `/dev/shm/audiopitx-level`.
+
+## Environnement d'exécution
+
+Chaque plugin tourne dans son service `audiopitx-plugin-ID`, sous un utilisateur sans droits : système en lecture
+seule (son propre code compris), données dans `ap.STATE_DIR` (`/var/lib/private/audiopitx-plugin-ID`), mémoire
+limitée à 300 Mo, pas de périphériques sauf `groups`. Voir [Plugins](Plugins#sécurité).
+
+## Essayer et déboguer
+
+Sur le Pi, sans passer par la page :
+```bash
+cd plugins/mon-plugin && PYTHONPATH=/opt/audiopitx-plugins/lib AUDIOPITX_PLUGIN_ID=essai SEUIL_DB=-40 python3 main.py
+```
+Une fois installé : journal dans la page, ou `journalctl -u audiopitx-plugin-mon-plugin -f`.
+
+## Publier
+
+Publiez votre plugin dans un dépôt GitHub (avec `plugin.json` à la racine) : il s'installe en collant l'adresse
+`https://github.com/compte/plugin` dans l'onglet **Plugins**. Pour l'ajouter aux plugins fournis, proposez-le :
+[Participer](Participer).

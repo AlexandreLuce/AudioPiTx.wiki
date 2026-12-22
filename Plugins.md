@@ -1,0 +1,54 @@
+**En bref** : un plugin ajoute une fonction à AudioPiTx sans toucher au reste. Il reçoit une copie du son (après
+l'égaliseur) ou les niveaux de l'émetteur, et en fait ce qu'il veut : enregistrer, mesurer, diffuser, réagir.
+**Aucun plugin n'est installé d'office** : chacun s'ajoute d'un clic, onglet **Plugins** de la page web.
+
+![Onglet Plugins : Analyse audio, Égaliseur 10 bandes, Surface de contrôle MIDI et Enregistreur installés](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/interface-plugins.png)
+
+## Plugins fournis
+
+| Plugin | À quoi il sert | Page propre |
+|--------|----------------|-------------|
+| [Alerte de signal](Plugin-Alerte-de-signal) | Appeler une adresse web quand le son arrive et quand il s'arrête : allumer un ampli, lancer une scène Home Assistant, notification | – |
+| [Enregistreur](Plugin-Enregistreur) | Enregistrer l'entrée en FLAC ou WAV, à la demande ou dès que le son arrive | port 8940 |
+| [Analyse audio](Plugin-Analyse-audio) | Mesurer la chaîne d'entrée : niveaux, rapport signal/bruit, spectre, ronflement, diaphonie | port 8941 |
+| [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) | Ajouter un égaliseur graphique à la console | – |
+| [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) | Régler l'égaliseur et piloter l'enregistreur avec un contrôleur MIDI USB (Akai MPK mini…) | port 8942 |
+| [Discord](Plugin-Discord) | Diffuser l'entrée dans un salon vocal Discord | – |
+
+## Ajouter et gérer
+
+- **Ajouter** : un plugin du catalogue (un clic), une **archive ZIP** envoyée depuis le navigateur, ou une
+  **adresse** (archive `.zip`, ou dépôt GitHub `https://github.com/compte/plugin`). Les paquets système qu'il
+  demande (par exemple `flac` ou `python3-numpy`) sont installés avec lui.
+- **Mettre à jour** : une nouvelle version d'un plugin déjà installé le met à jour en gardant ses réglages ; le
+  catalogue propose **Mettre à jour** quand il contient une version plus récente.
+- **Activer / désactiver** : un plugin activé démarre aussi avec le Pi.
+- **Régler** : formulaire généré d'après le plugin ; **Appliquer** redémarre le plugin.
+- **Boutons d'action**, **état** en direct, **journal**, lien vers **sa page** s'il en a une, **Redémarrer**.
+- **Désinstaller** : réglages et données effacés (enregistrements compris).
+
+Les plugins installés et leurs réglages sont compris dans la
+[sauvegarde de la configuration](Sauvegarde-et-entretien#sauvegarde-de-la-configuration).
+
+## Sécurité
+
+Chaque plugin tourne dans son propre service (`audiopitx-plugin-ID`), sous un **utilisateur sans droits créé par
+systemd** :
+- système en lecture seule, son propre code compris ; données dans son seul dossier ;
+- pas d'accès aux réglages d'AudioPiTx ni aux autres plugins, sauf ce que son champ `api` déclare (affiché dans le
+  catalogue) ;
+- pas d'accès aux périphériques, sauf groupes demandés (`audio`, `gpio`, `i2c`…) ;
+- mémoire limitée à 300 Mo, priorité plus basse que l'émetteur et les flux, processus des autres services
+  invisibles ;
+- dépendances Python installées sous l'utilisateur `nobody`, jamais en root.
+
+Un plugin peut tout de même utiliser le réseau et lire le son : **n'installez que des plugins de confiance** (de
+préférence par une adresse `https://`), et protégez la page par un [mot de passe](Sécurité) si le réseau est
+partagé : il protège aussi les pages des plugins.
+
+## Limites
+
+- 8 plugins au plus peuvent recevoir le son en même temps.
+- Un plugin qui plante 5 fois en 2 minutes n'est plus relancé : bouton **Redémarrer** après correction.
+
+Écrire le vôtre : [Écrire un plugin](Écrire-un-plugin). Problèmes : [Dépannage](Dépannage#plugins).

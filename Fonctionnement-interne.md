@@ -1,0 +1,162 @@
+**En bref** : pour les curieux et les contributeurs. Un émetteur en C capture la carte et envoie le son ; une page
+web en Python règle tout ; des services séparés (Sendspin, DLNA, plugins) reçoivent une copie locale du flux. Tout
+communique par de petits fichiers en mémoire vive et par UDP local.
+
+## Vue d'ensemble
+
+```
+                       ┌──────────────────────── Raspberry Pi ─────────────────────────────────────┐
+ carte ADC ──I2S──► ALSA ──► audiopitx-emitter (C, root) ──VBAN/UDP──────────────────────────────────► Music Assistant
+                       │       gain, égaliseurs, niveaux │
+                       │                                 ├─ copie UDP locale ─► audiopitx-web (écoute dans le navigateur)
+                       │                                 ├─ copie UDP locale ─► audiopitx-sendspin ──────────► Music Assistant
+                       │                                 ├─ copie UDP locale ─► audiopitx-dlna ──HTTP────────► lecteurs DLNA
+                       │                                 └─ copie UDP locale ─► audiopitx-plugin-ID (8 au plus)
+                       │  /dev/shm/audiopitx-level (niveaux, 20/s) ◄── lu par la page, les passerelles, les plugins
+                       │  /run/audiopitx/* (commandes : égaliseur en cours, VBAN, écoute) ◄── écrit par la page
+                       └───────────────────────────────────────────────────────────────────────────┘
+```
+
+## Services
+
+| Service               | Rôle                                                          | Utilisateur  | Ports            |
+|-----------------------|---------------------------------------------------------------|--------------|------------------|
+| `audiopitx-emitter`   | Capture, gain, égaliseurs, VBAN, niveaux, copies locales, horloge SCKI | root (accès matériel, temps réel) | UDP sortant 6980 |
+| `audiopitx-web`       | Page web et API, gestion des plugins, Wi-Fi, sauvegarde       | root         | TCP 80           |
+| `audiopitx-sendspin`  | Passerelle Sendspin (rôle source)                             | sans droits  | TCP 8928         |
+| `audiopitx-dlna`      | Serveur de médias, point de contrôle, flux HTTP               | sans droits  | TCP 8930, UDP 1900 |
+| `audiopitx-wifi`      | Point d'accès de secours (surveillance du réseau)             | root         | –                |
+| `audiopitx-plugin-ID` | Un service par plugin activé                                  | sans droits  | selon le plugin (8940 à 8942 pour ceux fournis) |
+
+## Émetteur
+
+`audiopitx-emitter` remplace `vban_emitter` ([quiniouben/vban](https://github.com/quiniouben/vban)), avec des
+paquets identiques (en-tête VBAN, 239 trames par paquet en 24 bits stéréo, 256 en 16 bits) :
+- il lit la carte directement en `S32_LE`, sans dsnoop ni conversion, par périodes entières de 256 trames (2,7 ms à
+  96 kHz, réglable) : le processus dort entre deux périodes. Le tampon ALSA (2048 ou 4096 trames) n'est qu'une marge
+  contre les débordements ;
+- **égaliseurs** en double précision (filtres biquadratiques du *Audio EQ Cookbook*), réglages lissés sur ~10 ms,
+  fondu de 20 ms pour chaque bypass ; en bypass établi (ou 10 bandes absent ou à plat), les échantillons sont
+  recopiés tels quels. Les filtres passent par blocs, les deux voies ensemble (le Cortex-A7 du Pi 2 n'exécute pas
+  dans le désordre : deux calculs indépendants à la fois l'occupent mieux) ;
+- **indicateurs de bande** calculés seulement tant que la page web rafraîchit `/run/audiopitx/bands` ;
+- **réglage en cours** lu dans `/run/audiopitx/eq` (écrit par la page web, mémoire vive), sinon dans
+  `/etc/default/audiopitx-eq` (écrit 2 s après le dernier changement) ;
+- **envoi VBAN sans attente** : si le réseau est saturé, le paquet est abandonné et compté au lieu de bloquer
+  l'émetteur ; flux VBAN arrêté (`VBAN_ENABLED=0`, ou en direct par `/run/audiopitx/vban`) : les copies locales
+  continuent ;
+- **niveaux** et compteurs publiés 20 fois par seconde dans `/dev/shm/audiopitx-level` ;
+- priorité temps réel modérée (`SCHED_FIFO` 20).
+
+**Copies locales du flux** : chaque destinataire écrit, chaque seconde, le port UDP local où il attend les paquets,
+dans un fichier : la page web (`/run/audiopitx/monitor`), Sendspin (`/dev/shm/audiopitx-monitor-sendspin`), DLNA
+(`/dev/shm/audiopitx-monitor-dlna`), les plugins (`/run/audiopitx-plugin-ID/monitor`, découverts toutes les 0,5 s).
+L'émetteur relit ces fichiers toutes les 100 ms et n'envoie de copie que s'ils ont moins de 3 s. Ceux écrits par des
+services sans droits ne sont lus que s'ils sont ordinaires (ni lien, ni tube nommé).
+
+**Horloge SCKI de la PCM1802** : produite par l'émetteur lui-même, qui programme GPCLK0 (source PLLD, diviseur
+fractionnaire MASH 1) et met GPIO4 en fonction GPCLK0 (`/dev/mem`), avant d'ouvrir la capture ; à l'arrêt, horloge
+coupée et GPIO4 rendu en entrée. Pas par l'arbre matériel : le pilote d'horloges du noyau choisit lui-même la source
+la plus juste, souvent PLLH, l'horloge HDMI, qui change avec l'écran branché. Réglage `ADC_MCLK` (`auto`, `0`, `1`)
+dans `/etc/default/audiopitx-emitter`.
+
+## Overlay I2S
+
+Le noyau Raspberry Pi n'inclut pas de pilote `wm8782` : l'overlay `i2s-adc-slave` utilise le codec générique
+`adau7002` (capture I2S sans registres), suffisant puisque la WM8782 et la PCM1802 se règlent par broches. Il vise
+le contrôleur I2S esclave d'horloge : celui du BCM2835 sur Pi 2 à 4, le second contrôleur I2S du RP1 (`rp1_i2s1`) sur
+Pi 5 ; dans les deux cas sur les GPIO 18 à 21 et sous le nom de carte `I2S-ADC`. Vérifié en l'appliquant
+(`fdtoverlay`) aux arbres matériels de trixie : Pi 2, 3, 3 B+, Zero 2 W, 4, 400, CM4, 5, 500 et CM5.
+
+## Passerelles
+
+- **Sendspin** : `aiosendspin` (la bibliothèque de Music Assistant) gère le chiffrement Noise, l'appairage et la
+  synchronisation d'horloge. La passerelle regroupe les paquets VBAN en blocs d'environ 20 ms horodatés à l'heure de
+  capture (horloge d'échantillons continue, recalée en douceur) : le PCM VBAN est déjà au format Sendspin, rien
+  n'est converti. Identité et appairages : `/var/lib/audiopitx-sendspin`.
+- **DLNA** (Python standard) : annonces et recherches SSDP, serveur de médias UPnP (ContentDirectory,
+  ConnectionManager), point de contrôle (AVTransport, RenderingControl) et flux HTTP. Le PCM VBAN devient un flux
+  WAV ou LPCM par simple ajout d'un en-tête (ou inversion d'octets pour le LPCM) ; FLAC, MP3 et rééchantillonnage
+  passent par un processus `ffmpeg` par lecteur. Chaque lecteur a sa file d'attente (≈ 3,7 s) : s'il lit plus
+  lentement que la source, les paquets les plus anciens sont perdus. Identifiant UPnP et préférences des lecteurs :
+  `/var/lib/audiopitx-dlna`.
+
+## API HTTP de la page web
+
+Utilisée par la page elle-même et par l'[appli Android](Appli-Android). Réponses JSON.
+
+- **Authentification** : HTTP Basic si un mot de passe est réglé (identifiant libre). Les plugins utilisent leur
+  jeton (`X-AudioPiTx-Token`), limité à ce que déclare leur champ `api`.
+- **Nom** : l'en-tête `Host` doit être l'adresse IP ou le nom du Pi (sinon 421).
+- **Commandes** (POST) : corps JSON et en-tête `X-AudioPiTx: 1` obligatoire (sinon 403).
+
+| Lecture (GET)        | Contenu                                                             |
+|----------------------|---------------------------------------------------------------------|
+| `/api/status`        | État complet : version (`release` : AudioPiTx, `version` : page), émetteur, flux, Pi |
+| `/api/config`        | Réglages de la source et du flux VBAN                               |
+| `/api/eq`            | Égaliseurs et gains                                                 |
+| `/api/level`         | Niveaux en continu (Server-Sent Events, 20 par seconde)             |
+| `/api/listen`        | Paquets VBAN bruts pour l'écoute                                    |
+| `/api/console`       | Cartes de plugins affichées dans la console (Enregistreur)         |
+| `/api/plugins`, `/api/plugins/log` | Plugins installés, catalogue, journaux                |
+| `/api/wifi`, `/api/wifi/scan` | Wi-Fi                                                      |
+| `/api/backup`, `/api/backup/export` | Sauvegarde                                           |
+
+| Commande (POST)      | Effet                                                               |
+|----------------------|---------------------------------------------------------------------|
+| `/api/config`        | Changer la source et le flux VBAN (redémarre l'émetteur)            |
+| `/api/eq`            | Changer les égaliseurs (seules les clés envoyées changent)          |
+| `/api/vban`          | Flux VBAN marche / arrêt, en direct                                 |
+| `/api/service`       | Démarrer, arrêter, redémarrer l'émetteur                            |
+| `/api/sendspin`, `/api/sendspin/pair` | Réglages et appairage Sendspin                      |
+| `/api/dlna`, `/api/dlna/cmd` | Réglages DLNA, lecture et volume des lecteurs               |
+| `/api/plugins`, `/api/plugins/upload` | Gérer les plugins, envoyer une archive              |
+| `/api/wifi`          | Réseaux, point d'accès de secours, pays                             |
+| `/api/backup/import` | Restaurer une sauvegarde                                            |
+| `/api/power`         | Redémarrer ou éteindre le Pi                                        |
+
+Pour le détail des champs, le code fait référence :
+[`web/audiopitx_web.py`](https://github.com/AlexandreLuce/AudioPiTx/blob/main/web/audiopitx_web.py).
+
+## Fichiers sur le Pi
+
+| Emplacement                         | Contenu                                                  |
+|-------------------------------------|----------------------------------------------------------|
+| `/usr/local/bin/audiopitx-emitter`  | Émetteur compilé                                         |
+| `/opt/audiopitx-web`                | Page web et catalogue des plugins                        |
+| `/opt/audiopitx-sendspin`, `/opt/audiopitx-dlna` | Passerelles                                 |
+| `/opt/audiopitx-plugins/lib`        | Bibliothèque des plugins                                 |
+| `/etc/default/audiopitx-*`          | Réglages (émetteur, égaliseur, Sendspin, DLNA, Wi-Fi)    |
+| `/var/lib/audiopitx-*`, `/var/lib/private/audiopitx-plugin-*` | Identités, préférences, données des plugins |
+| `/run/audiopitx`                    | Commandes vers les services root (mémoire vive)          |
+| `/dev/shm/audiopitx-*`              | Niveaux et états publiés (mémoire vive)                  |
+
+## Fichiers du dépôt
+
+| Fichier                          | Rôle                                                                   |
+|----------------------------------|------------------------------------------------------------------------|
+| `install.sh`                     | Installation complète, mise à jour et migration depuis vban-pi         |
+| `emitter/audiopitx_emitter.c`    | Émetteur                                                               |
+| `emitter/test_dsp.c`             | Tests des égaliseurs (bandes, kill, bypass, 10 bandes, transitions, indicateurs) |
+| `i2s-adc-slave.dts`              | Overlay I2S                                                            |
+| `audiopitx-*.conf`               | Réglages par défaut, copiés dans `/etc/default/`                       |
+| `audiopitx-*.service`            | Services systemd                                                       |
+| `web/audiopitx_web.py`           | Serveur web et API (Python standard, aucune dépendance)                |
+| `web/audiopitx_plugins.py`       | Gestion des plugins : installation, services isolés, réglages, état     |
+| `web/audiopitx_wifi.py`          | Wi-Fi (NetworkManager), point d'accès de secours                       |
+| `web/audiopitx_backup.py`        | Sauvegarde et restauration de la configuration                         |
+| `web/index.html`                 | Page web (un seul fichier, sans bibliothèque)                          |
+| `sendspin/`                      | Passerelle Sendspin et versions figées de ses dépendances              |
+| `dlna/audiopitx_dlna.py`         | Flux DLNA (Python standard)                                            |
+| `plugins/sdk/audiopitx_plugin.py`| Bibliothèque des plugins                                               |
+| `plugins/*/`                     | Plugins fournis                                                        |
+| `docs/img/`                      | Images de la documentation                                             |
+| `TODO.md`                        | Feuille de route                                                       |
+
+## Bibliothèques
+
+Installées sur le Pi par `install.sh`, non incluses dans le dépôt :
+- [alsa-lib](https://github.com/alsa-project/alsa-lib) (LGPL-2.1), pour la capture audio de l'émetteur ;
+- [aiosendspin](https://github.com/Sendspin/aiosendspin) (Apache-2.0) et ses dépendances, dont `cpace` (Apache-2.0),
+  `noiseprotocol` (MIT), `aiohttp` et `zeroconf`, pour la passerelle Sendspin ;
+- [FFmpeg](https://ffmpeg.org/) (paquet Debian, LGPL/GPL), pour les formats DLNA FLAC, MP3 et 16 bits.

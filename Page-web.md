@@ -1,0 +1,96 @@
+**En bref** : la page **http://audiopitx.local** (ou `http://IP-du-pi`) règle et surveille tout. Cinq onglets :
+**Console** (son), **Statut** (flux), **Flux & réglages**, **Plugins**, **Système**. Elle est en français et
+fonctionne dans tout navigateur récent, ordinateur ou téléphone.
+
+## Repères communs
+
+- **En-tête** : une pastille par flux (**VBAN**, **Sendspin**, **DLNA**), l'état de l'égaliseur et le format
+  transmis ; un clic sur une pastille ouvre la zone correspondante. Bouton ⏻ : éteindre ou redémarrer le Pi.
+- **Zones repliables** : les zones des onglets *Flux & réglages*, *Plugins* et *Système* sont **réduites au
+  départ** ; un clic sur l'en-tête (ou sa flèche) les déplie. Le navigateur retient celles que vous avez dépliées.
+- **Appliquer / Annuler** : chaque zone a son bouton **Appliquer**, actif seulement après une modification ;
+  **Annuler** revient aux valeurs enregistrées.
+- **Plusieurs pages ouvertes** (deux navigateurs, l'[appli Android](Appli-Android), le
+  [contrôleur MIDI](Plugin-Surface-de-contrôle-MIDI)) : chacune suit en direct les changements faits ailleurs.
+
+## Console
+
+![Onglet Console : gain d'entrée, vumètres d'entrée et de sortie, égaliseur paramétrique, égaliseur 10 bandes](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/interface-console.png)
+
+### Vumètres
+
+La carte **Niveaux** montre deux vumètres :
+- **entrée** : le son de la carte ADC, après le gain d'entrée ;
+- **sortie** : ce qui part sur le réseau, après les égaliseurs et le gain général.
+
+Chacun affiche la crête, le niveau moyen (RMS), la crête maintenue et un **voyant de saturation**. Visez des crêtes
+d'entrée vers **−6 dBFS** ; en sortie, le voyant de saturation ne doit pas s'allumer.
+
+### Gain d'entrée
+
+Les cartes ADC n'ont pas de réglage de niveau : le bouton **Gain d'entrée** (−24 à +12 dB, par pas de 0,5 dB,
+double-clic : 0 dB) relève une source trop faible, ou baisse une source trop forte. Il agit **avant** l'égaliseur
+et les vumètres d'entrée, et reste appliqué en bypass.
+
+Le voyant rouge de l'entrée s'allume si la carte sature (baissez alors le niveau de la source : le gain n'y peut
+rien) ou si le gain fait dépasser la pleine échelle (baissez le gain). Un gain numérique relève le bruit de fond
+autant que le signal : il ne remplace pas une source au bon niveau.
+
+### Écouter le flux
+
+Le bouton **Écouter** joue dans le navigateur le flux exactement tel qu'il part sur le réseau (après égaliseur et
+gain), avec un réglage de volume. Retard : environ 0,25 s jusqu'aux haut-parleurs de l'ordinateur (mesuré sous
+Windows avec Edge) ; il augmente de lui-même après une coupure si le réseau est irrégulier. Débit : environ
+4,6 Mbit/s en 96 kHz / 24 bits stéréo (réseau local, pas une connexion lente). Sans auditeur, rien n'est copié.
+
+### Égaliseurs et enregistreur
+
+- **Égaliseur** paramétrique 4 bandes : voir [Égaliseur](Égaliseur).
+- **Égaliseur 10 bandes**, si son plugin est activé : voir [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes).
+- **Enregistreur**, au-dessus des vumètres, si son plugin est en marche : voir [Enregistreur](Plugin-Enregistreur).
+
+## Statut
+
+![Onglet Statut : une rangée par flux (VBAN, Sendspin, DLNA) et Raspberry Pi](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/interface-statut.png)
+
+Une rangée par flux :
+- **VBAN** : paquets par seconde (attendu ≈ 401,7/s à 96 kHz en 24 bits, 375/s en 16 bits), débit, incidents
+  (paquets perdus quand le réseau est trop lent, envois refusés, débordements de la capture) ;
+- **Sendspin** : connexion à Music Assistant, blocs audio par seconde, signal ;
+- **DLNA** : lecteurs à l'écoute, débit, paquets perdus ;
+- **Raspberry Pi** : processeur utilisé par l'émetteur, température, durée d'émission.
+
+## Flux & réglages
+
+![Onglet Flux & réglages : chaîne audio, zones Source audio, Flux VBAN, Flux Sendspin et Flux DLNA](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/interface-flux.png)
+
+En haut, la **chaîne audio** (entrée → égaliseur → VBAN / Sendspin / DLNA) résume l'état de chaque étage ; un clic
+mène à ses réglages. Puis une zone par élément, chacune de sa couleur :
+
+1. **Source audio** (ambre, commune à tous les flux) : carte de capture, **carte ADC** (*Automatique*), **fréquence**,
+   **résolution** (16 ou 24 bits), canaux, tampon ALSA (marge contre les débordements, sans retard ajouté) et période
+   ALSA (*Auto* : 256 trames, soit 2,7 ms de retard de capture à 96 kHz).
+2. **Flux VBAN** (turquoise) : voir [Flux VBAN](Flux-VBAN).
+3. **Flux Sendspin** (violet) : voir [Flux Sendspin](Flux-Sendspin).
+4. **Flux DLNA** (rose) : voir [Flux DLNA](Flux-DLNA).
+
+**Appliquer la source** redémarre l'émetteur : une à deux secondes de coupure, sur tous les flux.
+
+## Plugins
+
+Plugins installés (état, réglages, actions, journal) et catalogue : voir [Plugins](Plugins).
+
+## Système
+
+![Onglet Système : émetteur, Raspberry Pi (écritures sur la carte, alimentation), Wi-Fi, sauvegarde de la configuration, capture ALSA, émetteur en cours et journal](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/interface-systeme.png)
+
+- **Émetteur** : démarrer, arrêter, redémarrer. L'arrêter coupe tous les flux, l'écoute et les plugins ; pour
+  n'arrêter que l'envoi VBAN, utilisez l'interrupteur de la zone *Flux VBAN*.
+- **Raspberry Pi** : modèle, système, mémoire, place libre et **écritures sur la carte SD**, **alimentation**
+  (sous-tension détectée) ; **Redémarrer** et **Éteindre**.
+- **Wi-Fi** (Pi avec Wi-Fi) : voir [Wi-Fi](Wi-Fi).
+- **Sauvegarde de la configuration** : voir [Sauvegarde et entretien](Sauvegarde-et-entretien).
+- **Détails techniques** : paramètres réels de la capture ALSA, émetteur en cours (version, carte ADC, format,
+  tampon, paquets envoyés), journal de l'émetteur.
+
+Le pied de page indique les versions : AudioPiTx, page web, émetteur, passerelles.
