@@ -75,7 +75,8 @@ commun que tous les protocoles consomment. À l'origine, l'émetteur remplaçait
 - **trame I2S décalée** : le contrôleur I2S du Pi, esclave, peut ranger les échantillons en commençant par celui de
   droite (voies inversées, droite en avance d'un échantillon). Le moteur le reconnaît sur le signal : corrélation
   des dérivées des deux voies aux décalages −1 à 2, par fenêtres de 0,5 s ; 10 fenêtres concordantes sur 30 s
-  changent l'état. Il remet alors les voies en ordre avant tout traitement (fondu de 20 ms). Une réouverture de la
+  changent l'état. Une fenêtre ne compte que si les deux voies ont des énergies (des dérivées) à moins de 20 dB
+  l'une de l'autre : une voie seule et la diaphonie de l'autre ne décident rien (moteur 2.4.1). Il remet alors les voies en ordre avant tout traitement (fondu de 20 ms). Une réouverture de la
   capture repart sans correction. Champs `lr_fix` et `lr_switches` du fichier des niveaux ; essai :
   `AUDIOPITX_TEST_SLIP=1` dans l'environnement du service simule le décalage ;
 - **niveaux** et compteurs publiés 20 fois par seconde dans `/dev/shm/audiopitx-level` ;

@@ -2,23 +2,23 @@
 ligne du Pi. On lit ensuite les résultats sur la page du plugin [Analyse audio](Plugin-Analyse-audio). Pour un bilan
 complet, on enregistre aussi le flux pour l'analyser sur un PC. Les fichiers de test et les outils sont dans le dépôt,
 dossier [`tools/bilan-sonore`](https://github.com/AlexandreLuce/AudioPiTx/tree/main/tools/bilan-sonore). Le premier
-bilan publié est celui de la [carte WM8782](Bilan-WM8782).
+bilan publié est celui de la [carte WM8782](Bilan-WM8782), fait avec ce disque.
 
 ## Ce qu'il faut
 
 | Élément                 | Détail                                                                                     |
 |-------------------------|--------------------------------------------------------------------------------------------|
-| AudioPiTx               | émetteur 1.13 ou plus (voies remises en ordre, voir plus bas), plugin Analyse audio 1.1.0 |
+| AudioPiTx               | moteur audio 2.4.1 ou plus (voies remises en ordre, sans fausse correction, voir plus bas), plugin Analyse audio 1.2.0 |
 | Source                  | Un lecteur CD avec une sortie ligne (2 V à 0 dBFS en général), et un câble RCA court        |
 | Disque de test          | Un CD-R gravé à partir des fichiers de test, ou une clé USB avec le MP3                     |
-| Pour le bilan complet   | Un PC avec Python 3 et `numpy` (`scipy`, `soundfile` et `matplotlib` pour l'analyse)        |
+| Pour le bilan complet   | Un PC avec Python 3 et `numpy`, et `flac` pour décoder la capture (`matplotlib` pour les figures) |
 
 Ce qu'on mesure est **toute la chaîne** : lecteur, câble, carte et Pi. Un bon lecteur CD fait mieux que les cartes ADC
 courantes, mais il n'est pas parfait. Un second lecteur aide à savoir d'où vient un défaut.
 
 **Niveau** : une carte sans réglage de niveau peut saturer avec les 2 V d'un lecteur CD (la WM8782 accepte 1 V eff.).
 Un préampli entre les deux règle le niveau, mais son bruit et sa distorsion s'ajoutent à la mesure. Pour le bilan
-de la WM8782, c'est le bruit du préampli qui limite la dynamique à 82 dB. Un atténuateur passif (deux résistances
+de la WM8782, c'est le bruit du préampli qui limite la dynamique à 81,5 dB ; la carte seule fait 91 dB. Un atténuateur passif (deux résistances
 par voie) ajoute moins de bruit.
 
 ## Le disque de test
@@ -39,9 +39,9 @@ que 906 Mo, et il redémarre quand la mémoire sature).
 - **`plan.tsv`** donne pour chaque séquence son début, sa durée, son titre et ce qu'il faut relever.
 - **Dither** : 16 bits avec un dither triangulaire (bruit d'environ −96 dBFS RMS). Le silence et le canal muet restent
   à zéro numérique : le lecteur ne sort alors que son propre bruit. Le J-test seul n'a pas de dither (valeurs exactes).
-- Le [bilan WM8782](Bilan-WM8782) a été fait avec un disque plus ancien, de 32 plages. Ses signaux sont repris ici
+- Le premier bilan de la WM8782 a été fait avec un disque plus ancien, de 32 plages. Ses signaux sont repris ici
   (plages 1 et 3 à 32), avec des paliers de fréquence de 6 s au lieu de 10 s et une opposition de phase de 15 s au
-  lieu de 35 s.
+  lieu de 35 s. Le [bilan WM8782](Bilan-WM8782) actuel est fait avec ce disque.
 
 ### Les 71 plages
 
@@ -119,7 +119,8 @@ l'afficheur du lecteur.
 2. **Gain d'entrée à 0 dB**, **égaliseur en bypass**, **égaliseur 10 bandes en bypass** (s'il est installé). Le flux
    passe alors au bit près. Sinon, ce sont les réglages qu'on mesure.
 3. **Onglet Système** : la ligne « Trame I2S » doit dire « alignée ». Avec une version plus ancienne que l'émetteur
-   1.13, vérifier que le son de la plage 13 sort bien à gauche.
+   1.13, vérifier que le son de la plage 13 sort bien à gauche. Avec le moteur 2.4, passer en 2.4.1 : il croyait
+   voir une trame décalée sur la plage 66 et inversait les voies pendant 30 s (voir les pièges).
 4. **Format du flux** : `VBAN_FORMAT=24I` dans `/etc/default/audiopitx-emitter` pour un bilan complet. Pour le
    reste, le 16 bits par défaut suffit tant que le bruit de la chaîne reste vers −85 dBFS. Lors du bilan de la
    WM8782, il ne changeait ni le bruit (+0,04 dB) ni la THD : ce bruit (deux pas du 16 bits) servait de dither.
@@ -128,6 +129,39 @@ l'afficheur du lecteur.
    6 s.
 6. **Lecteur** : lecture aléatoire coupée. La répétition du disque permet de faire plusieurs tours. La répétition
    d'une plage garde un signal autant qu'on veut.
+7. **Volume de la source** réglé pour un gain de −2,5 dB : voir [Régler le niveau](#régler-le-niveau). Ne plus y
+   toucher ensuite.
+
+## Régler le niveau
+
+Le **gain de la chaîne** est le niveau qui arrive sur la carte pour un 0 dBFS du disque. Il se règle avec le volume
+de la source ou du préampli, **avant tout relevé**. Cible : **−2,5 dB**, à ±0,2 dB près sur chaque voie.
+
+- **Pourquoi −2,5 dB.** Le disque monte jusqu'à −1 dBFS (escalier, musiques) : il reste 1,5 dB avant la saturation
+  de la carte. Plus haut, la marche à −1 dBFS sature, et la THD à fort niveau ne veut plus rien dire. Au même gain,
+  les bilans se comparent entre eux.
+- **Un volume se déplace vite.** Entre les deux bilans de la WM8782, le volume du préampli avait bougé de 5 dB :
+  gain de +2,4 dB, carte saturée sur la marche à −1 dBFS. Le régler à chaque bilan.
+
+`regler_niveau.py` lit les vumètres de la page web (`/api/level`) et donne le gain de chaque voie, une fois par
+seconde. Il tourne sur le PC ou sur le Pi, sans module à installer.
+
+1. Mettre la **plage 3 en répétition** : 1 kHz à −20 dBFS sur les deux voies.
+2. Lancer `python regler_niveau.py <pi>`. Exemple de ligne :
+   ```
+   00:05:46  G  -1.70 dB  D  -1.62 dB  (écart G/D 0.08 dB)  →  baisser de 0.8 dB
+   ```
+3. Tourner le volume **par petits pas**, lâcher le bouton, attendre 2 s. Le premier pas dit combien de dB vaut un
+   mouvement : pour le second bilan WM8782, un petit mouvement du Rotel a retiré 4,1 dB, puis un très petit 0,8 dB.
+4. Quand la ligne dit **bon**, remettre la répétition du disque.
+
+- **Autres plages** : `python regler_niveau.py <pi> -6` sur les plages 41 à 66 (une voie à la fois), `-10` sur les
+  plages 13, 14 et 17 à 30. Préférer les fréquences du milieu de bande : à 20 Hz ou 19 kHz, la réponse de la chaîne
+  s'ajoute.
+- **Sans le script** : sur la plage 3, le vumètre de la page web doit lire **−25,5 dBFS RMS** (−20 − 3,01 − 2,5),
+  et −22,5 dBFS de crête. La page du plugin Analyse audio donne le niveau du sinus : −22,5 dBFS.
+- **Vérifier** : pendant l'escalier, le voyant de saturation reste éteint à −1 dBFS. `analyser.py` redonne le gain
+  de chaque tour (plage 3).
 
 ## Premier niveau : relever la page du plugin
 
@@ -206,17 +240,25 @@ Il est fait pour tourner **sur le Pi** : ainsi, rien ne se perd sur le Wi-Fi. Sa
 ```
 scp tools/bilan-sonore/capture_flux.py audiopitx@<pi>:/tmp/
 ssh audiopitx@<pi>
-python3 /tmp/capture_flux.py 860 - | flac --force-raw-format --endian=little --sign=signed --channels=2 \
-    --bps=24 --sample-rate=96000 -o /tmp/cap.flac -
+cd /tmp && nohup sh -c 'python3 capture_flux.py --tour 1700 - 2>capture.log | flac --silent --force-raw-format \
+    --endian=little --sign=signed --channels=2 --bps=24 --sample-rate=96000 -o ~/cap.flac -' >/dev/null 2>&1 &
+tail -f /tmp/capture.log
 ```
 
-- **Un tour** dure 830 s sur le disque, plus le retour au début (environ 3 s sur un CD-S300). Pour avoir un tour
-  complet avec ses deux repères, **lancer la capture pendant la dernière plage** (silence de fin) : 860 s suffisent
-  alors. Un départ quelconque demande 1 650 s.
-- **FLAC plutôt que WAV.** `/tmp` est en mémoire sur le Pi (450 Mo sur un Pi 3), et 860 s en WAV pèsent 495 Mo. Le
-  FLAC de 860 s pèse environ 250 Mo (`sudo apt install flac`). Pour deux tours, faire deux captures d'un tour.
-- **Pas dans `/dev/shm`** : systemd efface les fichiers de l'utilisateur à la fin de la session SSH. Pour une longue
-  capture, la lancer avec `nohup`, ou dans `screen`.
+- **`--tour`** : la capture attend le passage d'un tour au suivant, puis part du début de ce silence. Elle se lance
+  à n'importe quel moment du disque, et attend au plus un tour. 860 s donnent un tour complet, avec ses deux repères
+  et ses deux silences ; 1 700 s, deux tours. Un tour dure 830 s, plus le retour au début (environ 3 s sur un
+  CD-S300).
+- **Le passage d'un tour au suivant** est le seul silence d'au moins 16 s, sous −76 dBFS RMS : environ 41 s, fin et
+  début du disque. Dans un tour, le plus long dure 14 s : le sinus à −70 dBFS de l'escalier et les silences qui
+  l'entourent, quand le gain est sous −2,5 dB. Le silence se mesure sur le flux reçu, par blocs de 100 ms. Un
+  vumètre relu toutes les 0,2 s, lui, manque les impulsions de la plage 68 (2 ms toutes les 6 s) : il y voit un
+  silence de 26 s.
+- **FLAC sur la carte SD.** `/tmp` est en mémoire sur le Pi (450 Mo sur un Pi 3), et un tour en WAV pèse 495 Mo.
+  En FLAC, un tour pèse environ 250 Mo (`sudo apt install flac`) : deux tours s'écrivent dans le dossier personnel
+  (`~/cap.flac`), sur la carte SD.
+- **`nohup`** : la capture continue si la session SSH se coupe (Wi-Fi). Pas dans `/dev/shm` : systemd efface les
+  fichiers de l'utilisateur à la fin de la session SSH.
 - La dernière ligne du journal doit indiquer **0 paquet perdu**. Dans l'onglet Statut, le détail des erreurs doit
   aussi rester à « 0 débordement(s) ALSA ».
 
@@ -226,7 +268,8 @@ python3 /tmp/capture_flux.py 860 - | flac --force-raw-format --endian=little --s
 python releve_analyse.py <pi> 860 releve.jsonl
 ```
 
-Il remet les compteurs à zéro, puis lance la mesure du bruit de fond au premier long silence. Comparer ses valeurs
+Il remet les compteurs à zéro, puis lance la mesure du bruit de fond au passage d'un tour au suivant (16 s de
+silence). Comparer ses valeurs
 à l'analyse hors ligne permet de vérifier le plugin lui-même : c'est ainsi que les sept défauts du plugin 1.0 ont été
 trouvés.
 
@@ -241,8 +284,9 @@ python analyser.py cap.wav [--ref cap_bypass.wav] [--json resultats.json]
 
 Il recale la capture, analyse chaque tour complet et affiche le bilan ; `--json` garde tous les résultats. Une
 valeur sous le bruit est donnée comme limite (« < »). Une harmonique ou une diaphonie qui tombe sur une raie déjà
-présente au silence est marquée « * » ; une telle harmonique est retirée de la THD. Les étapes valent pour toute
-carte :
+présente au silence est marquée « * » : la puissance de cette raie est retirée de la sienne. Pile à 1 kHz, les
+harmoniques 3, 6 et 9 peuvent tomber sur des raies parasites de la chaîne : les sinus de 997 Hz (plages 47 et 60) les
+évitent. Les étapes valent pour toute carte :
 
 1. **Recaler la capture sur le fichier.** `recaler.py` le fait, seul ou appelé par `analyser.py` :
    `python recaler.py cap.wav plan.tsv` (WAV 16, 24 ou 32 bits ; un FLAC se décode d'abord avec `flac -d`).
@@ -294,12 +338,36 @@ Il retrouve chaque valeur à 0,1 dB près, et la diaphonie jusqu'à −93 dB. Su
 - l'écho de 120 ms à −12 dB et l'écho croisé de 240 ms à −18 dB, sans faux écho sur la chaîne seule ;
 - une réverbération de RT60 0,8 s et 2 s à 10 % près.
 
+### Bruit de la carte seule
+
+Le silence du disque donne le bruit de toute la chaîne, lecteur compris. Pour celui de la carte seule :
+
+1. **Débrancher la source**, puis court-circuiter l'entrée de la carte : gauche et droite reliées à la masse (fiche
+   RCA court-circuitée, ou cavalier).
+2. Garder les réglages du bilan (gain d'entrée 0 dB, traitements en bypass, 24 bits) et enregistrer deux minutes :
+
+   ```
+   cd /tmp && nohup sh -c 'python3 capture_flux.py 120 - 2>court.log | flac --silent --force-raw-format \
+       --endian=little --sign=signed --channels=2 --bps=24 --sample-rate=96000 -o ~/cap_court.flac -' >/dev/null 2>&1 &
+   ```
+
+3. Sur le PC : `flac -d cap_court.flac`, puis `python analyser.py --silence cap_court.wav`. Il donne les mêmes
+   mesures que pour le silence du disque : bruit (20 Hz – 20 kHz, pondéré A, toute la bande), dynamique, continu,
+   ronflement, raies et cohérence entre voies.
+
+Une raie présente avec la chaîne et absente ici vient de la source. Pour la WM8782 : 91 dB de dynamique (94,9 dB A),
+contre 81,5 dB pour la chaîne.
+
 ### Pièges
 
 - **Voies inversées, droite en avance d'un échantillon** : c'est la [trame I2S décalée](Bilan-WM8782#trame-i2s-décalée-émetteur-113)
   du Pi esclave. L'émetteur 1.13 la corrige. Sur une capture plus ancienne, il faut remettre en ordre :
   gauche(n) = droite(n − 1), droite(n) = gauche(n). Sinon, la diaphonie, la phase et la réponse en fréquence sont
   fausses.
+- **Voies inversées pendant 30 s, de la plage 66 aux impulsions** : fausse correction du moteur 2.4, trompé par la
+  diaphonie du sinus de 20 kHz d'une seule voie (« Trame I2S décalée… corrigée » puis « …retour » dans le journal).
+  Le moteur 2.4.1 ne le fait plus. Sur une capture faite avec la 2.4, les plages 67 et 68 sont faussées : refaire un
+  tour, ou annuler la correction comme décrit dans le [bilan WM8782](Bilan-WM8782#fausse-correction-de-trame-moteur-241).
 - **Fonction de transfert à −70 dB, ou cohérence nulle** : écart d'horloge pris avec le mauvais signe, ou voies
   inversées.
 - **Comparer au bon fichier** : le MD5 du WAV doit être celui donné plus haut.
@@ -325,13 +393,13 @@ Le disque sert aussi à essayer le traitement d'AudioPiTx plutôt que la chaîne
 
 - Remettre le gain d'entrée, les égaliseurs et `VBAN_FORMAT` comme avant.
 - Sur la page du plugin, revenir à **Bruit : estimation auto**. Arrêter le plugin s'il ne sert pas.
-- Effacer les captures de `/tmp` sur le Pi.
+- Effacer les captures sur le Pi (`~/cap.flac`, `/tmp/capture.log`).
 
 ## Bilans publiés
 
 | Carte   | Pi   | Source          | Dynamique de la chaîne | THD à −1 dBFS | Page                  |
 |---------|------|-----------------|-------------------|---------------|----------------------------|
-| WM8782  | Pi 3 | Yamaha CD-S300 + préampli Rotel | 81,8 dB (85,0 dB A), limitée par le préampli | −89 à −90 dB | [Bilan WM8782](Bilan-WM8782) |
+| WM8782  | Pi 3 | Yamaha CD-S300 + préampli Rotel | 81,5 dB (85,0 dB A), limitée par le préampli ; carte seule 91,0 dB (94,9 dB A) | −89 à −90 dB | [Bilan WM8782](Bilan-WM8782) |
 | PCM1802 | Pi 2 | —               | à mesurer         |               | [Feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md) |
 
 Un bilan d'une autre carte ou d'un autre lecteur est bienvenu : voir [Participer](Participer). Joindre le relevé, le

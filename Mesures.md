@@ -142,23 +142,27 @@ fréquence (chantier 2).
 ## Carte WM8782
 
 Raspberry Pi 3, 96 kHz / 24 bits, lecteur CD Yamaha CD-S300, préampli Rotel (il règle le niveau : la carte n'a pas
-de potentiomètre) et disque de signaux de test. Tableau complet et
+de potentiomètre) et disque de test de 71 plages. Tableau complet et
 figures : [Bilan WM8782](Bilan-WM8782) ; disque de test, mise en œuvre et méthode : [Essais de qualité](Essais-de-qualité).
 
 | Mesure                                   | Résultat (chaîne complète, lecteur et préampli compris) |
 |------------------------------------------|------------------------------------------------------|
-| Bruit de fond, 20 Hz – 20 kHz            | −84,8 dBFS RMS (−88,0 dBFS pondéré A)                |
-| Dynamique (sinus pleine échelle / bruit) | 81,8 dB (85,0 dB A), limitée par le bruit du préampli |
-| THD à 1 kHz, −6 dBFS                     | −90,5 dB                                             |
-| THD+N à 1 kHz, −1 dBFS                   | −77,6 dB (limitée par le bruit)                      |
+| Bruit de fond, 20 Hz – 20 kHz            | −84,5 dBFS RMS (−88,0 dBFS pondéré A)                |
+| Dynamique (sinus pleine échelle / bruit) | 81,5 dB (85,0 dB A), limitée par le bruit du préampli |
+| Carte seule, entrée court-circuitée      | −94,0 dBFS RMS (−97,9 dBFS A) : 91,0 dB de dynamique (94,9 dB A) |
+| THD à 997 Hz, −6 dBFS                    | −91,5 dB                                             |
+| THD à 20 kHz, −6 dBFS                    | −71,4 dB (2ᵉ harmonique)                             |
+| THD+N à 1 kHz, −1 dBFS                   | −77,1 dB (limitée par le bruit)                      |
 | Réponse 20 Hz – 19 kHz                   | −0,7 à +0,0 dB (±0,04 dB de 125 Hz à 8 kHz)          |
-| Diaphonie à 1 kHz                        | −88 / −91 dB                                         |
+| Diaphonie à 997 Hz / 20 kHz              | −88 / −69 dB (G → D), −91 / −71 dB (D → G)          |
+| Intermodulation SMPTE / CCIF             | −78 dB / −100 à −109 dB                              |
+| Gigue (J-test)                           | 50 à 67 ps crête                                     |
 | Niveau d'entrée                          | Volume du préampli réglé pour 0 dBFS du CD → −2,5 dBFS : pas de saturation |
-| Ronflement                               | 50 Hz −92,7 dBFS, 100 Hz −91,4 dBFS                  |
-| Horloge de la carte                      | 95 999,53 Hz (−4,9 ppm)                              |
+| Ronflement                               | 50 Hz −93,6 dBFS, 100 Hz −89,9 dBFS                  |
+| Horloge de la carte                      | 95 999,53 Hz (−4,9 ppm, premier bilan)               |
 
-Le bilan a montré que le Pi peut prendre la trame I2S avec un échantillon de décalage (voies inversées) : l'émetteur
-1.13 le corrige seul.
+Les bilans ont montré que le Pi peut prendre la trame I2S avec un échantillon de décalage (voies inversées) :
+l'émetteur 1.13 le corrige seul. Le moteur 2.4.1 évite une fausse correction sur un sinus d'une seule voie.
 
 ## Vos mesures
 
