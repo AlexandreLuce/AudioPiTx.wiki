@@ -305,6 +305,10 @@ Trouvé au premier bilan, en relevant les valeurs du plugin pendant la capture :
 Le plugin, lui, compte encore dans la THD les raies parasites qui tombent sur une harmonique. Par exemple, la raie de
 6 000 Hz compte comme 6ᵉ harmonique d'un sinus de 1 kHz : avec une résolution de 11,7 Hz, il ne peut pas les séparer.
 
+La version 1.2.0 mesure aussi le bruit selon AES17. Installée sur ce Pi 3, entrée court-circuitée, elle lit
+−94,1 / −94,0 dBFS (20 Hz – 20 kHz), −97,9 / −97,8 dBFS (A), une plage dynamique de 91,1 / 91,0 dB et une raie de
+50 Hz à −97,8 dBFS : à 0,3 dB près les valeurs de la [carte seule](#carte-seule-entrée-court-circuitée).
+
 ## Réglages conseillés
 
 - **Moteur audio 2.4.1 ou plus** : remise en ordre automatique des voies, sans fausse correction.

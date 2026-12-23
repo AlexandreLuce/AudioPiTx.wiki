@@ -13,7 +13,7 @@ fait ([Bilan WM8782](Bilan-WM8782)) ; celui de la PCM1802 est le chantier 2 de l
 | Ancienne chaîne (`vban_emitter` + `arecord`)     | 2 cœurs à 100 %       |                 |
 | Écoute dans le navigateur (page web, Python)     | ≈ 15 %                |                 |
 | Enregistreur WAV / FLAC (niveau 5)               | 17 % / 33 %           |                 |
-| Analyse audio, page fermée / ouverte             | 18 % / 39 %           | 10 % / 20 %     |
+| Analyse audio, page fermée / ouverte             | 18 % / 39 % (1.1.0)   | 10 % / 24 % (1.2.0) |
 | Discord en diffusion / hors du salon             | ≈ 45 % / 2 %          |                 |
 | Snapcast, serveur intégré, un lecteur (FLAC / PCM) | voir ci-dessous     |                 |
 | Surface de contrôle MIDI                         | négligeable           |                 |
@@ -82,6 +82,10 @@ Les ajouts de l'émetteur 1.13 ne coûtent rien de mesurable (Pi 3, 2 min par me
 - **émetteur 1.13** (remise en ordre des voies) : 8,8 et 9,2 % d'un cœur, contre 8,8 % pour la 1.12 ;
 - **Analyse audio 1.1.0** : 9,7 % page fermée et 20,5 % page ouverte, contre 9,8 et 19,9 % pour la 1.0.1, sur le
   même disque de test.
+
+**Analyse audio 1.2.0** (sonie EBU R128, crête vraie, bruit AES17), Pi 3, 60 s par mesure, entrée court-circuitée :
+10,2 % page fermée, environ 24 % page ouverte (quatre lectures par seconde, comme la page). Au silence, la sonie
+n'est pas calculée (blocs sous −75 LUFS) ; avec du son, elle ajoute 6 à 8 % page fermée.
 
 **Snapcast** (émetteur 1.14), Pi 2, 96 kHz / 24 bits, serveur intégré, un lecteur sur le Pi 3, 40 s par mesure :
 

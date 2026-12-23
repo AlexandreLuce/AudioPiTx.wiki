@@ -69,6 +69,10 @@ seule : égaliseur (et égaliseur 10 bandes) en **bypass**, gain d'entrée à **
 - **Bruit AES17** : bruit blanc de −85 dBFS RMS à 96 kHz lu à −88,8 dBFS (20 Hz – 20 kHz) et −90,9 dBFS (A),
   valeurs théoriques.
 - THD et diaphonie inchangées par rapport à la 1.1.0 (plages 41 à 66 du disque de test, simulées).
+- **Sur un Pi 3**, carte WM8782 seule (entrée court-circuitée) : bruit de −94,1 / −94,0 dBFS (20 Hz – 20 kHz),
+  −97,9 / −97,8 dBFS (A), plage dynamique de 91,1 / 91,0 dB, raie de 50 Hz à −97,8 dBFS. C'est à 0,3 dB près ce
+  que donne le [bilan de la carte](Bilan-WM8782#carte-seule-entrée-court-circuitée), mesuré à part sur une
+  capture.
 </details>
 
 ## Sans la page ouverte
@@ -76,9 +80,15 @@ seule : égaliseur (et égaliseur 10 bandes) en **bypass**, gain d'entrée à **
 La carte du plugin (onglet *Plugins*) résume les mesures et les alertes même page fermée. L'analyse fine (spectre,
 sinus, diaphonie) ne tourne à pleine cadence que page ouverte.
 
-Processeur à 96 kHz / 24 bits, page fermée / ouverte, version 1.1.0 : Pi 3 9 % / 18 % d'un cœur, Pi 2 18 % /
-39 %. La sonie et la crête vraie de la 1.2.0 tournent même page fermée. Sur un Pi 3, elles ajoutent 6 à 8 % d'un
-cœur pendant le son, et presque rien au silence. Paquet système : `python3-numpy` (installé avec le plugin).
+Processeur à 96 kHz / 24 bits, page fermée / ouverte, en % d'un cœur :
+
+| Version                    | Pi 3          | Pi 2          |
+|----------------------------|---------------|---------------|
+| 1.2.0, entrée au silence   | 10 % / 24 %   | non mesuré    |
+| 1.1.0, disque de test      | 9 % / 18 %    | 18 % / 39 %   |
+
+La sonie et la crête vraie de la 1.2.0 tournent même page fermée. Sur un Pi 3, elles ajoutent 6 à 8 % d'un cœur
+pendant le son, et presque rien au silence. Paquet système : `python3-numpy` (installé avec le plugin).
 
 ## Faire un bilan de votre carte
 
