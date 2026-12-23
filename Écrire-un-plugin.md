@@ -58,7 +58,7 @@ Mettez les deux fichiers dans un dossier, faites-en une archive ZIP, et envoyez-
 | Champ        | Rôle                                                                                       |
 |--------------|--------------------------------------------------------------------------------------------|
 | `id`         | Identifiant unique : 2 à 32 caractères `a-z`, `0-9`, `-`                                   |
-| `name`, `version`, `author`, `description` | Affichés dans la page (`description` : 500 caractères au plus, sur une ligne) ; `version` sert aux mises à jour (une version plus récente remplace l'installée en gardant les réglages) |
+| `name`, `version`, `author`, `description` | Affichés dans la page (`description` : 500 caractères au plus, sur une ligne) ; `version` sert aux mises à jour : des nombres séparés par des points (`1.2.0`), comparés un à un (`1.10.0` est plus récente que `1.9.2`, `1.5` vaut `1.5.0`). Une version plus récente remplace l'installée en gardant les réglages ; depuis le catalogue, une plus ancienne ne s'installe qu'après confirmation (*Revenir à x*) |
 | `exec`       | Commande lancée dans le dossier du plugin : `python3`, `sh`, `bash` ou un programme du plugin, puis ses arguments |
 | `settings`   | Réglages de la page (40 max) : `key` (MAJUSCULES, passée en **variable d'environnement**), `label`, `type` (`text`, `password`, `number`, `bool`, `select`, `url`), `default`, `help`, `required` ; `min`, `max`, `step` (nombres), `options` (choix : `[["valeur", "libellé"], …]`), `maxlength` (textes) |
 | `actions`    | Boutons de la page (16 max) : `id`, `label`, `confirm` (question avant l'envoi, facultative) ; le plugin les lit avec `ap.command()` |

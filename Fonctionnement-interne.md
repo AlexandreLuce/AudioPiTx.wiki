@@ -181,7 +181,7 @@ Utilisée par la page elle-même et par l'[appli Android](Appli-Android). Répon
 | `/api/sendspin`, `/api/sendspin/pair` | Réglages et appairage Sendspin                      |
 | `/api/dlna`, `/api/dlna/cmd` | Réglages DLNA, lecture et volume des lecteurs               |
 | `/api/snapcast`, `/api/snapcast/client` | Réglages Snapcast ; volume et coupure (`{"id", "volume", "muted"}`) ou retard propre (`{"id", "latency"}`) d'un lecteur |
-| `/api/plugins`, `/api/plugins/upload` | Gérer les plugins, envoyer une archive              |
+| `/api/plugins`, `/api/plugins/upload` | Gérer les plugins (`action` : `install`, `enable`, `disable`, `restart`, `settings`, `command`, `uninstall`), envoyer une archive. `install` avec `id` prend le plugin du catalogue (refusé si le catalogue est plus ancien que le plugin installé, sauf avec `"downgrade": true`), avec `url` une archive ou un dépôt GitHub |
 | `/api/wifi`          | Réseaux, point d'accès de secours, pays                             |
 | `/api/storage`       | Clé USB : `{"action": "eject"}` (après fermeture des fichiers par les plugins, 15 s au plus) ou `"mount"` |
 | `/api/backup/import` | Restaurer une sauvegarde                                            |

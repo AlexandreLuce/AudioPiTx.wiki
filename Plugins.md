@@ -29,7 +29,8 @@ l'égaliseur) ou les niveaux de l'émetteur, et en fait ce qu'il veut : enregist
   installé par archive ZIP ou par adresse peut être plus récent que le catalogue : la page l'indique (« Installé :
   1.5.1 (catalogue 1.4.0 plus ancien) ») et ne propose qu'un bouton discret **Revenir à 1.4.0**, qui demande
   confirmation (les réglages que l'ancienne version ne connaît pas sont perdus). Sans cette confirmation, le Pi
-  refuse le retour en arrière, y compris depuis l'appli Companion. Mettre AudioPiTx à jour
+  refuse le retour en arrière, y compris par l'API (une page restée ouverte sur une ancienne version, un script :
+  voir [Fonctionnement interne](Fonctionnement-interne)). Mettre AudioPiTx à jour
   ([Installation et mise à jour](Installation-et-mise-à-jour)) rafraîchit le catalogue.
 - **Activer / désactiver** : un plugin activé démarre aussi avec le Pi.
 - **Régler** : formulaire généré d'après le plugin ; **Appliquer** redémarre le plugin.
