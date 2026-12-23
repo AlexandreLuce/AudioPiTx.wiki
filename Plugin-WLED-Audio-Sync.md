@@ -45,6 +45,9 @@ Boutons : **Suspendre l'envoi**, **Reprendre l'envoi**, **Vérifier les modules*
   flux mélangés et les LED clignotent de façon désordonnée. Arrêtez l'autre émetteur, ou changez le port des modules
   et du plugin.
 
+Le plugin ne repère que les émetteurs en multicast. Un autre Pi AudioPiTx qui envoie directement aux mêmes modules
+ne se voit pas : n'activez le plugin que sur un seul Pi par groupe de modules.
+
 ## Comment le son est traduit
 
 Le plugin lit le son après le gain d'entrée et les égaliseurs. Toutes les 20 ms, il calcule :
@@ -56,11 +59,29 @@ Le plugin lit le son après le gain d'entrée et les égaliseurs. Toutes les 20 
 | Battement | Graves (43 à 216 Hz) 6 dB au-dessus de leur moyenne, 120 ms au moins entre deux |
 | Fréquence dominante et son amplitude | Raie la plus forte de 43 Hz à 9,3 kHz, à quelques hertz près |
 
-Format : paquet « Audio Sync » v2 de WLED (44 octets, UDP), multicast 239.0.0.1 avec TTL 1, donc limité au réseau
-local.
+Format : paquet « Audio Sync » v2 de WLED (44 octets, UDP), avec compteur de paquets, multicast 239.0.0.1 avec TTL 1,
+donc limité au réseau local.
+
+## Décalage entre le son et la lumière
+
+Mesuré sur le module essayé (ESP32, Wi-Fi faible à −77 dBm), en suivant les LED par la vue en direct de WLED :
+
+| Effet | Les LED réagissent après |
+|---|---|
+| **Gravimeter** (barre qui suit le niveau) | 5 à 120 ms, le plus souvent 40 ms |
+| **Waterfall** (cascade qui défile) | 0,6 à 1,2 s : l'effet avance par pas et dose la lumière sur le niveau lissé |
+
+Le plugin y ajoute 20 à 40 ms, le temps d'un bloc de son et de la fenêtre du spectre. Pour une lumière bien
+synchronisée avec la musique, préférez un effet qui suit directement le niveau ou les bandes, comme Gravimeter
+(mesuré ci-dessus) ; GEQ et Freqmap affichent eux aussi les bandes sans défilement (non mesurés).
+
+## Si un module reste « injoignable »
+
+Un module au signal Wi-Fi faible répond parfois mal à la première demande d'adresse du Pi. **Vérifier les
+modules** relance la vérification ; en multicast, l'envoi ne dépend pas de cette résolution d'adresse.
 
 ## Charge
 
-15 % d'un cœur sur un Raspberry Pi 2 avec un flux à 96 kHz (mesuré en service).
+Mesurée en service avec un flux à 96 kHz : **15 %** d'un cœur sur un Raspberry Pi 2, **10 %** sur un Pi 3.
 
 Voir aussi : [Plugins](Plugins).
