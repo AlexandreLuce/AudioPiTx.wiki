@@ -24,6 +24,10 @@ Désactiver le plugin rend à bluez-alsa ses réglages d'origine.
 4. **Appairer et connecter**. Le plugin cherche l'appareil s'il ne l'a pas vu, accepte les confirmations tout seul
    (code 0000 pour les anciens appareils) et le connecte. Un PC Windows demande de confirmer à l'écran.
 
+Un PC Windows 10 (version 2004 ou plus récente) ou 11 ne joue le son reçu en Bluetooth que si une application ouvre
+la réception (API `AudioPlaybackConnection`), par exemple une application « Bluetooth Audio Receiver » du Microsoft
+Store. Sans elle, le Pi se connecte mais le PC refuse la liaison audio.
+
 Le nom doit être exact (majuscules indifférentes) : « Volumio » ne prend pas « Volumio2 ». Si deux appareils portent
 le même nom, donnez l'adresse.
 
@@ -33,7 +37,7 @@ le même nom, donnez l'adresse.
 |---|---|---|
 | Appareil | – | Nom exact ou adresse de l'appareil |
 | Reconnexion automatique | Oui | Reconnecte l'appareil appairé dès qu'il est allumé à portée (essai toutes les 30 s). À couper pour un PC qu'on connecte soi-même |
-| Codec | Automatique | **Automatique** : aptX HD si l'appareil l'accepte, sinon aptX, sinon SBC. Ou un codec imposé : aptX HD, aptX, SBC, LDAC (non essayé, faute d'appareil) |
+| Codec | Automatique | **Automatique** : aptX HD si l'appareil l'accepte, sinon aptX, sinon SBC. Ou un codec imposé : aptX HD, aptX, SBC, LDAC (non essayé, faute d'appareil). La fréquence est choisie selon l'appareil (voir [Codecs](#codecs)) |
 | Qualité SBC | Moyenne | Débit du SBC : moyenne (237 kbit/s), haute (345 kbit/s), basse (213 kbit/s) |
 | Tampon (ms) | 200 | Tampon d'envoi : l'essentiel du retard côté Pi |
 | Rattrapage au-delà de (ms) | 400 | Si l'envoi prend plus de retard (démarrage de la liaison, Pi chargé), il saute au son en cours |
@@ -45,7 +49,7 @@ Boutons : **Rechercher**, **Appairer et connecter**, **Connecter**, **Déconnect
 
 - **Envoi vers…** en vert quand le son part.
 - Codec en cours, avec sa fréquence et ses bits (« aptX HD · 48,0 kHz / 24 bits »), et les codecs que l'appareil
-  accepte.
+  accepte, avec leurs fréquences (« SBC (44,1 / 48,0 kHz) »).
 - Retard estimé côté Pi (lecture, tampon, appareil), rattrapages, tampon vide.
 - Appareils audio vus, et **Attention** si le Pi est relié en Wi-Fi (voir plus bas).
 
@@ -67,8 +71,14 @@ Volumio :
 Le niveau reçu est le même que le niveau envoyé (écart de 0,00 dB) pour tous les codecs. Le SBC « XQ » (452 kbit/s)
 dépasse ce que le Volumio accepte : la liaison se coupe.
 
-Le choix automatique prend donc l'aptX HD. Les appareils du commerce acceptent surtout le SBC ; un PC Windows 11 a
-pris le SBC en 44,1 kHz. Un téléphone Android peut accepter l'aptX ou le LDAC.
+Le choix automatique prend donc l'aptX HD. Les appareils du commerce acceptent surtout le SBC ; un PC Windows 11
+accepte le SBC en 44,1 ou 48 kHz. Un téléphone Android peut accepter l'aptX ou le LDAC.
+
+**Fréquence choisie selon l'appareil** (plugin 0.2.0) : une fois connecté, le plugin lit les codecs de l'appareil et
+les fréquences de chacun. Il demande la fréquence du moteur audio si l'appareil la prend, sinon la plus haute qui la
+divise exactement : moteur à 96 kHz → 48 kHz, à 88,2 kHz → 44,1 kHz. Le passage à la fréquence du codec reste ainsi
+un rapport entier, sans rééchantillonnage fractionnaire. Si aucune ne tombe juste, ou si l'appareil refuse, il garde
+la fréquence choisie par l'appareil, avec le même codec.
 
 ## Pertes de son et Wi-Fi
 
@@ -114,6 +124,18 @@ peut l'entendre de temps en temps.
 
 **Pour une liaison plus sûre** : reliez le Pi en Ethernet, rapprochez l'appareil, ou préférez le SBC.
 
+### Connexion et choix du codec (plugin 0.2.0)
+
+Le 23 décembre 2026, Pi 3 en Wi-Fi vers un PC Windows 11 (puce Intel, SBC seul, 44,1 ou 48 kHz), moteur à 96 kHz,
+entrée sans musique (vers −62 dBFS) :
+
+| Essai | Résultat |
+|---|---|
+| **Connecter** depuis la carte | liaison en 2 s, son envoyé en 6 s |
+| **Connecter** pendant une reconnexion automatique (plugin juste redémarré) | « Connexion : fait » en 3 s, sans « In Progress » |
+| Liaison coupée hors du plugin (`bluetoothctl disconnect`) | reconnectée seule en 3 s |
+| Liaison passée de force en 44,1 kHz | remise en 48 kHz par le plugin en 6 s, envoi repris 2 s après |
+
 ## Retard et charge
 
 - Retard bout à bout mesuré vers un PC Windows : **0,51 à 0,53 s**. Côté Pi, environ 0,31 s (tampon de 200 ms, plus
@@ -130,7 +152,7 @@ peut l'entendre de temps en temps.
 | « … introuvable » | Appareil éteint, pas en mode appairage, ou hors de portée ; **Rechercher** puis réessayer |
 | Connecté, sans liaison audio A2DP | L'appareil ne reçoit pas le son en A2DP, ou bluez-alsa ne tourne pas : désactiver puis réactiver le plugin |
 | PC Windows : réception muette | **Déconnecter** côté Pi, puis rouvrir la réception sur le PC |
-| « In Progress » à chaque connexion | Lancer la connexion depuis l'appareil : sur un Volumio, `bluetoothctl connect` suivi de l'adresse du Pi. Le plugin reprend ensuite la liaison et la reconnecte seul après une coupure |
+| « In Progress » à chaque connexion | Corrigé dans le plugin 0.1.1 : il attend la connexion déjà en cours, jusqu'à 60 s. Avec une version plus ancienne, lancer la connexion depuis l'appareil (sur un Volumio, `bluetoothctl connect` suivi de l'adresse du Pi) |
 
 ## Fonctionnement
 
