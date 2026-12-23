@@ -34,6 +34,7 @@
 - [Télécommande infrarouge](Plugin-Télécommande-infrarouge)
 - [Discord](Plugin-Discord)
 - [WLED Audio Sync](Plugin-WLED-Audio-Sync)
+- [Émetteur Bluetooth](Plugin-Émetteur-Bluetooth)
 - [Écrire un plugin](Écrire-un-plugin)
 
 **Aide**

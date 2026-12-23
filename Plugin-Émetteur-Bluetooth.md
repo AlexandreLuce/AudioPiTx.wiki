@@ -1,0 +1,120 @@
+**En bref** : envoie le son de l'entrée ligne (après le gain et les égaliseurs) vers une enceinte, un casque, un PC
+ou un autre Raspberry Pi en Bluetooth (A2DP), avec le Bluetooth intégré du Pi. Le plugin est **expérimental** :
+il marche, mais la liaison radio perd un peu de son de temps en temps, surtout quand le Pi est aussi en Wi-Fi.
+
+## Ce qu'il faut
+
+- Un Raspberry Pi avec Bluetooth intégré (Pi 3, Pi 4, Pi 5, Zero 2 W), ou une clé Bluetooth USB reconnue par Linux.
+  La clé KY-BT100 (ISSC, Bluetooth 1.2) essayée sur un Pi 2 ne démarre pas avec le noyau 6.18.
+- Page web 2.28.0 ou plus récente : elle met le Bluetooth en service tant que le plugin est activé.
+
+L'installation ajoute `bluez`, `bluez-alsa-utils` et `ffmpeg`. Tant que le plugin est activé, la page :
+- débloque la radio (`rfkill`) ;
+- règle bluez-alsa en **émetteur seul**, avec les codecs SBC, aptX, aptX HD et LDAC qu'il sait coder ;
+- arrête `bluealsa-aplay`, qui jouerait sur le Pi le son reçu d'un téléphone.
+
+Si le Pi pouvait aussi recevoir du son, un PC Windows le verrait comme un casque et refuserait de l'écouter.
+Désactiver le plugin rend à bluez-alsa ses réglages d'origine.
+
+## Premier appairage
+
+1. Mettez l'appareil en mode appairage.
+2. **Rechercher** (20 s) : les appareils audio vus s'affichent dans la carte du plugin.
+3. Écrivez son nom exact (ou son adresse `AA:BB:CC:DD:EE:FF`) dans le réglage **Appareil**, puis **Appliquer**.
+4. **Appairer et connecter**. Le plugin cherche l'appareil s'il ne l'a pas vu, accepte les confirmations tout seul
+   (code 0000 pour les anciens appareils) et le connecte. Un PC Windows demande de confirmer à l'écran.
+
+Le nom doit être exact (majuscules indifférentes) : « Volumio » ne prend pas « Volumio2 ». Si deux appareils portent
+le même nom, donnez l'adresse.
+
+## Réglages
+
+| Réglage | Par défaut | Rôle |
+|---|---|---|
+| Appareil | – | Nom exact ou adresse de l'appareil |
+| Reconnexion automatique | Oui | Reconnecte l'appareil appairé dès qu'il est allumé à portée (essai toutes les 30 s). À couper pour un PC qu'on connecte soi-même |
+| Codec | Automatique | **Automatique** : aptX HD si l'appareil l'accepte, sinon aptX, sinon SBC. Ou un codec imposé : aptX HD, aptX, SBC, LDAC (non essayé, faute d'appareil) |
+| Qualité SBC | Moyenne | Débit du SBC : moyenne (237 kbit/s), haute (345 kbit/s), basse (213 kbit/s) |
+| Tampon (ms) | 200 | Tampon d'envoi : l'essentiel du retard côté Pi |
+| Rattrapage au-delà de (ms) | 400 | Si l'envoi prend plus de retard (démarrage de la liaison, Pi chargé), il saute au son en cours |
+| Rééchantillonnage | soxr | Passage à la fréquence du codec (44,1 ou 48 kHz) : soxr (meilleur) ou swr |
+
+Boutons : **Rechercher**, **Appairer et connecter**, **Connecter**, **Déconnecter**, **Oublier l'appareil**.
+
+## Ce que montre la carte du plugin
+
+- **Envoi vers…** en vert quand le son part.
+- Codec en cours, avec sa fréquence et ses bits (« aptX HD · 48,0 kHz / 24 bits »), et les codecs que l'appareil
+  accepte.
+- Retard estimé côté Pi (lecture, tampon, appareil), rattrapages, tampon vide.
+- Appareils audio vus, et **Attention** si le Pi est relié en Wi-Fi (voir plus bas).
+
+## Codecs
+
+BlueZ choisit l'aptX quand l'appareil accepte aussi l'aptX HD : en automatique, le plugin passe ensuite en aptX HD.
+L'aptX HD est envoyé en 24 bits ; SBC et aptX en 16 bits, avec un dither.
+
+Mesures du Pi 3 vers un Volumio (Pi 3, bluez-alsa 4.3.1), signal d'essai envoyé à 48 kHz, son reçu enregistré sur le
+Volumio :
+
+| Codec (débit) | Bruit + distorsion, sinus à −12 dBFS | Silence reçu | Sinus à −100 dBFS |
+|---|---|---|---|
+| **aptX HD** (576 kbit/s) | −97 dB à 100 Hz, −80 dB de 1 à 4 kHz, −55 dB à 10 kHz, −49 dB à 14 kHz, −42 dB à 20 kHz | −127 dBFS | reproduit (−0,3 dB) |
+| aptX (384 kbit/s) | −79 dB à 100 Hz, −68 dB à 1 kHz, −41 dB à 10 kHz, −22 dB à 14 kHz | −92 dBFS | perdu dans le bruit |
+| SBC haute (bitpool 53) | −66 dB de 100 Hz à 20 kHz | −93 dBFS | perdu dans le bruit |
+| SBC moyenne | −66 dB à 1 kHz ; le bruit rose montre une perte nette au-dessus de 12 kHz | −100 dBFS | perdu dans le bruit |
+
+Le niveau reçu est le même que le niveau envoyé (écart de 0,00 dB) pour tous les codecs. Le SBC « XQ » (452 kbit/s)
+dépasse ce que le Volumio accepte : la liaison se coupe.
+
+Le choix automatique prend donc l'aptX HD. Les appareils du commerce acceptent surtout le SBC ; un PC Windows 11 a
+pris le SBC en 44,1 kHz. Un téléphone Android peut accepter l'aptX ou le LDAC.
+
+## Pertes de son et Wi-Fi
+
+Sur un Pi 3, le Bluetooth et le Wi-Fi partagent la même puce et la même bande des 2,4 GHz. Mesuré avec le Pi 3 en
+Wi-Fi :
+
+| Vers | Codec | Son perdu |
+|---|---|---|
+| Volumio (Pi 3) | aptX HD | 105 ms, 0, 0 sur trois essais de 2 min (sauts de 20 à 50 ms) |
+| Volumio | aptX | 280 ms en 2 min |
+| Volumio | SBC haute / moyenne | 20 à 30 ms en 2 min |
+| PC Windows | SBC haute / moyenne | 10 / 3 coupures en 150 s (0,8 s / 0,25 s de silence) |
+
+Le récepteur signale ces pertes comme des paquets manquants : c'est la radio, pas le Pi qui envoie trop tard. Un
+Volumio saute simplement ce morceau de son ; Windows le remplace par du silence.
+
+Le Wi-Fi du Pi en souffre aussi : pendant l'envoi, le ping vers la box passe de 6 à 18–38 ms en moyenne, avec des
+pointes à 300 ms. Un flux 96 kHz / 24 bits vers le PC a perdu bien plus de paquets.
+
+**Pour une liaison plus sûre** : reliez le Pi en Ethernet, rapprochez l'appareil, ou préférez le SBC.
+
+## Retard et charge
+
+- Retard bout à bout mesuré vers un PC Windows : **0,51 à 0,53 s**. Côté Pi, environ 0,31 s (tampon de 200 ms, plus
+  la lecture du flux) ; Windows ajoute le reste. Pour un son en même temps que d'autres pièces, réglez un retard dans
+  les autres lecteurs, ou prenez [Snapcast](Flux-Snapcast).
+- Charge sur un Pi 3 : **12 %** d'un cœur pour le plugin, 2 % pour bluez-alsa.
+
+## Si ça ne marche pas
+
+| Ce qu'affiche la carte | Que faire |
+|---|---|
+| « le bus D-Bus refuse le plugin » | Mettre la page web à jour (2.28.0 ou plus récente), puis désinstaller et réinstaller le plugin |
+| Aucun adaptateur Bluetooth | Bluetooth intégré coupé par `dtoverlay=disable-bt` dans `config.txt`, ou clé USB absente |
+| « … introuvable » | Appareil éteint, pas en mode appairage, ou hors de portée ; **Rechercher** puis réessayer |
+| Connecté, sans liaison audio A2DP | L'appareil ne reçoit pas le son en A2DP, ou bluez-alsa ne tourne pas : désactiver puis réactiver le plugin |
+| PC Windows : réception muette | **Déconnecter** côté Pi, puis rouvrir la réception sur le PC |
+
+## Fonctionnement
+
+Le plugin lit le flux commun du moteur audio (32 bits) et le passe à `ffmpeg`. ffmpeg le rééchantillonne à la
+fréquence du codec ; il le ramène à 16 bits avec un dither, ou le garde en 24 bits pour l'aptX HD. `aplay` l'envoie
+ensuite à bluez-alsa, qui le code et l'envoie par radio. BlueZ et bluez-alsa se pilotent par D-Bus.
+
+Le plugin tourne dans le même bac à sable que les autres, sans droits. Le bus D-Bus refuse les utilisateurs que
+systemd crée à la volée : la page crée donc un utilisateur système du nom du service (`audiopitx-plugin-bluetooth`).
+Elle l'efface à la désinstallation.
+
+Voir aussi : [Plugins](Plugins), [Écrire un plugin](Écrire-un-plugin) (clé `hardware`).

@@ -37,7 +37,7 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 - **Appli Android** [Companion](Appli-Android) : pilote tous les émetteurs depuis un téléphone.
 - **Wi-Fi** géré depuis la page, avec un **point d'accès de secours** si le Pi perd son réseau.
 - **Plugins** : enregistreur, analyse audio, contrôleur MIDI, télécommande infrarouge de l'ampli, diffusion
-  Discord, rubans LED WLED au rythme de la musique, alerte vers Home Assistant…
+  Discord, rubans LED WLED au rythme de la musique, émetteur Bluetooth (expérimental), alerte vers Home Assistant…
 - **Léger** : un Raspberry Pi 2 suffit (environ 15 % d'un cœur).
 
 ## Toutes les pages
@@ -57,6 +57,7 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 [Égaliseur paramétrique](Égaliseur) · [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) ·
 [Filtre résonant](Plugin-Filtre-résonant) · [Écho et réverbération](Plugin-Écho-et-réverbération) · [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) ·
 [Télécommande infrarouge](Plugin-Télécommande-infrarouge) · [Discord](Plugin-Discord) · [WLED Audio Sync](Plugin-WLED-Audio-Sync) ·
+[Émetteur Bluetooth](Plugin-Émetteur-Bluetooth) ·
 [Écrire un plugin](Écrire-un-plugin)
 
 **Aide et projet** : [Dépannage](Dépannage) · [Questions fréquentes](Questions-fréquentes) ·

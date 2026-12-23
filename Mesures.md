@@ -18,6 +18,7 @@ fait ([Bilan WM8782](Bilan-WM8782)) ; celui de la PCM1802 est le chantier 2 de l
 | Snapcast, serveur intégré, un lecteur (FLAC / PCM) | voir ci-dessous     |                 |
 | Surface de contrôle MIDI                         | négligeable           |                 |
 | WLED Audio Sync (50 paquets/s)                   | 15 %                  | 10 %            |
+| Émetteur Bluetooth (plugin, + bluez-alsa)        |                       | 12 % + 2 %      |
 
 **Moteur audio 2.4** (indicateurs de bande sur NEON, calculs sautés en bypass), 96 kHz / 24 bits, 60 s par mesure,
 réglages de tous les jours de chaque Pi :
@@ -120,6 +121,7 @@ Pi 3 est occupé à environ 10 % au total ; 0 débordement ALSA.
 | DLNA vers Lecteur Windows Media (WAV · L16 · MP3) | 3,2 · 3,7 à 5,7 · 6,2 s                    |
 | Discord (plugin seul)                       | 60 à 150 ms, plus le réseau et le client         |
 | Snapcast                                    | retard de lecture choisi (1 s par défaut), le même pour tous les lecteurs |
+| Bluetooth vers un PC Windows (SBC)          | 0,51 à 0,53 s ([Émetteur Bluetooth](Plugin-Émetteur-Bluetooth)) |
 
 Les conversions DLNA (FLAC, MP3, 16 bits) passent par ffmpeg sans analyse préalable de l'entrée ; l'audio accumulé
 pendant son lancement (environ 1 s sur un Pi 2) est écarté : la conversion n'ajoute que quelques dizaines de
