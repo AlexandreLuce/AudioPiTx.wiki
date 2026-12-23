@@ -88,6 +88,30 @@ Volumio saute simplement ce morceau de son ; Windows le remplace par du silence.
 Le Wi-Fi du Pi en souffre aussi : pendant l'envoi, le ping vers la box passe de 6 à 18–38 ms en moyenne, avec des
 pointes à 300 ms. Un flux 96 kHz / 24 bits vers le PC a perdu bien plus de paquets.
 
+### Essai de 2 heures
+
+Le 23 décembre 2026, le Pi 3 en Wi-Fi a envoyé le son du lecteur CD en **aptX HD 48 kHz / 24 bits** vers le Volumio,
+à quelques mètres, pendant 2 h. Le Pi gardait tout ce qu'il fait d'habitude : DLNA, WLED, écho, filtre, MIDI, et un
+PC qui écoutait le flux VBAN en 96 kHz / 24 bits par le Wi-Fi. Le Volumio comptait le son reçu, minute par minute,
+sans le jouer.
+
+| | Résultat |
+|---|---|
+| Liaison | **une coupure**, à la 2ᵉ minute : le plugin a reconnecté le Volumio seul en 3 s |
+| Son perdu par la radio | **9,7 s en 2 h (0,13 %)** : 969 paquets de 10 ms manquants, en 228 sauts |
+| Taille des sauts | 10 à 50 ms le plus souvent, 280 ms au plus ; un saut toutes les 30 s en moyenne |
+| Régularité | 0,8 à 1,5 s perdue par quart d'heure, du début à la fin |
+| Côté Pi | aucun débordement de la capture, aucun trou dans le flux commun, aucun redémarrage ; un rattrapage au départ et un à la reconnexion, plus aucun ensuite |
+| Charge, mémoire | plugin à 10 % d'un cœur, mémoire stable (77 Mo) ; Pi à 57 °C au plus, sans bridage |
+
+Tout le son manquant est expliqué par la radio : les paquets perdus, la coupure et le temps de reconnexion font les
+21,5 s comptées par le Volumio. Les pertes n'ont pas suivi la charge du Wi-Fi : le premier quart d'heure, le ping
+vers la box était à 438 ms en moyenne (pointes à 2,5 s) et le PC perdait des paquets VBAN ; ensuite, il est revenu à
+32–39 ms, mais la radio Bluetooth a perdu autant de paquets.
+
+Avec un Volumio, chaque saut est un petit raccord dans la musique, sans silence ajouté. Sur un morceau calme, on
+peut l'entendre de temps en temps.
+
 **Pour une liaison plus sûre** : reliez le Pi en Ethernet, rapprochez l'appareil, ou préférez le SBC.
 
 ## Retard et charge
@@ -106,6 +130,7 @@ pointes à 300 ms. Un flux 96 kHz / 24 bits vers le PC a perdu bien plus de paqu
 | « … introuvable » | Appareil éteint, pas en mode appairage, ou hors de portée ; **Rechercher** puis réessayer |
 | Connecté, sans liaison audio A2DP | L'appareil ne reçoit pas le son en A2DP, ou bluez-alsa ne tourne pas : désactiver puis réactiver le plugin |
 | PC Windows : réception muette | **Déconnecter** côté Pi, puis rouvrir la réception sur le PC |
+| « In Progress » à chaque connexion | Lancer la connexion depuis l'appareil : sur un Volumio, `bluetoothctl connect` suivi de l'adresse du Pi. Le plugin reprend ensuite la liaison et la reconnecte seul après une coupure |
 
 ## Fonctionnement
 
