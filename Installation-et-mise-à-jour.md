@@ -63,6 +63,26 @@ Puis choisir un ou plusieurs flux : [Flux VBAN](Flux-VBAN), [Flux Sendspin](Flux
 
 ## Mise à jour
 
+### Depuis la page web
+
+Avec la page web 2.29.0 ou plus récente, onglet **Système**, zone **Mises à jour** :
+- le Pi vérifie **une fois par jour** (et quand on clique sur **Vérifier maintenant**) la dernière version publiée
+  sur GitHub. Il compare chaque composant (page web, moteur audio, flux, plugins fournis) à ce qui est installé :
+  une version republiée sous le même numéro est vue aussi. Une pastille **Mise à jour** s'allume alors dans
+  l'en-tête de la page ;
+- **Installer la mise à jour** télécharge la version et lance `install.sh` comme ci-dessous. Les réglages sont
+  gardés, les flux sont coupés une à deux minutes, et la page se recharge seule à la fin. Le journal de
+  l'installation reste affiché dans la zone ;
+- **Réinstaller la version précédente** revient à la version d'avant : `install.sh` en garde une copie dans
+  `/var/lib/audiopitx/src`. Elle n'existe qu'à partir de la deuxième installation faite avec la page 2.29.0 ;
+- la vérification se coupe dans la même zone (*Vérifier chaque jour…*). Elle n'envoie rien d'autre que la demande à
+  GitHub.
+
+Essayé sur un Pi 2 avec une version servie par un faux GitHub : installation en 83 s, retour à la version précédente
+en 82 s, réglages inchangés les deux fois.
+
+### À la main
+
 Copier la nouvelle version du dépôt sur le Pi (comme ci-dessus, ou `git pull` dans le dossier si vous l'avez
 cloné sur le Pi), puis :
 ```bash

@@ -125,6 +125,9 @@ Plugins installés (état, réglages, actions, journal) et catalogue : voir [Plu
   (sous-tension détectée) ; **Redémarrer** et **Éteindre**. La clé sert aux plugins, comme
   l'[Enregistreur](Plugin-Enregistreur#sur-une-clé-usb).
 - **Wi-Fi** (Pi avec Wi-Fi) : voir [Wi-Fi](WiFi).
+- **Mises à jour** : version installée, dernière version publiée et ce qu'elle change, **Vérifier maintenant**,
+  **Installer la mise à jour**, **Réinstaller la version précédente**, vérification quotidienne (à couper si
+  besoin). Voir [Installation et mise à jour](Installation-et-mise-à-jour#depuis-la-page-web).
 - **Sauvegarde de la configuration** : voir [Sauvegarde et entretien](Sauvegarde-et-entretien).
 - **Détails techniques** : paramètres réels de la capture ALSA, moteur audio et flux VBAN en cours (versions,
   carte ADC, flux commun, format VBAN, tampon, paquets envoyés), journal du moteur et du flux VBAN.

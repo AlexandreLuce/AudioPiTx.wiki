@@ -40,6 +40,10 @@ plugin filtre résonant.
 - **Fins de ligne** : LF partout (imposé par `.gitattributes`).
 - **Essais** : sur un vrai Pi avant toute proposition ; les égaliseurs ont leurs tests
   (`gcc -O2 -o /tmp/test_dsp emitter/test_dsp.c -lasound -lm && /tmp/test_dsp`).
+- **Versions** : changer le numéro d'un composant (page web, moteur, flux, SDK, plugin) quand il change, puis
+  régénérer le manifeste `release.json` : `python3 web/audiopitx_update.py --manifest . release.json`
+  (`--check-manifest` vérifie qu'il est à jour). C'est lui que les Pi comparent à leur installation pour proposer
+  une mise à jour : sans lui, une version republiée sous le même numéro passe inaperçue.
 - **Proposition** : une *pull request* par sujet, en expliquant ce qui a été essayé, sur quel Pi.
 
 Un plugin est le moyen le plus simple d'ajouter une fonction sans toucher au reste :

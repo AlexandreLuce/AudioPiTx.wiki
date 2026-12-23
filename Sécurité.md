@@ -47,6 +47,11 @@ Environment=AUDIOPITX_WEB_HOSTS=mon-nom,autre.exemple.fr
 - **Sendspin** : liaison chiffrée (protocole Noise) ; *Appairage obligatoire* réserve l'entrée aux serveurs
   appairés ([Flux Sendspin](Flux-Sendspin)).
 
+- **Mises à jour** : vérifiées sur GitHub en HTTPS, une fois par jour au plus. La demande ne contient rien sur le Pi
+  ni sur son réseau (seulement l'en-tête « User-Agent: AudioPiTx ») ; vérification désactivable (onglet Système).
+  L'installation d'un clic ne télécharge que l'archive de la dernière version publiée du dépôt officiel, jamais une
+  adresse reçue de la page.
+
 ## Ce qui reste ouvert
 
 - **DLNA** : comme tout serveur DLNA, le flux (port 8930) et le serveur de médias sont accessibles sans mot de passe
