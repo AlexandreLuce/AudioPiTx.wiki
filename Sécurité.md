@@ -47,6 +47,10 @@ Environment=AUDIOPITX_WEB_HOSTS=mon-nom,autre.exemple.fr
 - **Sendspin** : liaison chiffrée (protocole Noise) ; *Appairage obligatoire* réserve l'entrée aux serveurs
   appairés ([Flux Sendspin](Flux-Sendspin)).
 
+- **Rapport anonyme** (onglet Système) : construit à la demande et seulement affiché ; le Pi ne l'envoie nulle part.
+  Il ne reprend qu'une liste fixe de champs (matériel, versions, flux et plugins en marche, type de réseau, santé) :
+  ni nom du Pi ou des flux, ni adresse, ni réseau Wi-Fi, ni mot de passe, ni réglage d'un plugin. Un essai
+  automatique le vérifie (`tools/test_rapport.py`).
 - **Mises à jour** : vérifiées sur GitHub en HTTPS, une fois par jour au plus. La demande ne contient rien sur le Pi
   ni sur son réseau (seulement l'en-tête « User-Agent: AudioPiTx ») ; vérification désactivable (onglet Système).
   L'installation d'un clic ne télécharge que l'archive de la dernière version publiée du dépôt officiel, jamais une

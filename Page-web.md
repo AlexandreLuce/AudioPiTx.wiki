@@ -128,6 +128,9 @@ Plugins installés (état, réglages, actions, journal) et catalogue : voir [Plu
 - **Mises à jour** : version installée, dernière version publiée et ce qu'elle change, **Vérifier maintenant**,
   **Installer la mise à jour**, **Réinstaller la version précédente**, vérification quotidienne (à couper si
   besoin). Voir [Installation et mise à jour](Installation-et-mise-à-jour#depuis-la-page-web).
+- **Rapport anonyme** (page 2.30.0 ou plus) : la configuration du Pi en quelques lignes (matériel, versions, flux et
+  plugins en marche, santé), affichée en entier, à **Copier** ou à joindre d'un clic à un **retour d'essai sur
+  GitHub**. Le Pi n'envoie rien. Voir [Participer](Participer#faire-un-retour-dessai).
 - **Sauvegarde de la configuration** : voir [Sauvegarde et entretien](Sauvegarde-et-entretien).
 - **Détails techniques** : paramètres réels de la capture ALSA, moteur audio et flux VBAN en cours (versions,
   carte ADC, flux commun, format VBAN, tampon, paquets envoyés), journal du moteur et du flux VBAN.

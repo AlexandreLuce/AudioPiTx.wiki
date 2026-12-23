@@ -4,7 +4,13 @@ même si tout a marché.
 
 ## Faire un retour d'essai
 
-[Ouvrez une issue « Retour d'essai »](https://github.com/AlexandreLuce/AudioPiTx/issues/new/choose) avec :
+Le plus simple (page 2.30.0 ou plus) : onglet **Système**, zone **Rapport anonyme**, **Préparer le rapport** puis
+**Ouvrir un retour d'essai sur GitHub**. Le formulaire s'ouvre dans votre navigateur avec la version, le Pi, la carte
+et le rapport déjà remplis ; il reste à préciser le modèle de la carte et à dire ce qui a marché. Le rapport ne
+contient ni nom, ni adresse, ni réseau Wi-Fi, ni mot de passe, ni réglage, et c'est vous qui l'envoyez : le Pi
+n'envoie rien.
+
+Sinon, [ouvrez une issue « Retour d'essai »](https://github.com/AlexandreLuce/AudioPiTx/issues/new/choose) avec :
 - le **modèle de Pi** et le système (32 ou 64 bits) ;
 - la **carte ADC** (modèle, vendeur, photo si possible) et la fréquence utilisée ;
 - les **flux** utilisés (VBAN, Sendspin, DLNA, Snapcast) et les **lecteurs** (Music Assistant et sa version, modèle d'ampli,
