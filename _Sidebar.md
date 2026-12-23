@@ -33,6 +33,7 @@
 - [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI)
 - [Télécommande infrarouge](Plugin-Télécommande-infrarouge)
 - [Discord](Plugin-Discord)
+- [WLED Audio Sync](Plugin-WLED-Audio-Sync)
 - [Écrire un plugin](Écrire-un-plugin)
 
 **Aide**

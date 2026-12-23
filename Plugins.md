@@ -18,6 +18,7 @@ l'égaliseur) ou les niveaux de l'émetteur, et en fait ce qu'il veut : enregist
 | [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) | Régler les égaliseurs, le filtre (balayage « DJ »), l'écho et la réverbération, piloter l'enregistreur avec un contrôleur MIDI USB : profils prêts pour les principales surfaces (Akai, Novation, Korg, Behringer, Arturia, Mackie Control), apprentissage pour les autres | port 8942 |
 | [Télécommande infrarouge](Plugin-Télécommande-infrarouge) | Piloter l'ampli et le lecteur CD par une LED infrarouge : allumage quand le son arrive, extinction après un silence, codes de 14 marques, Home Assistant | port 8943 |
 | [Discord](Plugin-Discord) | Diffuser l'entrée dans un salon vocal Discord | – |
+| [WLED Audio Sync](Plugin-WLED-Audio-Sync) | Faire réagir à la musique les rubans LED pilotés par WLED, sans micro sur les modules | – |
 
 ## Ajouter et gérer
 
