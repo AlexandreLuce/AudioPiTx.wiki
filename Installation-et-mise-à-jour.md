@@ -78,8 +78,12 @@ Avec la page web 2.29.0 ou plus récente, onglet **Système**, zone **Mises à j
 - la vérification se coupe dans la même zone (*Vérifier chaque jour…*). Elle n'envoie rien d'autre que la demande à
   GitHub.
 
+L'[appli Android](Appli-Android) (build 14 ou plus) fait de même : bandeau en haut des onglets quand une version est
+publiée, carte « Mises à jour » dans Système pour installer ou revenir en arrière.
+
 Essayé sur un Pi 2 avec une version servie par un faux GitHub : installation en 83 s, retour à la version précédente
-en 82 s, réglages inchangés les deux fois.
+en 82 s, réglages inchangés les deux fois. Pi 3 mis à jour à la main ensuite, puis vérification réelle sur GitHub
+depuis les deux Pi : « à jour », sans erreur.
 
 ### À la main
 

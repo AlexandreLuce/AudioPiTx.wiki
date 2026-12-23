@@ -25,6 +25,10 @@ Les Pi doivent avoir AudioPiTx 0.9.2 ou plus récent.
   volume, coupure et retard propre de chaque lecteur).
 - **Système** : température, mémoire, carte SD, plugins (marche, actions, lien vers leur page), journal,
   redémarrage et extinction.
+- **Mises à jour** (page 2.29.0 ou plus sur le Pi) : un bandeau en haut des onglets annonce une nouvelle version publiée
+  ou une installation en cours ; la carte « Mises à jour » de Système montre ce qui change, installe d'un appui, suit
+  l'installation et peut réinstaller la version précédente, comme la zone du même nom de la page web
+  ([Installation et mise à jour](Installation-et-mise-à-jour#depuis-la-page-web)).
 - **Disposition** : dans Direct et Égaliseur, appui long sur le titre d'une carte puis glisser pour la déplacer ;
   toucher le titre d'une carte de traitement la replie, comme dans la [console de la page web](Page-web#disposition-de-la-console).
   Réglage propre au téléphone.
