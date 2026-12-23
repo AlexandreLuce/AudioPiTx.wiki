@@ -35,6 +35,7 @@ et le journal.
 | Page introuvable à `http://audiopitx.local`      | Ouvrir `http://` suivi de l'adresse IP du Pi (affichée par la box) ; certains réseaux ne relaient pas les noms `.local` |
 | Erreur 421 en ouvrant la page                    | Nom non reconnu : ouvrir la page par l'adresse IP ou `audiopitx.local`, ou déclarer le nom ([Sécurité](Sécurité#nom-de-la-page)) |
 | « Paquets perdus, réseau lent » qui augmentent   | Réseau trop lent pour le flux VBAN (Wi-Fi chargé, Pi loin de la box) : Ethernet, ou 16 bits / 48 kHz. Les autres flux ne sont pas touchés |
+| Pi 3 en Wi-Fi qui envoie et reçoit du VBAN : pertes massives, Pi très lent à joindre | Deux flux 96 kHz / 24 bits (2 × 4,6 Mbit/s) saturent sa puce Wi-Fi ([Essais de robustesse](Essais-de-robustesse#ce-quil-faut-savoir)) : Ethernet, ou 16 bits / 48 kHz |
 | Pi 3, 4 ou 5 en Wi-Fi : trous dans le son        | Vérifier `iw wlan0 get power_save` : doit répondre `off` (réglé par AudioPiTx à chaque démarrage). Sinon Ethernet, ou rapprocher le Pi de la box |
 | Pi injoignable après un changement de box        | Attendre le point d'accès de secours `AudioPiTx-XXXX` (2 min par défaut), s'y connecter : la page s'ouvre (`http://10.42.0.1`) ([Wi-Fi](WiFi)) |
 | Téléphone : connexion au point d'accès impossible | Le point d'accès est en WPA2 seul : oublier le réseau sur le téléphone et s'y reconnecter |

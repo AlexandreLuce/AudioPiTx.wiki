@@ -62,5 +62,5 @@ audio d'une TV, branchés au Pi, deviennent une source écoutable sur tous les l
 
 **Aide et projet** : [Dépannage](Dépannage) · [Questions fréquentes](Questions-fréquentes) ·
 [Glossaire](Glossaire) · [Mesures](Mesures) · [Essais de qualité](Essais-de-qualité) · [Bilan WM8782](Bilan-WM8782) ·
-[Fonctionnement interne](Fonctionnement-interne) ·
+[Essais de robustesse](Essais-de-robustesse) · [Fonctionnement interne](Fonctionnement-interne) ·
 [Participer](Participer)

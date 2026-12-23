@@ -46,6 +46,7 @@
 - [Mesures](Mesures)
 - [Essais de qualité](Essais-de-qualité)
 - [Bilan WM8782](Bilan-WM8782)
+- [Essais de robustesse](Essais-de-robustesse)
 - [Fonctionnement interne](Fonctionnement-interne)
 - [Participer](Participer)
 - [Feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md)

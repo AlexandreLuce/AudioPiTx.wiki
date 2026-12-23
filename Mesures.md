@@ -1,7 +1,8 @@
 **En bref** : les chiffres mesurés sur les Pi de test (un Pi 2 avec PCM1802, un Pi 3 avec WM8782) : charge du
 processeur, retards, écritures sur la carte SD, performances audio des cartes ADC. Le bilan complet de la WM8782 est
 fait ([Bilan WM8782](Bilan-WM8782)) ; celui de la PCM1802 est le chantier 2 de la
-[feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md).
+[feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md). Services tués, saturation et
+endurance de 8 h : [Essais de robustesse](Essais-de-robustesse).
 
 ## Processeur
 

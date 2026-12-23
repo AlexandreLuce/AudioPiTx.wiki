@@ -41,6 +41,9 @@ Environment=AUDIOPITX_WEB_HOSTS=mon-nom,autre.exemple.fr
   ordinaires (ni lien, ni tube nommé).
 - **Plugins** : système en lecture seule, pas d'accès aux réglages ni aux autres plugins sauf ce que le plugin
   déclare, mémoire limitée ; détails dans [Plugins](Plugins#sécurité).
+- **Connexions à la page** : 200 au plus en même temps ; une connexion qui n'envoie rien est fermée après 30 s
+  (page 2.28.1). Requêtes mal formées et JSON piégé reçoivent une erreur sans gêner la page
+  ([Essais de robustesse](Essais-de-robustesse#page-web)).
 - **Sendspin** : liaison chiffrée (protocole Noise) ; *Appairage obligatoire* réserve l'entrée aux serveurs
   appairés ([Flux Sendspin](Flux-Sendspin)).
 
