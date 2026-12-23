@@ -17,6 +17,7 @@ fait ([Bilan WM8782](Bilan-WM8782)) ; celui de la PCM1802 est le chantier 2 de l
 | Discord en diffusion / hors du salon             | ≈ 45 % / 2 %          |                 |
 | Snapcast, serveur intégré, un lecteur (FLAC / PCM) | voir ci-dessous     |                 |
 | Surface de contrôle MIDI                         | négligeable           |                 |
+| WLED Audio Sync (50 paquets/s)                   | 15 %                  | 10 %            |
 
 **Moteur audio 2.4** (indicateurs de bande sur NEON, calculs sautés en bypass), 96 kHz / 24 bits, 60 s par mesure,
 réglages de tous les jours de chaque Pi :
