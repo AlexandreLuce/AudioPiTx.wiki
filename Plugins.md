@@ -20,6 +20,7 @@ l'égaliseur) ou les niveaux de l'émetteur, et en fait ce qu'il veut : enregist
 | [Discord](Plugin-Discord) | Diffuser l'entrée dans un salon vocal Discord | – |
 | [WLED Audio Sync](Plugin-WLED-Audio-Sync) | Faire réagir à la musique les rubans LED pilotés par WLED, sans micro sur les modules | – |
 | [Émetteur Bluetooth](Plugin-Émetteur-Bluetooth) | Envoyer l'entrée vers une enceinte, un casque ou un PC Bluetooth (aptX HD, aptX, SBC) ; expérimental | – |
+| [Accès à distance ZeroTier](Plugin-Accès-à-distance-ZeroTier) | Joindre la page web, l'appli Android et SSH hors de la maison par un réseau privé ZeroTier, sans ouvrir de port sur la box | – |
 
 ## Ajouter et gérer
 
@@ -54,6 +55,9 @@ systemd** :
   choisit, jamais par le plugin (affiché « Utilise le GPIO ») ;
 - pas d'accès à la clé USB, sauf champ `storage` (son dossier `AudioPiTx` seulement, affiché « Écrit sur la clé
   USB ») ;
+- réseau privé ZeroTier (`hardware` zerotier, affiché « Installe ZeroTier ») : dépôt officiel et démon gérés par la
+  page ; le plugin ne reçoit que le jeton de l'API locale du démon. Un tel plugin peut rendre le Pi joignable
+  depuis le réseau ZeroTier de son choix : comme pour tout plugin, n'installez que ceux de confiance ;
 - mémoire limitée à 300 Mo, priorité plus basse que l'émetteur et les flux, processus des autres services
   invisibles ;
 - dépendances Python installées sous l'utilisateur `nobody`, jamais en root.

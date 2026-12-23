@@ -68,7 +68,8 @@ Environment=AUDIOPITX_WEB_HOSTS=mon-nom,autre.exemple.fr
 - **Sauvegarde** : un fichier exporté avec les mots de passe les contient en clair.
 
 AudioPiTx est prévu pour un **réseau local**. Ne rendez pas la page accessible depuis internet (redirection de port
-de la box) ; pour un accès à distance, passez par un VPN.
+de la box) ; pour un accès à distance, passez par un VPN, par exemple le plugin
+[Accès à distance ZeroTier](Plugin-Accès-à-distance-ZeroTier) : seuls les membres autorisés de votre réseau privé joignent le Pi.
 
 ## Signaler une faille
 
