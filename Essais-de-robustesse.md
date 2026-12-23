@@ -113,11 +113,35 @@ Le moteur audio tourne en priorité temps réel : le processeur et la carte SD s
 |---------------------------------------------|------------------------------------------|------------------------------------------|
 | Câble « débranché » ou Wi-Fi coupé 30 s     | réseau de retour 2,1 s après, aucun service redémarré | réseau de retour 1,8 s après, aucun service redémarré |
 | Wi-Fi coupé sans le rétablir                | —                                        | le Pi a rejoint seul son réseau connu en **102 s**, avant le délai de 2 min du point d'accès de secours |
+| Box disparue                                | —                                        | point d'accès de secours ouvert en **126 à 135 s**, retour seul au réseau à l'essai suivant (voir ci-dessous) |
 
 Le son n'est jamais coupé : la capture ne dépend pas du réseau. Seuls les flux réseau attendent son retour. Sur le
 Pi 3, la carte Wi-Fi de la page a affiché « hors ligne » quelques secondes de plus que la coupure réelle.
 
-L'ouverture du point d'accès de secours n'a pas été essayée ici : il aurait fallu effacer le réseau connu du Pi 3.
+### Point d'accès de secours
+
+Le 23 décembre 2026 sur le Pi 3, en deux passes. Pour simuler une box disparue sans effacer le réseau connu, le
+profil Wi-Fi du Pi a été lié à l'adresse d'une borne qui n'existe pas (BSSID factice). Ce changement est resté en
+mémoire, rien n'a été écrit sur la carte (essai `point-acces` de l'outil). Délai du secours : 2 min, le réglage par
+défaut.
+
+| Étape (1ʳᵉ passe)                                              | Après la disparition de la box | Résultat                                  |
+|----------------------------------------------------------------|--------------------------------|-------------------------------------------|
+| Réseau perdu, noté par le service Wi-Fi                        | 9 s                            | « Plus de réseau »                        |
+| **Point d'accès ouvert**                                       | **2 min 15 s** (2ᵉ passe : 2 min 7 s) | `AudioPiTx-0BEB`, canal 1, adresse `10.42.0.1`, vu depuis un PC à 85 % de signal |
+| Ce qu'il offre                                                 |                                | page à `http://10.42.0.1` (200) ; tout nom renvoyé vers `10.42.0.1` par son DNS ; test de connexion des téléphones (`/generate_204`) redirigé vers la page : **portail captif** |
+| 1ᵉʳ essai des réseaux connus, box toujours absente             | 7 min 25 s (5 min 11 s après l'ouverture) | point d'accès fermé **34 s**, « Aucun réseau connu ne répond », rouvert |
+| Box « revenue » (BSSID remis)                                  | 9 min 16 s                     | —                                         |
+| **2ᵉ essai : retour seul au réseau**                           | **13 min 21 s** (5 min 11 s après la réouverture) | point d'accès fermé, connecté à `Home_Wifi` **11 s** après |
+
+Le son n'a pas eu un seul trou pendant les deux passes, sans aucun débordement de la capture. Aucun service n'a
+redémarré, les réglages et le profil du réseau connu enregistré sur la carte sont inchangés. Seuls la page et les flux
+réseau n'étaient plus joignables depuis le réseau de la maison, comme prévu : le Pi 3 n'a que le Wi-Fi.
+
+À retenir : le point d'accès s'ouvre à peu près 2 min après la perte du réseau, comme réglé. Il se ferme 10 à 35 s
+toutes les 5 min environ pour retenter les réseaux connus. Après le retour de la box, le Pi peut donc mettre jusqu'à
+5 min et demie à la rejoindre ; **Retenter les réseaux connus**, depuis la page du point d'accès, le fait tout de
+suite ([Wi-Fi](WiFi#retour-automatique)).
 
 ## Redémarrage
 
@@ -174,6 +198,8 @@ paquets par minute sur 24 000, soit 2,5 ms de son chacun ; 1 630 paquets sont ar
 - **Un plugin qui plante 5 fois en 2 minutes reste arrêté** : **Redémarrer** dans l'onglet Plugins. Le moteur audio
   et la page web, eux, sont toujours relancés.
 - **Wi-Fi perdu** : le Pi retente son réseau connu de lui-même. Ici, il l'a retrouvé en 102 s, avant l'ouverture du
-  point d'accès de secours ([Wi-Fi](WiFi#point-daccès-de-secours)).
+  point d'accès de secours. Si la box a vraiment disparu, le point d'accès s'ouvre au bout de 2 min (portail captif
+  vérifié). Au retour de la box, le Pi la rejoint seul en 5 min et demie au plus
+  ([Wi-Fi](WiFi#point-daccès-de-secours)).
 - **Page web** : 200 connexions au plus en même temps, et une connexion muette est fermée après 30 s (page 2.28.1).
   Un navigateur normal en ouvre moins de 10.
