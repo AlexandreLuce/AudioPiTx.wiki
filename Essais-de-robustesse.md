@@ -120,21 +120,22 @@ Pi 3, la carte Wi-Fi de la page a affiché « hors ligne » quelques secondes de
 
 ### Point d'accès de secours
 
-Le 23 décembre 2026 sur le Pi 3, en deux passes. Pour simuler une box disparue sans effacer le réseau connu, le
+Le 23 décembre 2026 sur le Pi 3, en trois passes. Pour simuler une box disparue sans effacer le réseau connu, le
 profil Wi-Fi du Pi a été lié à l'adresse d'une borne qui n'existe pas (BSSID factice). Ce changement est resté en
 mémoire, rien n'a été écrit sur la carte (essai `point-acces` de l'outil). Délai du secours : 2 min, le réglage par
-défaut.
+défaut. Le tableau donne la dernière passe, faite avec l'outil corrigé. La première a donné les mêmes temps à 7 s
+près. La deuxième n'a servi que pour l'ouverture, en 2 min 7 s : l'outil y remettait la box trop tôt.
 
-| Étape (1ʳᵉ passe)                                              | Après la disparition de la box | Résultat                                  |
+| Étape                                                          | Après la disparition de la box | Résultat                                  |
 |----------------------------------------------------------------|--------------------------------|-------------------------------------------|
-| Réseau perdu, noté par le service Wi-Fi                        | 9 s                            | « Plus de réseau »                        |
-| **Point d'accès ouvert**                                       | **2 min 15 s** (2ᵉ passe : 2 min 7 s) | `AudioPiTx-0BEB`, canal 1, adresse `10.42.0.1`, vu depuis un PC à 85 % de signal |
+| Réseau perdu, noté par le service Wi-Fi                        | 3 s (1ʳᵉ passe : 9 s)          | « Plus de réseau »                        |
+| **Point d'accès ouvert**                                       | **2 min 8 s** (1ʳᵉ passe : 2 min 15 s) | `AudioPiTx-0BEB`, canal 1, adresse `10.42.0.1`, vu depuis un PC à 85 % de signal |
 | Ce qu'il offre                                                 |                                | page à `http://10.42.0.1` (200) ; tout nom renvoyé vers `10.42.0.1` par son DNS ; test de connexion des téléphones (`/generate_204`) redirigé vers la page : **portail captif** |
-| 1ᵉʳ essai des réseaux connus, box toujours absente             | 7 min 25 s (5 min 11 s après l'ouverture) | point d'accès fermé **34 s**, « Aucun réseau connu ne répond », rouvert |
-| Box « revenue » (BSSID remis)                                  | 9 min 16 s                     | —                                         |
-| **2ᵉ essai : retour seul au réseau**                           | **13 min 21 s** (5 min 11 s après la réouverture) | point d'accès fermé, connecté à `Home_Wifi` **11 s** après |
+| 1ᵉʳ essai des réseaux connus, box toujours absente             | 7 min 19 s (5 min 11 s après l'ouverture) | point d'accès fermé **34 s**, « Aucun réseau connu ne répond », rouvert |
+| Box « revenue » (BSSID remis)                                  | 7 min 55 s                     | —                                         |
+| **2ᵉ essai : retour seul au réseau**                           | **13 min 15 s** (5 min 11 s après la réouverture, 5 min 19 s après le retour de la box) | point d'accès fermé, connecté à `Home_Wifi` **11 s** après |
 
-Le son n'a pas eu un seul trou pendant les deux passes, sans aucun débordement de la capture. Aucun service n'a
+Le son n'a pas eu un seul trou pendant les trois passes, sans aucun débordement de la capture. Aucun service n'a
 redémarré, les réglages et le profil du réseau connu enregistré sur la carte sont inchangés. Seuls la page et les flux
 réseau n'étaient plus joignables depuis le réseau de la maison, comme prévu : le Pi 3 n'a que le Wi-Fi.
 
