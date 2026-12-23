@@ -143,21 +143,43 @@ de la source ou du préampli, **avant tout relevé**. Cible : **−2,5 dB**, à 
 - **Un volume se déplace vite.** Entre les deux bilans de la WM8782, le volume du préampli avait bougé de 5 dB :
   gain de +2,4 dB, carte saturée sur la marche à −1 dBFS. Le régler à chaque bilan.
 
-`regler_niveau.py` lit les vumètres de la page web (`/api/level`) et donne le gain de chaque voie, une fois par
-seconde. Il tourne sur le PC ou sur le Pi, sans module à installer.
+`regler_niveau.py` écoute le flux du Pi (`/api/listen`) et reconnaît chaque sinus du disque d'après sa fréquence,
+ses voies et sa phase : il connaît son niveau gravé et donne le gain de chaque voie, une fois par seconde. Le disque
+se lit normalement, en répétition du disque entier : il n'y a rien à mettre en répétition (un disque gravé d'un seul
+fichier n'a qu'une plage). Il tourne sur le PC ou sur le Pi, sans module à installer (17 % d'un cœur sur un Pi 2).
 
-1. Mettre la **plage 3 en répétition** : 1 kHz à −20 dBFS sur les deux voies.
-2. Lancer `python regler_niveau.py <pi>`. Exemple de ligne :
+1. Lancer la lecture du disque, puis `python regler_niveau.py <pi>`. Exemple de lignes :
    ```
-   00:05:46  G  -1.70 dB  D  -1.62 dB  (écart G/D 0.08 dB)  →  baisser de 0.8 dB
+   04:16:21  1000 Hz G seul (-10 dBFS) : G  -2.67 dB  →  bon
+   04:16:38  1000 Hz D seul (-10 dBFS) : D  -2.51 dB  (G -2.67 dB il y a 17 s)  →  bon
+   04:17:18  20 Hz G+D (-10 dBFS) : G -15.21 dB  D -15.38 dB  (écart G/D 0.17 dB)  →  réponse G -12.5 dB  D -12.9 dB  (hors de 400 Hz – 5 kHz : pas de réglage)
    ```
-3. Tourner le volume **par petits pas**, lâcher le bouton, attendre 2 s. Le premier pas dit combien de dB vaut un
-   mouvement : pour le second bilan WM8782, un petit mouvement du Rotel a retiré 4,1 dB, puis un très petit 0,8 dB.
-4. Quand la ligne dit **bon**, remettre la répétition du disque.
+2. Tourner le volume **par petits pas** pendant un sinus du milieu de bande, lâcher le bouton, attendre 2 s : un
+   niveau qui bouge n'est pas lu. Le premier pas dit combien de dB vaut un mouvement : pour le second bilan WM8782,
+   un petit mouvement du Rotel a retiré 4,1 dB, puis un très petit 0,8 dB.
+3. Quand la ligne dit **bon** sur les deux voies, ne plus toucher au volume.
 
-- **Autres plages** : `python regler_niveau.py <pi> -6` sur les plages 41 à 66 (une voie à la fois), `-10` sur les
-  plages 13, 14 et 17 à 30. Préférer les fréquences du milieu de bande : à 20 Hz ou 19 kHz, la réponse de la chaîne
-  s'ajoute.
+Le gain se lit sur les sinus de **400 Hz à 5 kHz**, où la réponse de la chaîne est plate. Il en passe au moins un
+toutes les deux minutes :
+
+| Disque       | Sinus qui donnent le gain                                           |
+| ------------ | ------------------------------------------------------------------- |
+| 0:27         | 1 kHz −20 dBFS, deux voies (plage 3) : lu passé 11 s de son         |
+| 2:37 – 3:09  | 1 kHz −10 dBFS, gauche seule puis droite seule                      |
+| 4:25 – 4:57  | 500 Hz, 2 et 4 kHz −10 dBFS, deux voies                             |
+| 5:54         | 1 kHz −20 dBFS en opposition de phase                               |
+| 7:19         | 3 150 Hz −10 dBFS, deux voies, 30 s                                 |
+| 9:42 – 11:58 | 628, 997, 1 997 et 4 000 Hz −6 dBFS, gauche seule puis droite seule |
+
+- **Autres sinus** (20 Hz à 20 kHz, J-test à 11 025 Hz) : la ligne donne la **réponse de la chaîne**, écart au gain
+  de la même voie. Elle montre tout de suite une chute dans le grave ou l'aigu.
+- **Non lus** : le 1 kHz des deux voies de l'escalier (−70 à −1 dBFS) et de la réponse en fréquence (−10 dBFS),
+  au niveau gravé ambigu (« niveau gravé ambigu ») ; musique, bruit, balayages, intermodulation et multiton (« pas
+  de sinus stable »).
+- **Autre source** (générateur, autre disque) : `python regler_niveau.py <pi> -12` prend tout sinus stable au niveau
+  donné (dBFS crête). La cible se donne en troisième : `python regler_niveau.py <pi> auto -2.5`.
+- **Après coup** : `python regler_niveau.py --wav capture.wav` relit une capture de `capture_flux.py`.
+- **Wi-Fi faible** : le flux fait 4,6 Mbit/s en 96 kHz / 24 bits ; lancer l'outil sur le Pi (`127.0.0.1`).
 - **Sans le script** : sur la plage 3, le vumètre de la page web doit lire **−25,5 dBFS RMS** (−20 − 3,01 − 2,5),
   et −22,5 dBFS de crête. La page du plugin Analyse audio donne le niveau du sinus : −22,5 dBFS.
 - **Vérifier** : pendant l'escalier, le voyant de saturation reste éteint à −1 dBFS. `analyser.py` redonne le gain
