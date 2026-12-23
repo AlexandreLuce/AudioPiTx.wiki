@@ -69,7 +69,7 @@ et le journal.
 |--------------------------------------------------|---------------------------------------------------------|
 | « Installation impossible »                      | Message affiché : `plugin.json` invalide, archive sans `plugin.json` à la racine (ou dans un seul dossier), pas d'accès internet pour les dépendances (réessayer) |
 | « Arrêté sur erreur »                            | Voir son journal (onglet Plugins) ; un plugin qui plante 5 fois en 2 min n'est plus relancé : **Redémarrer** |
-| Plugin revenu à une ancienne version             | **Mettre à jour** cliqué alors que le catalogue était plus ancien que le plugin (installé par ZIP ou par adresse) : le bouton affichait par exemple « 1.5.1 → 1.4.0 ». Réinstaller la nouvelle version de la même façon, ou mettre AudioPiTx à jour pour rafraîchir le catalogue ; les réglages sont gardés |
+| Plugin revenu à une ancienne version             | **Revenir à x** confirmé dans le catalogue (plus ancien que le plugin installé par ZIP ou par adresse), ou, avant la page 2.27.1, **Mettre à jour** qui affichait par exemple « 1.5.1 → 1.4.0 ». Réinstaller la nouvelle version de la même façon, ou mettre AudioPiTx à jour pour rafraîchir le catalogue ; les réglages sont gardés |
 | Pas de son (`ap.Audio` ne reçoit rien)           | Émetteur arrêté, ou 8 plugins lisent déjà le son (maximum) |
 | Enregistreur : démarre seul après une mise à jour | Le réglage *Démarrage* vaut *Automatique* : l'automatique reprend au lancement du plugin ; le suspendre, ou choisir *À la demande* |
 | Discord : « Jeton du bot refusé »                | Jeton recopié incomplet, ou régénéré depuis (*Reset Token*) : coller le nouveau |

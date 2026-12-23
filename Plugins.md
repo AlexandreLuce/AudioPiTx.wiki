@@ -25,9 +25,11 @@ l'égaliseur) ou les niveaux de l'émetteur, et en fait ce qu'il veut : enregist
   **adresse** (archive `.zip`, ou dépôt GitHub `https://github.com/compte/plugin`). Les paquets système qu'il
   demande (par exemple `flac` ou `python3-numpy`) sont installés avec lui.
 - **Mettre à jour** : une nouvelle version d'un plugin déjà installé le met à jour en gardant ses réglages ; le
-  catalogue propose **Mettre à jour (installée → catalogue)** dès que sa version diffère de celle installée. Un
-  plugin installé par archive ZIP ou par adresse peut être plus récent que le catalogue : la flèche descend alors
-  (par exemple 1.5.1 → 1.4.0) et le bouton le ramènerait à l'ancienne version. Mettre AudioPiTx à jour
+  catalogue propose **Mettre à jour (installée → catalogue)** quand il a une version plus récente. Un plugin
+  installé par archive ZIP ou par adresse peut être plus récent que le catalogue : la page l'indique (« Installé :
+  1.5.1 (catalogue 1.4.0 plus ancien) ») et ne propose qu'un bouton discret **Revenir à 1.4.0**, qui demande
+  confirmation (les réglages que l'ancienne version ne connaît pas sont perdus). Sans cette confirmation, le Pi
+  refuse le retour en arrière, y compris depuis l'appli Companion. Mettre AudioPiTx à jour
   ([Installation et mise à jour](Installation-et-mise-à-jour)) rafraîchit le catalogue.
 - **Activer / désactiver** : un plugin activé démarre aussi avec le Pi.
 - **Régler** : formulaire généré d'après le plugin ; **Appliquer** redémarre le plugin.
