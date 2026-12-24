@@ -60,8 +60,8 @@ sécurité, essais par d'autres).
   standard de Python ; l'émetteur, seulement alsa-lib. Une fonction qui demande une bibliothèque a sa place dans un
   plugin.
 - **Fins de ligne** : LF partout (imposé par `.gitattributes`).
-- **Essais** : sur un vrai Pi avant toute proposition ; les égaliseurs ont leurs tests
-  (`gcc -O2 -o /tmp/test_dsp emitter/test_dsp.c -lasound -lm && /tmp/test_dsp`).
+- **Essais** : sur un vrai Pi avant toute proposition, puis les [contrôles automatiques](#contrôles-automatiques)
+  (`sh tools/verifier.sh`, sur le Pi ou un PC Linux).
 - **Versions** : changer le numéro d'un composant (page web, moteur, flux, SDK, plugin) quand il change, puis
   régénérer le manifeste `release.json` : `python3 web/audiopitx_update.py --manifest . release.json`
   (`--check-manifest` vérifie qu'il est à jour). C'est lui que les Pi comparent à leur installation pour proposer
@@ -70,6 +70,46 @@ sécurité, essais par d'autres).
 
 Un plugin est le moyen le plus simple d'ajouter une fonction sans toucher au reste :
 [Écrire un plugin](Écrire-un-plugin).
+
+## Contrôles automatiques
+
+À chaque poussée sur `main` ou `dev`, à chaque *pull request* et à chaque tag, GitHub Actions lance les contrôles
+(onglet [Actions](https://github.com/AlexandreLuce/AudioPiTx/actions)) ; une erreur y est vue avant d'être publiée.
+Ce sont les étapes de [`tools/verifier.sh`](https://github.com/AlexandreLuce/AudioPiTx/blob/main/tools/verifier.sh),
+qu'on peut lancer aussi sur un Pi (dépôt cloné ou dossier copié, sans droits root) : `sh tools/verifier.sh`, ou
+seulement certaines étapes (`sh tools/verifier.sh python api`).
+
+| Étape     | Ce qui est vérifié |
+|-----------|--------------------|
+| `c`       | Moteur audio et flux VBAN compilés avec les options d'`install.sh`, **avertissements bloquants**, pour trois cibles : armhf avec NEON (Pi 2, 3, Zero 2 en 32 bits), armhf sans NEON, arm64 ; overlays de la carte ADC (`dtc`) ; tests du traitement (`test_dsp` : gain, égaliseurs, filtres, kills, délai, écho, sirène, trame I2S décalée…) et du flux commun (`test_bus`), lancés sous QEMU sur GitHub |
+| `python`  | Compilation de tous les fichiers Python ; tests sans matériel : lecteur du flux commun, rapport anonyme (aucune donnée personnelle), choix du codec et connexion Bluetooth, protocoles infrarouges |
+| `api`     | La page web démarrée sur une fausse arborescence ([`tools/test_api.py`](https://github.com/AlexandreLuce/AudioPiTx/blob/main/tools/test_api.py)) : chaque route GET et POST, valeurs refusées et bornes, en-tête `X-AudioPiTx`, mot de passe, contrôle du nom d'hôte (421), jeton des plugins, JSON abîmé, vumètres et écoute en continu. Les commandes système (`systemctl`, `nmcli`…) sont remplacées par des leurres qui notent leurs appels : le test vérifie aussi que chaque réglage redémarre le bon service, et rien d'autre |
+| `plugins` | Chaque `plugin.json` lu par le même contrôle que la page, `id` identique au nom du dossier |
+| `shell`   | `shellcheck` sur `install.sh` et les scripts |
+| `release` | `release.json` identique au manifeste régénéré : simple avertissement entre deux releases, **bloquant sur un tag**, qui doit aussi être la version du projet (`v` + `RELEASE`) |
+
+L'[appli Android](https://github.com/AlexandreLuce/AudioPiTx-AndroidCompanion) est compilée de même (version debug)
+à chaque poussée sur son dépôt.
+
+## Publier une version
+
+Liste de contrôle avant chaque release, dans l'ordre :
+
+1. **Contrôles automatiques** verts sur `dev`, et `sh tools/verifier.sh` sur un vrai Pi en 32 bits et un en
+   64 bits (les tests de `test_bus` suivent l'horloge réelle : un vrai Pi reste la référence).
+2. **Versions** : chaque composant changé a son nouveau numéro, `RELEASE` de `web/audiopitx_web.py` est la
+   nouvelle version, puis `python3 web/audiopitx_update.py --manifest . release.json`.
+3. **Installation neuve** : carte SD neuve (Raspberry Pi OS Lite trixie), `install.sh` ([Démarrage
+   rapide](Démarrage-rapide)) ; la page s'ouvre, la carte ADC est reconnue, le son arrive sur les vumètres.
+4. **Mise à jour depuis la release précédente** : un Pi resté sur la version précédente, carte *Mises à jour* de
+   l'onglet Système, *Installer* ; réglages (égaliseurs, flux, mot de passe, Wi-Fi) et plugins conservés.
+5. **Retour en arrière** : *Réinstaller la version précédente* sur ce même Pi, puis de nouveau la mise à jour ;
+   réglages intacts à chaque fois.
+6. **Écoute sur chaque flux**, une minute au moins, sans coupure : VBAN et Sendspin dans Music Assistant, un lecteur
+   DLNA, Snapcast, l'écoute dans le navigateur et dans l'appli Android.
+7. **Robustesse** : `services rafale malforme` de l'[outil des essais](Essais-de-robustesse), sans débordement.
+8. **Publication** : `main` avancée, tag `vX.Y.Z` (les contrôles vérifient alors `release.json` et le tag), release
+   GitHub avec ses notes ; appli Companion au même numéro si elle a changé.
 
 ## Appli Android
 
