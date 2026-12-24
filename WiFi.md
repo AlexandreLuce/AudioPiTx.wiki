@@ -2,6 +2,18 @@
 **Système**, carte **Wi-Fi**). Si le Pi perd tout réseau, il ouvre son propre **point d'accès de secours**
 `AudioPiTx-XXXX` pour qu'on puisse reprendre la main.
 
+## Couper le Wi-Fi
+
+L'interrupteur **Marche** de l'en-tête de la carte **Wi-Fi** coupe ou rallume la radio Wi-Fi du Pi :
+- Pi **branché en Ethernet** : coupé jusqu'à ce qu'on le rallume, même après un redémarrage (confirmation
+  demandée) ;
+- **Wi-Fi seule connexion** du Pi : couper pour de bon rendrait la page injoignable ; le Pi ne le coupe que **pour un
+  temps** (1 à 60 minutes, demandé à l'appui), puis le rallume seul. La carte montre le temps restant.
+- Wi-Fi coupé exprès, le **point d'accès de secours** ne s'ouvre pas.
+
+Essayé sur un Pi 3 (2026-12-24) : coupure pour 1 minute, radio rallumée et réseau retrouvé 70 s après l'appui ;
+coupure pour de bon (Ethernet branché) et rallumage : réseau retrouvé en 5 s.
+
 ## Gérer les réseaux
 
 La carte **Wi-Fi** montre le réseau utilisé (signal, canal, adresse) et les **réseaux connus** : **Se connecter**,

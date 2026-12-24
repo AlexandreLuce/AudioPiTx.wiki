@@ -61,14 +61,23 @@ Chaque traitement du son est un plugin : sa carte apparaît dans la console tant
 console le rappelle, avec un lien vers l'onglet *Plugins*.
 - **Égaliseur paramétrique** 4 bandes : voir [Égaliseur](Égaliseur).
 - **Égaliseur 10 bandes** : voir [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes).
-- **Filtre résonant** : voir [Filtre résonant](Plugin-Filtre-résonant).
+- **Filtre résonant** (deux filtres, un kill chacun) : voir [Filtre résonant](Plugin-Filtre-résonant).
+- **Sirène dub** : voir [Sirène dub](Plugin-Sirène-dub).
+- **Délai analogique** : voir [Délai analogique](Plugin-Délai-analogique).
+- **Écho et réverbération** : voir [Écho et réverbération](Plugin-Écho-et-réverbération).
 - **Enregistreur**, au-dessus des vumètres, si son plugin est en marche : voir [Enregistreur](Plugin-Enregistreur).
+
+Toutes ces cartes ont le même en-tête : **préréglages** 1-2-3 et **Rec**, l'icône **↺** (réglages par défaut, ou
+égaliseur à plat ; deux appuis : le premier arme le bouton 3 s ; jamais le bypass ni les préréglages ; son survol
+dit ce qu'elle remet) et le **Bypass**. Pour le direct, les cartes ne montrent que ce qui sert à jouer : les
+explications sont au survol des boutons ou dans ce wiki, et seules les alertes utiles (saturation, auto-oscillation)
+s'affichent en texte.
 
 ### Disposition de la console
 
 - **Replier** : les cartes des traitements du son (égaliseurs, filtre, écho et réverbération) se réduisent à leur
   ligne de titre, de la hauteur de celle de l'enregistreur, d'un clic sur le titre (flèche ⌄). Leurs boutons de titre
-  (**Bypass**, **À plat**, type de filtre…) restent à portée.
+  (**Bypass**, préréglages, **↺**…) restent à portée.
 - **Déplacer** : la poignée ⠿, à gauche du titre de chaque carte (visible au survol à la souris), se glisse vers le
   haut ou le bas. Pendant le geste, toutes les cartes se réduisent à leur titre pour tenir dans l'écran. Au clavier :
   la touche Tab jusqu'à la poignée, puis les flèches haut et bas.
@@ -95,8 +104,9 @@ Un flux arrêté ou désactivé se réduit à sa ligne de titre ; un clic dessus
 
 ![Onglet Flux & réglages : chaîne audio, zones Source audio, Flux VBAN, Flux Sendspin et Flux DLNA](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/interface-flux.png)
 
-En haut, la **chaîne audio** (entrée → égaliseur → VBAN / Sendspin / DLNA / Snapcast) résume l'état de chaque étage ; un clic
-mène à ses réglages. Puis une zone par élément, chacune de sa couleur :
+En haut, la **chaîne audio** (entrée → traitements → VBAN / Sendspin / DLNA / Snapcast) résume l'état de chaque étage ;
+le nœud **Traitements** donne une ligne par traitement en service (égaliseurs, filtres, sirène, délai, effets, gain
+d'entrée), sans ascenseur à toutes les largeurs d'écran. Un clic mène à ses réglages. Puis une zone par élément, chacune de sa couleur :
 
 1. **Source audio** (ambre, commune à tous les flux) : carte de capture, **carte ADC** (*Automatique*), **fréquence**,
    tampon ALSA (marge contre les débordements, sans retard ajouté) et période

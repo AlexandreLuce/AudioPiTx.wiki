@@ -29,6 +29,8 @@
 - [Égaliseur paramétrique](Égaliseur)
 - [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes)
 - [Filtre résonant](Plugin-Filtre-résonant)
+- [Sirène dub](Plugin-Sirène-dub)
+- [Délai analogique](Plugin-Délai-analogique)
 - [Écho et réverbération](Plugin-Écho-et-réverbération)
 - [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI)
 - [Télécommande infrarouge](Plugin-Télécommande-infrarouge)

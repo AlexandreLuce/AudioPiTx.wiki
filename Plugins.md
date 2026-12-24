@@ -13,9 +13,11 @@ l'égaliseur) ou les niveaux de l'émetteur, et en fait ce qu'il veut : enregist
 | [Analyse audio](Plugin-Analyse-audio) | Mesurer la chaîne d'entrée : niveaux, rapport signal/bruit, spectre, ronflement, diaphonie | port 8941 |
 | [Égaliseur paramétrique](Égaliseur) | L'égaliseur 4 bandes de la console (kill, bypass, gain général, trois préréglages) ; installé tout seul lors d'une mise à jour depuis une version où l'égaliseur faisait partie de la console | – |
 | [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) | Ajouter un égaliseur graphique à la console, avec trois préréglages | – |
-| [Filtre résonant](Plugin-Filtre-résonant) | Ajouter à la console un filtre passe-bas, passe-haut ou passe-bande, 12 ou 24 dB, résonance réglable, avec trois préréglages | – |
+| [Filtre résonant](Plugin-Filtre-résonant) | Ajouter à la console deux filtres résonants en série (passe-bas, passe-haut ou passe-bande, 12 ou 24 dB), chacun avec son kill, avec trois préréglages | – |
+| [Sirène dub](Plugin-Sirène-dub) | Jouer une sirène dub en direct (pad tenu ou maintenu, oscillateur, modulation, glissé), mélangée avant le délai et l'écho, avec trois préréglages | – |
+| [Délai analogique](Plugin-Délai-analogique) | Ajouter à la console un délai à bande ou à BBD (mélange, tap tempo, répétitions jusqu'à l'auto-oscillation), avec trois préréglages | – |
 | [Écho et réverbération](Plugin-Écho-et-réverbération) | Ajouter à la console un écho (tap tempo, ping-pong) et une réverbération, avec cinq préréglages | – |
-| [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) | Régler les égaliseurs, le filtre (balayage « DJ »), l'écho et la réverbération, piloter l'enregistreur avec un contrôleur MIDI USB : profils prêts pour les principales surfaces (Akai, Novation, Korg, Behringer, Arturia, Mackie Control), apprentissage pour les autres | port 8942 |
+| [Surface de contrôle MIDI](Plugin-Surface-de-contrôle-MIDI) | Régler les égaliseurs, les filtres (kills, balayage « DJ »), le délai, l'écho et la réverbération, jouer la sirène dub, piloter l'enregistreur avec un contrôleur MIDI USB : profils prêts pour les principales surfaces (Akai, Novation, Korg, Behringer, Arturia, Mackie Control), apprentissage pour les autres | port 8942 |
 | [Télécommande infrarouge](Plugin-Télécommande-infrarouge) | Piloter l'ampli et le lecteur CD par une LED infrarouge : allumage quand le son arrive, extinction après un silence, codes de 14 marques, Home Assistant | port 8943 |
 | [Discord](Plugin-Discord) | Diffuser l'entrée dans un salon vocal Discord | – |
 | [WLED Audio Sync](Plugin-WLED-Audio-Sync) | Faire réagir à la musique les rubans LED pilotés par WLED, sans micro sur les modules | – |

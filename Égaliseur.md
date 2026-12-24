@@ -49,7 +49,7 @@ l'autre ne fait pas de clic : la bande repasse par 0 dB.
   fondu de 20 ms. Identique au bit près à ce que fournit la carte (voyant **BitPerfect** allumé) si le gain d'entrée
   est à 0 dB, si l'égaliseur 10 bandes est absent, à plat ou lui aussi en bypass, et le filtre résonant absent ou en
   bypass.
-- **Remise à zéro** : bandes et gain général à 0 dB, kill et bypass des bandes relâchés (fréquences, largeurs et
+- **↺** (icône de l'en-tête de la carte, deux appuis : le premier arme le bouton 3 s) : bandes et gain général à 0 dB, kill et bypass des bandes relâchés (fréquences, largeurs et
   formes conservées).
 
 ## Préréglages

@@ -19,8 +19,13 @@ Les Pi doivent avoir AudioPiTx 0.9.2 ou plus récent.
   marche et arrêt de l'émetteur, **santé des flux** et qualité de la connexion du Pi (signal Wi-Fi, temps de réponse
   de la box), carte de l'**Enregistreur** si son plugin est en marche.
 - **Égaliseur** : gain d'entrée ; égaliseur paramétrique (courbe et bandes réglables au doigt, kill, gain général,
-  bypass), égaliseur 10 bandes et **filtre résonant** (type, pente, courbe, fréquence, résonance, gain), chacun si
-  son plugin est activé, avec ses **3 préréglages** et « Rec » (une ligne en haut de la carte ; plugins 1.1.0 ou plus).
+  bypass), égaliseur 10 bandes, **filtre résonant double** (courbe commune où l'on glisse le point de chaque filtre ;
+  type, pente, fréquence, résonance, gain, bypass et **KILL** de chaque filtre : appui bref = enclenché, appui long =
+  tant qu'on appuie), **sirène dub** (pad à tenir, Maintenir, hauteur, niveau ; oscillateur, modulation et enveloppe
+  dans « Son, modulation et enveloppe »), **délai analogique** (bande ou BBD, tap tempo, répétitions dans le temps ;
+  tonalité, coupe-bas, saturation et modulation dans « Couleur des répétitions ») et écho et réverbération, chacun si
+  son plugin est activé, avec ses **préréglages** et « Rec » (une ligne en haut de la carte ; plugins 1.1.0 ou plus).
+  L'icône **↺** de l'en-tête remet les réglages par défaut (deux appuis), comme dans la page web.
 - **Flux** : VBAN, Sendspin (appairage), DLNA (lecture, arrêt et volume des lecteurs), **Snapcast** (réglages ;
   volume, coupure et retard propre de chaque lecteur).
 - **Système** : température, mémoire, carte SD, plugins (marche, actions, lien vers leur page), journal,
