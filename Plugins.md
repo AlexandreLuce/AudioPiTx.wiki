@@ -60,8 +60,10 @@ systemd** :
 - réseau privé ZeroTier (`hardware` zerotier, affiché « Installe ZeroTier ») : dépôt officiel et démon gérés par la
   page ; le plugin ne reçoit que le jeton de l'API locale du démon. Un tel plugin peut rendre le Pi joignable
   depuis le réseau ZeroTier de son choix : comme pour tout plugin, n'installez que ceux de confiance ;
-- mémoire limitée à 300 Mo, priorité plus basse que l'émetteur et les flux, processus des autres services
-  invisibles ;
+- mémoire limitée à 300 Mo, processeur à 80 % d'un cœur, priorité plus basse que le moteur et les flux, processus
+  des autres services invisibles, `/home` caché ;
+- appels système d'un service ordinaire seulement (`SystemCallFilter=@system-service` : un appel hors liste échoue
+  sans tuer le plugin), sockets IP, locales et netlink, Bluetooth seulement pour un plugin qui le déclare ;
 - dépendances Python installées sous l'utilisateur `nobody`, jamais en root.
 
 Un plugin peut tout de même utiliser le réseau et lire le son : **n'installez que des plugins de confiance** (de

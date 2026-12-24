@@ -85,4 +85,4 @@ Mise à jour depuis l'ancien égaliseur 3 bandes (vban-pi) : `install.sh` conser
 - Pour mesurer la carte ADC seule (plugin [Analyse audio](Plugin-Analyse-audio)), mettez l'égaliseur en **bypass**
   et le gain d'entrée à 0 dB.
 
-Détails du calcul (filtres, charge du processeur) : [Fonctionnement interne](Fonctionnement-interne#émetteur).
+Détails du calcul (filtres, charge du processeur) : [Fonctionnement interne](Fonctionnement-interne#moteur-audio).

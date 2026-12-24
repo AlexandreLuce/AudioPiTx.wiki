@@ -70,7 +70,10 @@ Avec la page web 2.29.0 ou plus récente, onglet **Système**, zone **Mises à j
   sur GitHub. Il compare chaque composant (page web, moteur audio, flux, plugins fournis) à ce qui est installé :
   une version republiée sous le même numéro est vue aussi. Une pastille **Mise à jour** s'allume alors dans
   l'en-tête de la page ;
-- **Installer la mise à jour** télécharge la version et lance `install.sh` comme ci-dessous. Les réglages sont
+- **Installer la mise à jour** télécharge l'archive de la version et sa **signature**, vérifie la signature avec la
+  clé d'AudioPiTx déjà installée sur le Pi (page 2.33.0 et plus ; voir [Sécurité](Sécurité#protections-en-place)),
+  puis lance `install.sh` comme ci-dessous. Une archive modifiée, non signée, d'une autre version ou plus ancienne
+  est refusée : rien n'est installé. Les réglages sont
   gardés, les flux sont coupés une à deux minutes, et la page se recharge seule à la fin. Le journal de
   l'installation reste affiché dans la zone ;
 - **Réinstaller la version précédente** revient à la version d'avant : `install.sh` en garde une copie dans
@@ -87,7 +90,15 @@ depuis les deux Pi : « à jour », sans erreur.
 
 ### À la main
 
-Copier la nouvelle version du dépôt sur le Pi (comme ci-dessus, ou `git pull` dans le dossier si vous l'avez
+Toujours possible, même pour une version sans archive signée. Pour vérifier soi-même l'archive signée d'une
+release (fichiers `AudioPiTx-X.Y.Z.tar.gz` et `.sig` de la page de la release), sur le Pi :
+```bash
+ssh-keygen -Y verify -f /opt/audiopitx-web/release-signers -I audiopitx-release -n audiopitx-release \
+    -s AudioPiTx-X.Y.Z.tar.gz.sig < AudioPiTx-X.Y.Z.tar.gz
+tar -xzf AudioPiTx-X.Y.Z.tar.gz && cd AudioPiTx-X.Y.Z && sudo ./install.sh
+```
+
+Sinon, copier la nouvelle version du dépôt sur le Pi (comme ci-dessus, ou `git pull` dans le dossier si vous l'avez
 cloné sur le Pi), puis :
 ```bash
 cd AudioPiTx && sudo ./install.sh

@@ -109,7 +109,9 @@ Liste de contrôle avant chaque release, dans l'ordre :
    DLNA, Snapcast, l'écoute dans le navigateur et dans l'appli Android.
 7. **Robustesse** : `services rafale malforme` de l'[outil des essais](Essais-de-robustesse), sans débordement.
 8. **Publication** : `main` avancée, tag `vX.Y.Z` (les contrôles vérifient alors `release.json` et le tag), release
-   GitHub avec ses notes ; appli Companion au même numéro si elle a changé.
+   GitHub avec ses notes, puis **archive signée** jointe à la release : `sh tools/signer_release.sh vX.Y.Z --envoyer`,
+   sur le PC qui garde la clé (jamais sur GitHub) ; sans elle, les Pi refusent d'installer la version depuis la page.
+   Appli Companion au même numéro si elle a changé.
 
 ## Appli Android
 

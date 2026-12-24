@@ -84,6 +84,9 @@ commun que tous les protocoles consomment. À l'origine, l'émetteur remplaçait
   l'une de l'autre : une voie seule et la diaphonie de l'autre ne décident rien (moteur 2.4.1). Il remet alors les voies en ordre avant tout traitement (fondu de 20 ms). Une réouverture de la
   capture repart sans correction. Champs `lr_fix` et `lr_switches` du fichier des niveaux ; essai :
   `AUDIOPITX_TEST_SLIP=1` dans l'environnement du service simule le décalage ;
+- **filet** : une valeur non finie (NaN, infini) en sortie d'un filtre ou d'un effet ne passe jamais dans le flux
+  commun (silence à sa place, au lieu d'un claquement à pleine échelle) ; les traitements sont alors remis à zéro
+  avec les mêmes réglages. Compteur `blown` du fichier des niveaux, signalé dans la pastille Santé (moteur 2.7.4) ;
 - **niveaux** et compteurs publiés 20 fois par seconde dans `/dev/shm/audiopitx-level` ;
 - priorité temps réel modérée (`SCHED_FIFO` 20).
 
@@ -161,7 +164,9 @@ ceux chargés au démarrage restent jusqu'au suivant. Le plugin ouvre `/dev/lirc
 
 Utilisée par la page elle-même et par l'[appli Android](Appli-Android). Réponses JSON.
 
-- **Authentification** : HTTP Basic si un mot de passe est réglé (identifiant libre). Les plugins utilisent leur
+- **Authentification** : HTTP Basic si un mot de passe est choisi (identifiant libre) ; 429 après 5 essais faux en
+  une minute depuis une même adresse. `auth` de `/api/status` : `unset` (choix à faire), `none` (ouverte par choix)
+  ou `password`. Les plugins utilisent leur
   jeton (`X-AudioPiTx-Token`), limité à ce que déclare leur champ `api`.
 - **Nom** : l'en-tête `Host` doit être l'adresse IP ou le nom du Pi (sinon 421).
 - **Commandes** (POST) : corps JSON et en-tête `X-AudioPiTx: 1` obligatoire (sinon 403).
@@ -193,6 +198,8 @@ Utilisée par la page elle-même et par l'[appli Android](Appli-Android). Répon
 | `/api/storage`       | Clé USB : `{"action": "eject"}` (après fermeture des fichiers par les plugins, 15 s au plus) ou `"mount"` |
 | `/api/backup/import` | Restaurer une sauvegarde                                            |
 | `/api/power`         | Redémarrer ou éteindre le Pi                                        |
+| `/api/password`      | Mot de passe de la page : `{"action": "set", "password": "…"}` (8 à 128 caractères) ou `{"action": "open"}` (page ouverte) |
+| `/api/update`        | Mises à jour : `check`, `install` (archive signée seulement), `rollback`, `settings` |
 
 Pour le détail des champs, le code fait référence :
 [`web/audiopitx_web.py`](https://github.com/AlexandreLuce/AudioPiTx/blob/main/web/audiopitx_web.py).
@@ -206,6 +213,8 @@ Pour le détail des champs, le code fait référence :
 | `/opt/audiopitx-sendspin`, `/opt/audiopitx-dlna`, `/opt/audiopitx-snapcast` | Passerelles (et Snapweb, s'il est installé) |
 | `/opt/audiopitx-plugins/lib`        | Bibliothèque des plugins                                 |
 | `/etc/default/audiopitx-*`          | Réglages (source et VBAN : `audiopitx-emitter`, égaliseur, Sendspin, DLNA, Snapcast, Wi-Fi) |
+| `/etc/default/audiopitx-web-auth`   | Mot de passe de la page : empreinte PBKDF2 ou `none` (root seul) |
+| `/opt/audiopitx-web/release-signers` | Clé publique qui signe les releases (vérifiée avant chaque mise à jour) |
 | `/var/lib/audiopitx-*`, `/var/lib/private/audiopitx-plugin-*` | Identités, préférences, données des plugins |
 | `/run/audiopitx`                    | Flux audio commun (`audio`), commandes vers les services root, état de la clé USB (`usb.json`) (mémoire vive) |
 | `/run/audiopitx-vban`               | État du flux VBAN (`status.json`)                        |
