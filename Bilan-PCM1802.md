@@ -174,6 +174,26 @@ La seconde alimentation réduit surtout les raies liées à la période de captu
 23,4 Hz et de 93 Hz restent. Le courant du Pi passe toujours en partie par le câble RCA : la solution reste du côté
 de la masse (fil de masse direct, multiprise commune, isolateur), pas de l'alimentation.
 
+## Réglages conseillés
+
+Pour brancher une source au niveau ligne sur la carte. Ces réglages découlent des mesures ci-dessus. Ils n'ont pas
+encore été refaits et mesurés après correction : les gains annoncés sont des estimations.
+
+| Réglage | Conseil | Ce qu'on peut en attendre |
+|---------|---------|---------------------------|
+| **Résistance en série** sur chaque voie | **30 à 33 kΩ** pour une source de 2 V à 0 dBFS (lecteur CD) ; l'entrée de la carte fait environ 20 kΩ | 0 dBFS du CD vers −2,5 dBFS, la marge habituelle ; 22 kΩ ne laisse que 0,4 à 0,75 dB |
+| **Masse** | Relier la masse de l'entrée RCA à une broche GND du Pi par un fil court et gros ; brancher le Pi et la source sur la même multiprise ; sinon, un isolateur de masse (transformateur) sur la liaison RCA | Supprimer les raies de 23,4 Hz × n, ~93 Hz et 375 Hz : de −72 dBFS RMS vers le −99,6 dBFS de la carte seule |
+| **Alimentation du Pi** | Un bloc de bonne qualité, stable : la pleine échelle de la carte suit son 5 V | Baisse des raies liées à la période (375, 187 Hz) ; ne suffit pas contre la boucle de masse |
+| **Condensateurs de liaison** de la carte | Les remplacer par des condensateurs à film de 2,2 à 4,7 µF (soudure) | Grave plat dès 20 Hz et THD du grave au niveau du médium, au lieu de −6,7 dB et −46 dB à 20 Hz |
+| **Câblage** après les résistances | Fils courts, voies écartées ; ou un pont diviseur (par exemple 10 kΩ en série, 10 kΩ vers la masse) pour attaquer la carte sous plus faible impédance | Diaphonie dans l'aigu plus faible (aujourd'hui −49 dB à 20 kHz) ; avec le pont, recalculer le niveau |
+| **Préampli** entre la source et la carte | Inutile avec un lecteur CD ; s'il y en a un, sa masse ajoute un chemin à la boucle | Avec le Rotel : bruit −62 dBFS RMS et −12,5 dB à 20 Hz |
+| **Horloge** | Rien à faire : SCKI tirée du Pi convient (4 à 9 ps de gigue) | — |
+| **Logiciel** | Gain d'entrée 0 dB, 96 kHz / 24 bits ; rien de plus propre à la carte | — |
+
+Pour vérifier un changement : refaire le bilan avec le [disque de test](Essais-de-qualité#le-disque-de-test) (deux
+tours, `capture_flux.py --tour 1700`, puis `analyser.py`), en ne changeant qu'une chose à la fois. Si le bruit de
+fond reste au-dessus de −76 dBFS RMS, ajouter `--seuil -69`.
+
 ## Fichiers
 
 Captures des deux bilans (FLAC), journaux, sortie d'`analyser.py` (texte et JSON) et essais sur le bruit :

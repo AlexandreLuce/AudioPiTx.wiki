@@ -65,12 +65,22 @@ chaque broche est à 0 (résistance interne de la PCM1802).
 ## Qualité de l'horloge
 
 SCKI vient d'une horloge fixe du Pi (PLLD : 500 MHz sur Pi 2 et 3, 750 MHz sur Pi 4), divisée par un diviseur
-fractionnaire. La fréquence est juste à quelques millionièmes près, mieux qu'un quartz courant, mais avec un peu de
-gigue (de l'ordre de la nanoseconde) : rapport signal/bruit un peu moins bon qu'avec un quartz dans les aigus. Les
-mesures détaillées sont prévues ([feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md),
-chantier 2) ; les premiers essais sont dans [Mesures](Mesures#carte-pcm1802-sans-quartz).
+fractionnaire. La fréquence est juste à quelques millionièmes près, mieux qu'un quartz courant. Mesurée au J-test,
+la gigue n'est que de 4 à 9 ps, dix fois moins qu'avec la WM8782 à quartz : l'absence de quartz ne coûte rien. Le
+détail est dans le [Bilan PCM1802](Bilan-PCM1802).
 
 **Pi 5** : non prévu (ses horloges et ses GPIO sont sur la puce RP1).
+
+## Brancher la source
+
+- **Niveau** : une résistance de **30 à 33 kΩ** en série sur chaque voie pour une source de 2 V (lecteur CD) ;
+  l'entrée de la carte fait environ 20 kΩ.
+- **Masse** : un fil court entre la masse de l'entrée RCA et une broche GND du Pi, le Pi et la source sur la même
+  multiprise ; sinon, un ronflement de raies à 23 Hz et ses multiples apparaît (boucle de masse par le câble RCA).
+- **Grave** : les petits condensateurs d'entrée de la carte atténuent et distordent le grave (−6,7 dB à 20 Hz) ;
+  des condensateurs à film de 2,2 à 4,7 µF devraient le corriger.
+
+Tous les réglages et leur effet : [Bilan PCM1802](Bilan-PCM1802#réglages-conseillés).
 
 ---
 Suite : [Installation et mise à jour](Installation-et-mise-à-jour). En cas de problème :
