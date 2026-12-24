@@ -104,7 +104,9 @@ chaque protocole en tire 16 ou 24 bits en gardant les bits de poids fort : en by
 
 **Horloge SCKI de la PCM1802** : produite par l'émetteur lui-même, qui programme GPCLK0 (source PLLD, diviseur
 fractionnaire MASH 1) et met GPIO4 en fonction GPCLK0 (`/dev/mem`), avant d'ouvrir la capture ; à l'arrêt, horloge
-coupée et GPIO4 rendu en entrée. Pas par l'arbre matériel : le pilote d'horloges du noyau choisit lui-même la source
+coupée et GPIO4 rendu en entrée. Un moteur tué (`kill -9`) ne peut pas la couper : au démarrage suivant, le
+moteur reconnaît son propre réglage sur GPIO4 et l'arrête avant la détection, sinon la PCM1802 passerait pour une
+carte à quartz (moteur 2.7.3). Pas par l'arbre matériel : le pilote d'horloges du noyau choisit lui-même la source
 la plus juste, souvent PLLH, l'horloge HDMI, qui change avec l'écran branché. Réglage `ADC_MCLK` (`auto`, `0`, `1`)
 dans `/etc/default/audiopitx-emitter`.
 
