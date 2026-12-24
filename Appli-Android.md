@@ -19,8 +19,8 @@ demandent AudioPiTx 0.9.4. L'appli porte le même numéro que la release d'Audio
 - **Direct** : vumètres et voyant **BitPerfect**, **écoute** du flux sur le téléphone (continue écran verrouillé),
   marche et arrêt de l'émetteur, **santé des flux** et qualité de la connexion du Pi (signal Wi-Fi, temps de réponse
   de la box), carte de l'**Enregistreur** si son plugin est en marche.
-- **Égaliseur** : gain d'entrée ; égaliseur paramétrique (courbe et bandes réglables au doigt, kill, gain général,
-  bypass), égaliseur 10 bandes, **filtre résonant double** (courbe commune où l'on glisse le point de chaque filtre ;
+- **Égaliseur** : gains d'entrée et de sortie (gain général) ; égaliseur paramétrique (courbe et bandes réglables au
+  doigt, kill, bypass), égaliseur 10 bandes, **filtre résonant double** (courbe commune où l'on glisse le point de chaque filtre ;
   type, pente, fréquence, résonance, gain, bypass et **KILL** de chaque filtre : appui bref = enclenché, appui long =
   tant qu'on appuie), **sirène dub** (pad à tenir, Maintenir, hauteur, niveau ; oscillateur, modulation et enveloppe
   dans « Son, modulation et enveloppe »), **délai analogique** (bande ou BBD, tap tempo, répétitions dans le temps ;

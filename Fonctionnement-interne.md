@@ -38,8 +38,9 @@ commun que tous les protocoles consomment. À l'origine, l'émetteur remplaçait
   recopiés tels quels. Les filtres passent par blocs, les deux voies ensemble (le Cortex-A7 du Pi 2 n'exécute pas
   dans le désordre : deux calculs indépendants à la fois l'occupent mieux). Le paramétrique en bypass reste calculé
   10 s (retour sans transitoire), puis plus du tout ; à son retour, ses filtres tournent 0,1 s à blanc avant le fondu ;
-- chaîne : gain d'entrée → égaliseur paramétrique → égaliseur 10 bandes → **filtre résonant** → **écho** →
-  **réverbération** → flux commun. Ces traitements sont mis en service par leur plugin (`EQ_ON`, `GEQ_ON`,
+- chaîne : gain d'entrée → égaliseur paramétrique → égaliseur 10 bandes → **filtre résonant** → sirène → délai →
+  **écho** → **réverbération** → **gain général** (sortie, `EQ_GAIN`, toujours appliqué depuis le moteur 2.8) →
+  flux commun. Ces traitements sont mis en service par leur plugin (`EQ_ON`, `GEQ_ON`,
   `FLT_ON`, `FX_ON` du fichier de réglage, écrits par la page web seule d'après le champ `dsp` des plugins activés :
   `peq`, `geq10`, `filter`, `echo`) ; hors service, ils ne sont pas calculés ;
 - **filtre résonant** : filtre à variables d'état à intégrateurs trapézoïdaux (même réponse que les filtres du

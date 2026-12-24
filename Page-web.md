@@ -28,21 +28,26 @@ fonctionne dans tout navigateur récent, ordinateur ou téléphone.
 
 La carte **Niveaux** montre deux vumètres :
 - **entrée** : le son de la carte ADC, après le gain d'entrée ;
-- **sortie** : ce qui part sur le réseau, après les égaliseurs et le gain général.
+- **sortie** : ce qui part sur le réseau, après tous les traitements et le gain général.
 
 Chacun affiche la crête, le niveau moyen (RMS), la crête maintenue et un **voyant de saturation**. Visez des crêtes
 d'entrée vers **−6 dBFS** ; en sortie, le voyant de saturation ne doit pas s'allumer.
 
 Le voyant **BitPerfect**, en tête de la carte, s'allume quand la sortie du moteur est **identique au bit près** aux
-24 bits de la carte ADC : gain d'entrée à 0 dB, égaliseurs et filtre en bypass (ou absents). Éteint, son infobulle
+24 bits de la carte ADC : gains d'entrée et de sortie à 0 dB, égaliseurs et filtre en bypass (ou absents). Éteint, son infobulle
 dit ce qui recalcule le son. Les flux en 24 bits sans perte (VBAN 24 bits, Snapcast FLAC ou PCM, DLNA WAV ou FLAC,
 Sendspin, écoute) transmettent alors le son de la carte tel quel.
 
-### Gain d'entrée
+### Gain d'entrée et gain général
 
-Les cartes ADC n'ont pas de réglage de niveau : le bouton **Gain d'entrée** (−24 à +12 dB, par pas de 0,5 dB,
-double-clic : 0 dB) relève une source trop faible, ou baisse une source trop forte. Il agit **avant** l'égaliseur
-et les vumètres d'entrée, et reste appliqué en bypass.
+Les cartes ADC n'ont pas de réglage de niveau : le bouton **Gain d'entrée** (à gauche des vumètres, −24 à +12 dB,
+par pas de 0,5 dB, double-clic : 0 dB) relève une source trop faible, ou baisse une source trop forte. Il agit
+**avant** les traitements et les vumètres d'entrée, et reste appliqué en bypass.
+
+Le bouton **Gain général** (à droite des vumètres, mêmes plages) règle la **sortie** : il agit **après** tous les
+traitements (égaliseurs, filtres, sirène, délai, écho et réverbération), juste avant les vumètres de sortie et les
+flux, avec ou sans égaliseur, même en bypass. Il rattrape un égaliseur qui relève le niveau, ou baisse ce qui part
+vers les lecteurs. Jusqu'à la page 2.33, il était dans la carte de l'égaliseur paramétrique et n'agissait qu'avec lui.
 
 Le voyant rouge de l'entrée s'allume si la carte sature (baissez alors le niveau de la source : le gain n'y peut
 rien) ou si le gain fait dépasser la pleine échelle (baissez le gain). Un gain numérique relève le bruit de fond

@@ -11,7 +11,7 @@ l'égaliseur) ou les niveaux de l'émetteur, et en fait ce qu'il veut : enregist
 | [Alerte de signal](Plugin-Alerte-de-signal) | Appeler une adresse web quand le son arrive et quand il s'arrête : allumer un ampli, lancer une scène Home Assistant, notification | – |
 | [Enregistreur](Plugin-Enregistreur) | Enregistrer l'entrée en FLAC ou WAV, sur la carte SD ou une clé USB, à la demande ou dès que le son arrive | port 8940 |
 | [Analyse audio](Plugin-Analyse-audio) | Mesurer la chaîne d'entrée : niveaux, rapport signal/bruit, spectre, ronflement, diaphonie | port 8941 |
-| [Égaliseur paramétrique](Égaliseur) | L'égaliseur 4 bandes de la console (kill, bypass, gain général, trois préréglages) ; installé tout seul lors d'une mise à jour depuis une version où l'égaliseur faisait partie de la console | – |
+| [Égaliseur paramétrique](Égaliseur) | L'égaliseur 4 bandes de la console (kill, bypass, trois préréglages) ; installé tout seul lors d'une mise à jour depuis une version où l'égaliseur faisait partie de la console | – |
 | [Égaliseur 10 bandes](Plugin-Égaliseur-10-bandes) | Ajouter un égaliseur graphique à la console, avec trois préréglages | – |
 | [Filtre résonant](Plugin-Filtre-résonant) | Ajouter à la console deux filtres résonants en série (passe-bas, passe-haut ou passe-bande, 12 ou 24 dB), chacun avec son kill, avec trois préréglages | – |
 | [Sirène dub](Plugin-Sirène-dub) | Jouer une sirène dub en direct (pad tenu ou maintenu, oscillateur, modulation, glissé), mélangée avant le délai et l'écho, avec trois préréglages | – |
