@@ -107,6 +107,16 @@ point, une pile de 512 Ko (Pi 2) ou de 1 Mo (Pi 3) faisait planter la page sur c
 
 Le moteur audio tourne en priorité temps réel : le processeur et la carte SD saturés ne le gênent pas.
 
+**Repris le 2026-12-24 sur le Pi 2** (moteur 2.7.2 : réglages relus toutes les 5 ms, mémoire verrouillée ; page
+2.32.1 ; carte PCM1802 en direct sur un lecteur CD) : services tués, rafales, charge de la page, requêtes mal
+formées, connexions muettes, processeur, mémoire et carte SD. **Aucun débordement de la capture, aucune trame
+perdue** ; seul trou : la mort du moteur lui-même (son de retour en 3,4 s, reprise en 3,15 s à chacune des 8 morts
+de la rafale). Processeur à 100 % : page en 32 ms (médiane), 89 ms (95 %) ; mémoire : 650 Mo pris, 97 Mo
+disponibles au plus bas, aucun service tué ; carte SD : 256 Mo écrits et relus en 35 s, page en 572 ms au pire.
+Un débordement isolé avait été vu une fois en décodant un FLAC de 1 Go sur la carte SD (moteur 2.7.1) ; il ne s'est
+pas reproduit, ni sur le Pi 2 ni sur le Pi 3 (1,5 Go écrits et relus) : le verrouillage de la mémoire du moteur est
+une précaution.
+
 ## Réseau
 
 | Essai                                       | Pi 2 (Ethernet)                          | Pi 3 (Wi-Fi)                             |

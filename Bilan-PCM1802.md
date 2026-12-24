@@ -12,6 +12,9 @@ Trois défauts, tous **hors de la puce** :
   sans doute les condensateurs de liaison de l'entrée de la carte ;
 - une **diaphonie capacitive** qui monte de 6 dB par octave : −76 dB à 1 kHz, −49 dB à 20 kHz.
 
+Un **second bilan**, avec une autre alimentation du Pi, gagne 1 à 2,5 dB sur le bruit (−72 dBFS RMS, −89 dB A) :
+la boucle de masse reste. Voir [plus bas](#second-bilan--autre-alimentation-du-pi).
+
 ![Bilan sonore de la carte PCM1802 : réponse plate de 200 Hz à 20 kHz mais −6 dB à 20 Hz, bruit au silence fait de raies de 23,4 Hz à 375 Hz et au-delà (boucle de masse), plancher de −145 dB/Hz au-dessus de 2 kHz, THD de −46 dB à 21 Hz qui descend à −97 dB à 2 kHz, diaphonie qui monte de −80 dB à 600 Hz à −50 dB à 20 kHz](https://raw.githubusercontent.com/AlexandreLuce/AudioPiTx/main/docs/img/bilan-pcm1802.png)
 
 ## Conditions
@@ -142,13 +145,39 @@ WM8782 avec préampli : −129 dB/Hz).
 **Horloge.** Malgré l'absence de quartz, le J-test ne montre que des raies à −131 – −135 dBc, soit 5 à 9 ps de
 gigue : l'horloge SCKI que le Pi tire de sa PLL est propre. L'écart avec le lecteur (−16 ppm) est stable à 0,01 ppm.
 
-**Niveau.** Avec 22 kΩ, le 0 dBFS du CD arrive à −0,75 dBFS. Pour la marge habituelle (−2,5 dBFS), il faudrait
+**Niveau.** Avec 22 kΩ, le 0 dBFS du CD arrive à −0,75 dBFS (−0,4 dBFS avec la seconde alimentation). Pour la marge habituelle (−2,5 dBFS), il faudrait
 environ 30 à 33 kΩ, d'après l'impédance d'entrée de la carte déduite de cette mesure (vers 20 kΩ).
+
+## Second bilan : autre alimentation du Pi
+
+Même chaîne, même méthode, deux tours de plus (0 paquet perdu), une heure plus tard, après avoir changé le bloc
+d'alimentation du Pi 2. Seuil du silence entre deux tours : −69 dBFS (`--seuil -69`).
+
+| Mesure                                   | Première alimentation | Seconde alimentation | Remarque                    |
+|------------------------------------------|-----------------------|----------------------|-----------------------------|
+| Bruit de fond, 20 Hz – 20 kHz            | −70,9 dBFS RMS        | −72,0 / −72,5 dBFS RMS (1ᵉʳ / 2ᵉ tour) | Boucle de masse toujours là |
+| Bruit pondéré A                          | −86,5 dBFS            | −89,0 / −89,3 dBFS   |                             |
+| **Dynamique**                            | 67,9 dB (83,5 dB A)   | 69,0 dB (86,0 dB A)  |                             |
+| Raies : 23,4 / 46,9 / ~93 Hz             | −77,5 / — / −75,0 dBFS | −75,9 / −80,9 / −77,0 dBFS |                     |
+| Raies : 187 / 375 / 750 Hz               | −83 / −89,4 / −98,3 dBFS | — / −93,7 / −101,5 dBFS | La part liée à la période baisse |
+| Cohérence du bruit entre voies (2 – 20 kHz) | 0,08               | 0,16                 |                             |
+| Gain de la chaîne (1 kHz)                | −0,80 / −0,69 dB      | −0,44 / −0,32 dB     | Pleine échelle de la carte = 0,6 × son 5 V : le nouveau bloc donne environ 4 % de moins |
+| THD à 997 Hz, −6 dBFS                    | −92,2 / −92,8 dB      | −94,7 / −95,8 dB     |                             |
+| THD à 1 kHz, −1 dBFS                     | −83,2 / −81,6 dB      | −81,0 / −79,0 dB     |                             |
+| THD+N à 1 kHz, −3 / −1 dBFS              | −60,0 / −60,0 dB      | −62,0 / −58,6 dB     |                             |
+| Multiton : bruit et distorsion           | −47,7 dB              | −50,0 dB             |                             |
+| Gigue (J-test)                           | 5 à 9 ps              | 4 à 7 ps             |                             |
+| Écart d'horloge avec le lecteur          | −16,04 ppm            | −16,18 ppm           | Pi et lecteur un peu plus chauds |
+| Réponse, THD selon la fréquence, diaphonie, intermodulation | | identiques à 0,1 dB près (THD dans le grave à 1 dB près) | Propres à la carte |
+
+La seconde alimentation réduit surtout les raies liées à la période de capture (375 Hz, 187 Hz) ; celles de
+23,4 Hz et de 93 Hz restent. Le courant du Pi passe toujours en partie par le câble RCA : la solution reste du côté
+de la masse (fil de masse direct, multiprise commune, isolateur), pas de l'alimentation.
 
 ## Fichiers
 
-Capture (FLAC), journal, sortie d'`analyser.py` (texte et JSON) et essais sur le bruit : conservés hors du dépôt,
-avec le fichier du disque de test.
+Captures des deux bilans (FLAC), journaux, sortie d'`analyser.py` (texte et JSON) et essais sur le bruit :
+conservés hors du dépôt, avec le fichier du disque de test.
 
 Voir aussi : [Mesures](Mesures) · [Bilan WM8782](Bilan-WM8782) · [Essais de qualité](Essais-de-qualité) ·
 [Branchement PCM1802](Branchement-PCM1802)

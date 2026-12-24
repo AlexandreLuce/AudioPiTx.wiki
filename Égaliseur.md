@@ -66,7 +66,7 @@ récent ; avec une version plus ancienne, les boutons de la console restent gris
 
 ## Enregistrement des réglages
 
-Les changements s'appliquent **en direct** (moins de 100 ms, transitions lissées) et sont **enregistrés
+Les changements s'appliquent **en direct** (environ 20 ms entre le geste et le son sur un Pi 2, transitions lissées) et sont **enregistrés
 automatiquement** 2 s après le dernier réglage, dans `/etc/default/audiopitx-eq` : ils sont conservés au
 redémarrage et compris dans la [sauvegarde de la configuration](Sauvegarde-et-entretien).
 

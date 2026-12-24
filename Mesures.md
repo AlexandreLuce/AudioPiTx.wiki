@@ -149,6 +149,7 @@ Bilan avec le lecteur CD-S300 branché en direct (22 kΩ en série), moteur 2.7.
 | Mesure                                   | Résultat (chaîne complète, lecteur compris)          |
 |------------------------------------------|------------------------------------------------------|
 | Bruit de fond, 20 Hz – 20 kHz            | −70,9 dBFS RMS (−86,5 dBFS pondéré A) : boucle de masse par le câble RCA |
+| Idem, autre alimentation du Pi           | −72,0 dBFS RMS (−89,0 dBFS pondéré A) : la boucle de masse reste |
 | Bruit au-dessus de 2 kHz                 | −101,5 dBFS RMS (−146 dB/Hz)                         |
 | Carte seule, entrée ouverte              | −99,6 dBFS RMS                                       |
 | THD à 997 Hz, −6 dBFS                    | −92,5 dB                                             |

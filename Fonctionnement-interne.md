@@ -28,6 +28,11 @@ commun que tous les protocoles consomment. À l'origine, l'émetteur remplaçait
 - il lit la carte directement en `S32_LE`, sans dsnoop ni conversion, par périodes entières de 256 trames (2,7 ms à
   96 kHz, réglable) : le processus dort entre deux périodes. Le tampon ALSA (2048 ou 4096 trames) n'est qu'une marge
   contre les débordements ;
+- **réglages** : le fichier `/run/audiopitx/eq` (en mémoire) est regardé toutes les 5 ms et relu seulement quand il
+  change ; entre un geste sur la page, l'appli ou une surface MIDI et le son, il passe environ 20 ms sur un Pi 2,
+  dont une dizaine pour la requête HTTP (moteur 2.7.2 ; avant : relu toutes les 100 ms, 54 ms en moyenne) ;
+- **mémoire verrouillée** (`mlockall`, page par page à la première utilisation) : un gros fichier écrit sur la carte
+  SD ne peut pas chasser le code du moteur de la mémoire ;
 - **égaliseurs** en double précision (filtres biquadratiques du *Audio EQ Cookbook*), réglages lissés sur ~10 ms,
   fondu de 20 ms pour chaque bypass ; en bypass établi (ou 10 bandes absent ou à plat), les échantillons sont
   recopiés tels quels. Les filtres passent par blocs, les deux voies ensemble (le Cortex-A7 du Pi 2 n'exécute pas
