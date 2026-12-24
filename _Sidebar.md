@@ -49,6 +49,7 @@
 - [Mesures](Mesures)
 - [Essais de qualité](Essais-de-qualité)
 - [Bilan WM8782](Bilan-WM8782)
+- [Bilan PCM1802](Bilan-PCM1802)
 - [Essais de robustesse](Essais-de-robustesse)
 - [Fonctionnement interne](Fonctionnement-interne)
 - [Participer](Participer)

@@ -276,6 +276,10 @@ tail -f /tmp/capture.log
   l'entourent, quand le gain est sous −2,5 dB. Le silence se mesure sur le flux reçu, par blocs de 100 ms. Un
   vumètre relu toutes les 0,2 s, lui, manque les impulsions de la plage 68 (2 ms toutes les 6 s) : il y voit un
   silence de 26 s.
+- **`--seuil DB`** : pour une chaîne au bruit de fond plus haut que −76 dBFS RMS (boucle de masse, par exemple),
+  le silence se compte sous DB dBFS RMS, par exemple `--seuil -69`. Sans cette option, après 900 s sans silence,
+  la capture relève seule son seuil à 3 dB au-dessus du plus bas niveau vu (celui du passage d'un tour au suivant)
+  et le dit dans son journal : elle part alors au passage suivant.
 - **FLAC sur la carte SD.** `/tmp` est en mémoire sur le Pi (450 Mo sur un Pi 3), et un tour en WAV pèse 495 Mo.
   En FLAC, un tour pèse environ 250 Mo (`sudo apt install flac`) : deux tours s'écrivent dans le dossier personnel
   (`~/cap.flac`), sur la carte SD.
@@ -311,7 +315,8 @@ harmoniques 3, 6 et 9 peuvent tomber sur des raies parasites de la chaîne : les
 évitent. Les étapes valent pour toute carte :
 
 1. **Recaler la capture sur le fichier.** `recaler.py` le fait, seul ou appelé par `analyser.py` :
-   `python recaler.py cap.wav plan.tsv` (WAV 16, 24 ou 32 bits ; un FLAC se décode d'abord avec `flac -d`).
+   `python recaler.py cap.wav plan.tsv` (WAV 16, 24 ou 32 bits ; un FLAC se décode d'abord avec `flac -d`, dont le
+   WAV 24 bits à en-tête « extensible » se lit tel quel).
    Il donne la position de chaque repère à une fraction d'échantillon près, l'ordre et la polarité des voies, leur
    décalage, l'écart d'horloge sur un tour complet, et l'heure de chaque plage dans la capture. Chaque plage est
    découpée avec 1 s de marge au début et 0,5 s à la fin, pour ignorer les fondus.

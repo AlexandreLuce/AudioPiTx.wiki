@@ -1,7 +1,6 @@
 **En bref** : les chiffres mesurés sur les Pi de test (un Pi 2 avec PCM1802, un Pi 3 avec WM8782) : charge du
-processeur, retards, écritures sur la carte SD, performances audio des cartes ADC. Le bilan complet de la WM8782 est
-fait ([Bilan WM8782](Bilan-WM8782)) ; celui de la PCM1802 est le chantier 2 de la
-[feuille de route](https://github.com/AlexandreLuce/AudioPiTx/blob/main/TODO.md). Services tués, saturation et
+processeur, retards, écritures sur la carte SD, performances audio des cartes ADC. Les bilans complets des deux cartes
+sont faits : [Bilan WM8782](Bilan-WM8782) et [Bilan PCM1802](Bilan-PCM1802). Services tués, saturation et
 endurance de 8 h : [Essais de robustesse](Essais-de-robustesse).
 
 ## Processeur
@@ -142,10 +141,25 @@ Premiers essais sur un Raspberry Pi 2, à 96 kHz / 24 bits :
 - carte reconnue en 2 s, horloge SCKI de 24,576 MHz sur la broche 7 ;
 - échantillons reçus en continu : aucun débordement, aucun paquet perdu, 16 % d'un cœur ;
 - fréquence mesurée sur 60 s : 96 055 Hz pour 96 000, dans la marge de la mesure ;
-- entrée à vide : bruit de fond d'environ −97 dBFS RMS sur les deux voies.
+- entrée à vide : bruit de fond d'environ −97 dBFS RMS sur les deux voies (−99,6 dBFS RMS au bilan).
 
-Restent à mesurer avec une source : ordre gauche / droite, rapport signal/bruit, distorsion, diaphonie, réponse en
-fréquence (chantier 2).
+Bilan avec le lecteur CD-S300 branché en direct (22 kΩ en série), moteur 2.7.1. Tableau complet et figures :
+[Bilan PCM1802](Bilan-PCM1802).
+
+| Mesure                                   | Résultat (chaîne complète, lecteur compris)          |
+|------------------------------------------|------------------------------------------------------|
+| Bruit de fond, 20 Hz – 20 kHz            | −70,9 dBFS RMS (−86,5 dBFS pondéré A) : boucle de masse par le câble RCA |
+| Bruit au-dessus de 2 kHz                 | −101,5 dBFS RMS (−146 dB/Hz)                         |
+| Carte seule, entrée ouverte              | −99,6 dBFS RMS                                       |
+| THD à 997 Hz, −6 dBFS                    | −92,5 dB                                             |
+| THD à 20 kHz / 21 Hz, −6 dBFS            | −83,3 dB / −45,9 dB (condensateurs d'entrée de la carte) |
+| THD+N à 1 kHz, −1 dBFS                   | −60 dB (limitée par la boucle de masse)              |
+| Réponse 20 Hz – 19 kHz                   | −6,7 à +0,05 dB (±0,07 dB de 500 Hz à 19 kHz)        |
+| Diaphonie à 997 Hz / 20 kHz              | −76 / −49 dB (G → D), −78 / −50 dB (D → G)           |
+| Intermodulation SMPTE / CCIF             | −88 dB / −94 à −100 dB                               |
+| Gigue (J-test)                           | 5 à 9 ps crête                                       |
+| Niveau d'entrée                          | 0 dBFS du CD → −0,75 dBFS (22 kΩ) : pas de saturation sur le disque, marge faible |
+| Horloge de la carte                      | −16,0 ppm par rapport au lecteur                     |
 
 ## Carte WM8782
 
