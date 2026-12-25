@@ -18,11 +18,14 @@ coupure pour de bon (Ethernet branché) et rallumage : réseau retrouvé en 5 s.
 
 La carte **Wi-Fi** montre le réseau utilisé (signal, canal, adresse) et les **réseaux connus** : **Se connecter**,
 **Oublier**.
-- **Rechercher les réseaux** liste ceux à portée ; un clic en choisit un.
+- **Rechercher les réseaux** liste ceux à portée ; un clic en choisit un. La recherche marche aussi pendant que le
+  point d'accès de secours est ouvert (page 2.34.1).
 - **Ajouter un réseau** : nom, mot de passe (vide pour un réseau ouvert), réseau masqué.
   - **Enregistrer** le garde pour plus tard : le Pi s'y connectera seul quand il sera à portée ;
   - **Enregistrer et se connecter** y passe tout de suite. S'il n'y arrive pas (mot de passe refusé), le Pi revient
-    au réseau précédent.
+    au réseau précédent, ou rouvre son point d'accès s'il était ouvert.
+- **Plusieurs réseaux** peuvent être gardés (maison, atelier, partage de connexion d'un téléphone…) : le Pi rejoint
+  seul un réseau connu à portée.
 
 Changer de réseau change l'adresse du Pi : la page est alors à sa nouvelle adresse, ou à `http://audiopitx.local`.
 
@@ -43,7 +46,10 @@ pour afficher le mot de passe) ; ils se changent dans la même carte.
 
 1. Connecter un téléphone ou un ordinateur au réseau `AudioPiTx-XXXX`.
 2. La page s'ouvre seule (portail captif) ; sinon, ouvrir `http://10.42.0.1`.
-3. Onglet **Système**, carte **Wi-Fi** : ajouter le nouveau réseau, puis **Enregistrer et se connecter**.
+3. Onglet **Système**, carte **Wi-Fi** : **Rechercher les réseaux**, choisir le nouveau, saisir son mot de passe, puis
+   **Enregistrer et se connecter**. Le point d'accès se ferme : reconnecter le téléphone à son réseau habituel et
+   ouvrir `http://audiopitx.local`. Si le mot de passe est refusé, le point d'accès rouvre au bout de quelques
+   secondes : s'y reconnecter et recommencer.
 
 ### Retour automatique
 

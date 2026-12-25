@@ -39,6 +39,7 @@ et le journal.
 | Pi 3, 4 ou 5 en Wi-Fi : trous dans le son        | Vérifier `iw wlan0 get power_save` : doit répondre `off` (réglé par AudioPiTx à chaque démarrage). Sinon Ethernet, ou rapprocher le Pi de la box |
 | Pi injoignable après un changement de box        | Attendre le point d'accès de secours `AudioPiTx-XXXX` (2 min par défaut), s'y connecter : la page s'ouvre (`http://10.42.0.1`) ([Wi-Fi](WiFi)) |
 | Téléphone : connexion au point d'accès impossible | Le point d'accès est en WPA2 seul : oublier le réseau sur le téléphone et s'y reconnecter |
+| « Rechercher les réseaux » grisé sur le point d'accès | Page antérieure à la 2.34.1 : saisir le nom du réseau à la main dans **Ajouter un réseau**, puis mettre à jour ([Wi-Fi](WiFi)) |
 | Point d'accès : mot de passe oublié              | Brancher le Pi en Ethernet : carte Wi-Fi de l'onglet Système (œil), ou `sudo cat /etc/default/audiopitx-wifi` |
 | Carte Wi-Fi absente de l'onglet Système          | Pi sans Wi-Fi (Pi 2), ou système sans NetworkManager    |
 
