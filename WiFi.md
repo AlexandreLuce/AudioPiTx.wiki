@@ -24,8 +24,10 @@ La carte **Wi-Fi** montre le réseau utilisé (signal, canal, adresse) et les **
   - **Enregistrer** le garde pour plus tard : le Pi s'y connectera seul quand il sera à portée ;
   - **Enregistrer et se connecter** y passe tout de suite. S'il n'y arrive pas (mot de passe refusé), le Pi revient
     au réseau précédent, ou rouvre son point d'accès s'il était ouvert.
-- **Plusieurs réseaux** peuvent être gardés (maison, atelier, partage de connexion d'un téléphone…) : le Pi rejoint
-  seul un réseau connu à portée.
+- **Plusieurs réseaux** peuvent être gardés (maison, atelier, partage de connexion d'un téléphone…), sans limite de
+  nombre (essayé avec 13) : le Pi rejoint seul un réseau connu à portée. Depuis le point d'accès de secours, il les
+  essaie du signal le plus fort au plus faible, les réseaux masqués en dernier.
+- Une seule connexion à la fois : une seconde demande est refusée tant que la première n'est pas finie.
 
 Changer de réseau change l'adresse du Pi : la page est alors à sa nouvelle adresse, ou à `http://audiopitx.local`.
 
