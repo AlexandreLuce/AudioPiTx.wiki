@@ -63,14 +63,14 @@ Mettez les deux fichiers dans un dossier, faites-en une archive ZIP, et envoyez-
 | `settings`   | Réglages de la page (40 max) : `key` (MAJUSCULES, passée en **variable d'environnement**), `label`, `type` (`text`, `password`, `number`, `bool`, `select`, `url`), `default`, `help`, `required` ; `min`, `max`, `step` (nombres), `options` (choix : `[["valeur", "libellé"], …]`), `maxlength` (textes) |
 | `actions`    | Boutons de la page (16 max) : `id`, `label`, `confirm` (question avant l'envoi, facultative) ; le plugin les lit avec `ap.command()` |
 | `web_port`   | Port de la page du plugin (lien « Ouvrir sa page »), ou clé du réglage qui le contient     |
-| `apt`        | Paquets Debian nécessaires (10 max, par exemple `["flac"]`) : installés avec le plugin, en root par la page, jamais par le plugin |
+| `apt`        | Paquets Debian nécessaires (10 max, par exemple `["flac"]`) : installés avec le plugin, en root par la page, jamais par le plugin ; refusés s'ils obligent à en retirer d'autres |
 | `groups`     | Accès matériel : `audio`, `gpio`, `i2c`, `spi`, `dialout`, `video`                         |
 | `api`        | API de la page web permise : `eq` (lire et changer l'égaliseur et le gain d'entrée), `plugins` (voir les plugins installés et leur état, déclencher leurs actions), `storage` (éjecter ou monter de nouveau la clé USB). Le plugin reçoit un jeton propre, valable même si la page a un mot de passe, et limité à ce qu'il déclare |
 | `storage`    | Supports où écrire en plus de `ap.STATE_DIR` : `usb` (clé ou disque USB montée par la page, dossier `AudioPiTx` seulement ; voir `ap.usb()`) |
 | `dsp`        | Traitement du moteur audio mis en service tant que le plugin est activé : `peq` (égaliseur paramétrique), `geq10` (égaliseur 10 bandes), `filter` (filtre résonant), `echo` (écho et réverbération) |
 | `hardware`   | Matériel mis en service par la page tant que le plugin est activé. GPIO (overlay chargé tout de suite, et ligne dans `config.txt`) : `ir-tx` (LED infrarouge sur GPIO12, broche 32), `ir-rx` (récepteur infrarouge, `{"pin": "CLÉ"}` : réglage `select` qui donne le GPIO) ; la page choisit l'overlay et ses paramètres, jamais le plugin ; ajouter `"groups": ["video"]` pour ouvrir `/dev/lirc*`. `bluetooth` (page 2.28.0) : radio débloquée, bluez-alsa en émetteur A2DP seul avec les codecs SBC, aptX, aptX HD et LDAC qu'il sait coder ; `{"setting": "CLÉ"}` : réglage qui donne la qualité SBC (`low`, `medium`, `high`, `xq`). Le plugin reçoit un utilisateur système à son nom, que le bus D-Bus accepte (BlueZ, bluez-alsa) ; ajouter `"groups": ["audio"]` pour bluez-alsa. `zerotier` (page 2.30.1) : dépôt officiel de ZeroTier ajouté à l'installation (à mettre avec `"apt": ["zerotier-one"]`), démon `zerotier-one` démarré avec le plugin et arrêté quand il est désactivé ; le plugin reçoit le jeton et le port de l'API locale du démon dans `AUDIOPITX_ZT_TOKEN` et `AUDIOPITX_ZT_PORT` |
 | `requires`   | Programmes système nécessaires (`ffmpeg`…) : le plugin ne s'active pas s'ils manquent      |
-| `requirements.txt` | (fichier à côté de `plugin.json`) dépendances Python, installées dans un environnement propre au plugin |
+| `requirements.txt` | (fichier à côté de `plugin.json`) dépendances Python, installées dans un environnement propre au plugin (sous un utilisateur sans droits ; un `.venv` livré dans l'archive est retiré) |
 
 ## La bibliothèque `audiopitx_plugin`
 
@@ -90,13 +90,14 @@ Python standard, déjà dans le chemin du plugin.
 | `ap.plugins()`, `ap.plugin_command(id, action)` | Plugins installés et leur état ; déclencher une action (avec `"api": ["plugins"]`) |
 | `ap.usb()`                                 | Clé USB (avec `"storage": ["usb"]`) : `state`, `dir` (dossier où écrire, ou `None`), `free`, `total`, `label`, `fs_name`, `msg`. À relire souvent : à `ejecting`, fermer ses fichiers tout de suite |
 | `ap.ApiError`                              | Erreur d'un appel à l'API                                              |
-| `ap.web_guard(handler)`, `ap.SEC_HEADERS`  | Page propre au plugin : voir ci-dessous                                |
+| `ap.web_guard(handler)`, `ap.web_server(port, handler)`, `ap.SEC_HEADERS` | Page propre au plugin : voir ci-dessous |
 
 ### Page propre au plugin
 
 Un serveur `http.server` sur le port `web_port`. Appelez `if not ap.web_guard(self): return` au début de `do_GET` et
 `do_POST` : il applique le mot de passe et le contrôle du nom de la page web. Ajoutez `ap.SEC_HEADERS` aux réponses
-(en-têtes contre l'affichage dans un cadre). Exemples : `plugins/recorder/main.py`, `plugins/analyzer/`.
+(en-têtes contre l'affichage dans un cadre). `ap.web_server(port, handler)` (SDK 1.4.2) crée ce serveur, un fil par
+visiteur et 48 connexions au plus en même temps ; lancez son `serve_forever()` dans un fil. Exemples : `plugins/recorder/main.py`, `plugins/analyzer/`.
 
 ### Dans un autre langage
 

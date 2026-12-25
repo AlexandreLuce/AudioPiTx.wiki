@@ -64,10 +64,11 @@ systemd** :
   des autres services invisibles, `/home` caché ;
 - appels système d'un service ordinaire seulement (`SystemCallFilter=@system-service` : un appel hors liste échoue
   sans tuer le plugin), sockets IP, locales et netlink, Bluetooth seulement pour un plugin qui le déclare ;
-- dépendances Python installées sous l'utilisateur `nobody`, jamais en root.
+- environnement Python créé et dépendances installées sous l'utilisateur `nobody`, jamais en root ;
+- paquets Debian ajoutés seulement, sans jamais en retirer du système.
 
-Un plugin peut tout de même utiliser le réseau et lire le son : **n'installez que des plugins de confiance** (de
-préférence par une adresse `https://`), et protégez la page par un [mot de passe](Sécurité) si le réseau est
+Un plugin peut tout de même utiliser le réseau et lire le son : **n'installez que des plugins de confiance** (une
+adresse `http://` n'est admise que pour une machine du réseau local), et protégez la page par un [mot de passe](Sécurité) si le réseau est
 partagé : il protège aussi les pages des plugins.
 
 ## Limites

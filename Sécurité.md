@@ -17,7 +17,7 @@ fiche du serveur.
 Le Pi ne garde que son **empreinte** (PBKDF2-SHA256, sel aléatoire, 100 000 tours), dans
 `/etc/default/audiopitx-web-auth`, lisible par root seul. Après **5 essais faux en une minute**, une adresse reçoit
 l'erreur 429 pendant une minute (sur les pages des plugins aussi, chaque visiteur compté à part : celui qui se
-trompe ne bloque pas les autres). La page est en HTTP, sans chiffrement : le mot de passe protège des autres appareils
+trompe ne bloque pas les autres ; 30 essais par minute au plus pour toutes ces pages réunies). La page est en HTTP, sans chiffrement : le mot de passe protège des autres appareils
 du réseau local, pas de quelqu'un qui écouterait un Wi-Fi ouvert.
 
 **Mot de passe oublié** : sur le Pi (SSH ou clavier),
@@ -47,7 +47,7 @@ Environment=AUDIOPITX_WEB_HOSTS=mon-nom,autre.exemple.fr
 
 - **Commandes** : chaque commande de la page (requête POST) exige l'en-tête `X-AudioPiTx` ; un autre site ouvert
   dans le navigateur ne peut pas éteindre le Pi à votre insu. La page refuse aussi d'être affichée dans le cadre
-  d'un autre site.
+  d'un autre site, et n'accepte ni script ni image venus d'ailleurs que du Pi (page 2.34.3).
 - **Services sans droits** : les passerelles Sendspin et DLNA, le flux VBAN et chaque plugin tournent sous un
   utilisateur créé par systemd (`DynamicUser`), sans droits ; la passerelle Snapcast et son serveur sous l'utilisateur
   système `audiopitx-snapcast`, sans droits lui aussi (un utilisateur fixe, pour qu'Avahi annonce le serveur). Seuls
@@ -66,6 +66,13 @@ Environment=AUDIOPITX_WEB_HOSTS=mon-nom,autre.exemple.fr
   le plugin déclare ; appels système d'un service ordinaire seulement (`@system-service`), sockets IP et locales
   (Bluetooth seulement s'il le déclare), mémoire limitée à 300 Mo et processeur à 80 % d'un cœur ; détails dans
   [Plugins](Plugins#sécurité).
+- **Installation d'un plugin** (page 2.34.3) : son code et ses dépendances Python ne sont jamais exécutés en root ; un
+  environnement Python (`.venv`) livré dans l'archive est retiré ; ses paquets Debian s'ajoutent au système, sans
+  jamais en retirer ; une adresse `http://` n'est admise que pour une machine du réseau local. Avant la page 2.34.3, une
+  archive piégée pouvait exécuter son code en root ou retirer des paquets du système : mettez la page à jour avant
+  d'installer un plugin venu d'ailleurs.
+- **Clé USB** : montée sans programme exécutable ni droits spéciaux ; un lien posé sur la clé à la place du dossier
+  `AudioPiTx` est refusé (page 2.34.3).
 - **Connexions à la page** : 200 au plus en même temps ; une connexion qui n'envoie rien est fermée après 30 s
   (page 2.28.1). Requêtes mal formées et JSON piégé reçoivent une erreur sans gêner la page
   ([Essais de robustesse](Essais-de-robustesse#page-web)).
