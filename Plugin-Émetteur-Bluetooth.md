@@ -24,6 +24,9 @@ Désactiver le plugin rend à bluez-alsa ses réglages d'origine.
    confirmations tout seul (code 0000 pour les anciens appareils) ; un PC Windows demande de confirmer à l'écran.
 4. En cas d'échec, remettez l'appareil en mode appairage, puis **Appairer et connecter**.
 
+Si la carte indique **Appairage : provisoire**, le son passe mais l'appareil n'a pas enregistré l'appairage : il serait
+oublié à la première coupure. Remettez-le en mode appairage, puis **Appairer et connecter** (plugin 0.3.2).
+
 Le nom affiché est celui que l'appareil annonce, parfois sans rapport avec sa marque : une enceinte Bowers & Wilkins
 Zeppelin porte le nom de la pièce choisie dans son application (« Bureau »).
 
