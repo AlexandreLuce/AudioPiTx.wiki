@@ -19,23 +19,32 @@ Désactiver le plugin rend à bluez-alsa ses réglages d'origine.
 ## Premier appairage
 
 1. Mettez l'appareil en mode appairage.
-2. **Rechercher** (20 s) : les appareils audio vus s'affichent dans la carte du plugin.
-3. Écrivez son nom exact (ou son adresse `AA:BB:CC:DD:EE:FF`) dans le réglage **Appareil**, puis **Appliquer**.
-4. **Appairer et connecter**. Le plugin cherche l'appareil s'il ne l'a pas vu, accepte les confirmations tout seul
-   (code 0000 pour les anciens appareils) et le connecte. Un PC Windows demande de confirmer à l'écran.
+2. **Rechercher** (20 s) : les appareils audio vus s'ajoutent pour 10 minutes à la liste du réglage **Appareil**.
+3. Choisissez-le dans cette liste, puis **Appliquer** : le plugin l'appaire et le connecte. Il accepte les
+   confirmations tout seul (code 0000 pour les anciens appareils) ; un PC Windows demande de confirmer à l'écran.
+4. En cas d'échec, remettez l'appareil en mode appairage, puis **Appairer et connecter**.
+
+Le nom affiché est celui que l'appareil annonce, parfois sans rapport avec sa marque : une enceinte Bowers & Wilkins
+Zeppelin porte le nom de la pièce choisie dans son application (« Bureau »).
+
+## Plusieurs appareils
+
+Depuis le plugin 0.3.0, les appareils appairés restent **mémorisés**. Pour changer de destination, choisissez un autre
+appareil dans le réglage **Appareil**, puis **Appliquer** : l'ancien est déconnecté, le nouveau connecté, sans nouvel
+appairage. Un seul appareil reçoit le son à la fois. **Oublier l'appareil choisi** le retire de la liste ; *Aucun*
+arrête l'envoi sans rien oublier.
 
 Un PC Windows 10 (version 2004 ou plus récente) ou 11 ne joue le son reçu en Bluetooth que si une application ouvre
 la réception (API `AudioPlaybackConnection`), par exemple une application « Bluetooth Audio Receiver » du Microsoft
 Store. Sans elle, le Pi se connecte mais le PC refuse la liaison audio.
 
-Le nom doit être exact (majuscules indifférentes) : « Volumio » ne prend pas « Volumio2 ». Si deux appareils portent
-le même nom, donnez l'adresse.
+Si deux appareils portent le même nom, la liste montre aussi leur adresse.
 
 ## Réglages
 
 | Réglage | Par défaut | Rôle |
 |---|---|---|
-| Appareil | – | Nom exact ou adresse de l'appareil |
+| Appareil | Aucun | Appareil qui reçoit le son : mémorisé, ou trouvé par **Rechercher** |
 | Reconnexion automatique | Oui | Reconnecte l'appareil appairé dès qu'il est allumé à portée (essai toutes les 30 s). À couper pour un PC qu'on connecte soi-même |
 | Codec | Automatique | **Automatique** : aptX HD si l'appareil l'accepte, sinon aptX, sinon SBC. Ou un codec imposé : aptX HD, aptX, SBC, LDAC (non essayé, faute d'appareil). La fréquence est choisie selon l'appareil (voir [Codecs](#codecs)) |
 | Qualité SBC | Moyenne | Débit du SBC : moyenne (237 kbit/s), haute (345 kbit/s), basse (213 kbit/s) |
@@ -43,7 +52,7 @@ le même nom, donnez l'adresse.
 | Rattrapage au-delà de (ms) | 400 | Si l'envoi prend plus de retard (démarrage de la liaison, Pi chargé), il saute au son en cours |
 | Rééchantillonnage | soxr | Passage à la fréquence du codec (44,1 ou 48 kHz) : soxr (meilleur) ou swr |
 
-Boutons : **Rechercher**, **Appairer et connecter**, **Connecter**, **Déconnecter**, **Oublier l'appareil**.
+Boutons : **Rechercher**, **Appairer et connecter**, **Connecter**, **Déconnecter**, **Oublier l'appareil choisi**.
 
 ## Ce que montre la carte du plugin
 
@@ -51,7 +60,7 @@ Boutons : **Rechercher**, **Appairer et connecter**, **Connecter**, **Déconnect
 - Codec en cours, avec sa fréquence et ses bits (« aptX HD · 48,0 kHz / 24 bits »), et les codecs que l'appareil
   accepte, avec leurs fréquences (« SBC (44,1 / 48,0 kHz) »).
 - Retard estimé côté Pi (lecture, tampon, appareil), rattrapages, tampon vide.
-- Appareils audio vus, et **Attention** si le Pi est relié en Wi-Fi (voir plus bas).
+- Force de la réception d'un appareil trouvé (sous −80 dBm : trop loin), et **Attention** si le Pi est relié en Wi-Fi (voir plus bas).
 
 ## Codecs
 
