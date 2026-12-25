@@ -9,8 +9,7 @@ Android 8.0 ou plus récent. Télécharger l'APK de la
 l'ouvrir (autoriser l'installation d'applications inconnues pour le navigateur ou le gestionnaire de fichiers).
 Installation hors Play Store ; chaque version s'installe par-dessus la précédente en gardant la liste des serveurs.
 
-Les Pi doivent avoir AudioPiTx 0.9.2 ou plus récent ; le filtre double et ses kills, le délai analogique et la sirène dub
-demandent AudioPiTx 0.9.4. L'appli porte le même numéro que la release d'AudioPiTx avec laquelle elle sort.
+L'appli et les Pi vont de pair : prenez la dernière version des deux. L'appli porte le même numéro que la release d'AudioPiTx avec laquelle elle sort.
 
 ## Ce qu'elle fait
 

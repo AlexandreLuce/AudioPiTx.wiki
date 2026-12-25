@@ -109,6 +109,27 @@ cd AudioPiTx && sudo ./install.sh
   catalogue contient une version plus récente.
 - Notes de chaque version : [releases](https://github.com/AlexandreLuce/AudioPiTx/releases).
 
+### Depuis la 0.9.6, la 0.9.7 ou la 0.9.8
+
+La numérotation a été reprise à **0.9.0** le 25 décembre 2026 : malgré son numéro plus bas, la 0.9.0 est plus récente
+que la 0.9.8 et en reprend tout le contenu. Un Pi refuse d'installer depuis la page une version au numéro plus bas que
+la sienne (protection contre un retour en arrière). La page peut donc annoncer « Nouvelle version », puis répondre
+« version 0.9.0 plus ancienne que celle installée : refusée ». Rien n'est abîmé : il faut l'installer **à la main, une
+seule fois**. En SSH sur le Pi :
+```bash
+cd ~
+wget https://github.com/AlexandreLuce/AudioPiTx/releases/download/v0.9.0/AudioPiTx-0.9.0.tar.gz
+wget https://github.com/AlexandreLuce/AudioPiTx/releases/download/v0.9.0/AudioPiTx-0.9.0.tar.gz.sig
+ssh-keygen -Y verify -f /opt/audiopitx-web/release-signers -I audiopitx-release -n audiopitx-release \
+    -s AudioPiTx-0.9.0.tar.gz.sig < AudioPiTx-0.9.0.tar.gz
+```
+Continuer seulement si la dernière commande répond `Good "audiopitx-release" signature` :
+```bash
+tar -xzf AudioPiTx-0.9.0.tar.gz && cd AudioPiTx-0.9.0 && sudo ./install.sh
+```
+Réglages, plugins et données sont gardés. Mettre ensuite à jour les plugins installés, onglet **Plugins**. Les versions
+suivantes s'installeront de nouveau d'un clic.
+
 ### Depuis vban-pi
 
 **vban-pi** est l'ancien nom du projet (services `vban-*`). `install.sh` migre l'installation : anciens services

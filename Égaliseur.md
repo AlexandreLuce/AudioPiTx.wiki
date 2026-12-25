@@ -1,6 +1,6 @@
 **En bref** : quatre bandes paramétriques (gain, fréquence, largeur), chacune avec un **Kill**, un interrupteur
 **ON/BYP** et un **indicateur de niveau**, et un **bypass** au bit près. Réglages en direct,
-sans clic, enregistrés automatiquement. Depuis la 0.9.2, c'est un **plugin**, *Égaliseur paramétrique* ; un
+sans clic, enregistrés automatiquement. C'est un **plugin**, *Égaliseur paramétrique* ; un
 [égaliseur graphique 10 bandes](Plugin-Égaliseur-10-bandes) et un [filtre résonant](Plugin-Filtre-résonant) peuvent
 s'y ajouter, eux aussi en plugins.
 

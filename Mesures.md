@@ -67,7 +67,7 @@ Le reste du moteur audio (capture, flux commun) ajoute environ 6 %.
 Coefficients du filtre recalculés toutes les 32 trames, et seulement quand un réglage bouge : un filtre immobile ne
 coûte que son calcul. Plugin *Égaliseur paramétrique* désactivé : ses filtres ne sont plus calculés du tout.
 
-**Snapcast multipièce** (0.9.2), Pi 3 serveur intégré (FLAC, 96 kHz / 24 bits), deux lecteurs Volumio, DLNA en service,
+**Snapcast multipièce** (passerelle 1.0.0), Pi 3 serveur intégré (FLAC, 96 kHz / 24 bits), deux lecteurs Volumio, DLNA en service,
 9 min : moteur audio 8,0 %, service Snapcast (passerelle et serveur) 15,6 %, DLNA 1,4 %, page web 4,3 %.
 
 **Moteur audio 2.0**, Pi 2, 96 kHz / 24 bits, égaliseur en bypass, 60 s par mesure :

@@ -15,7 +15,7 @@ savoir](#ce-quil-faut-savoir)).
 |----------------|--------------------------------------------------------------|---------------------------------------------------------|
 | Carte          | Raspberry Pi 2 modèle B 1.1 (armv7l), PCM1802                | Raspberry Pi 3 modèle B 1.2 (aarch64), WM8782           |
 | Réseau         | Ethernet                                                     | Wi-Fi seul                                              |
-| Logiciels      | AudioPiTx 0.9.2, moteur audio 2.4.1, page 2.27.1 puis 2.28.1 | AudioPiTx 0.9.2, moteur audio 2.4.1, page 2.28.1        |
+| Logiciels      | moteur audio 2.4.1, page 2.27.1 puis 2.28.1                  | moteur audio 2.4.1, page 2.28.1                         |
 | En marche      | moteur audio, page web, Wi-Fi                                | moteur audio, page web, Wi-Fi, VBAN, DLNA, plugins Émetteur Bluetooth, Écho, Filtre résonant, MIDI, WLED Audio Sync |
 | Format         | 96 kHz / 24 bits, stéréo                                     | 96 kHz / 24 bits, stéréo                                |
 

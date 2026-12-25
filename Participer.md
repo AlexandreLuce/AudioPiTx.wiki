@@ -73,7 +73,7 @@ Un plugin est le moyen le plus simple d'ajouter une fonction sans toucher au res
 
 ## Contrôles automatiques
 
-À chaque poussée sur `main` ou `dev`, à chaque *pull request* et à chaque tag, GitHub Actions lance les contrôles
+À chaque poussée sur `main`, à chaque *pull request* et à chaque tag, GitHub Actions lance les contrôles
 (onglet [Actions](https://github.com/AlexandreLuce/AudioPiTx/actions)) ; une erreur y est vue avant d'être publiée.
 Ce sont les étapes de [`tools/verifier.sh`](https://github.com/AlexandreLuce/AudioPiTx/blob/main/tools/verifier.sh),
 qu'on peut lancer aussi sur un Pi (dépôt cloné ou dossier copié, sans droits root) : `sh tools/verifier.sh`, ou
@@ -95,7 +95,7 @@ L'[appli Android](https://github.com/AlexandreLuce/AudioPiTx-AndroidCompanion) e
 
 Liste de contrôle avant chaque release, dans l'ordre :
 
-1. **Contrôles automatiques** verts sur `dev`, et `sh tools/verifier.sh` sur un vrai Pi en 32 bits et un en
+1. **Contrôles automatiques** verts sur `main`, et `sh tools/verifier.sh` sur un vrai Pi en 32 bits et un en
    64 bits (les tests de `test_bus` suivent l'horloge réelle : un vrai Pi reste la référence).
 2. **Versions** : chaque composant changé a son nouveau numéro, `RELEASE` de `web/audiopitx_web.py` est la
    nouvelle version, puis `python3 web/audiopitx_update.py --manifest . release.json`.
@@ -108,7 +108,9 @@ Liste de contrôle avant chaque release, dans l'ordre :
 6. **Écoute sur chaque flux**, une minute au moins, sans coupure : VBAN et Sendspin dans Music Assistant, un lecteur
    DLNA, Snapcast, l'écoute dans le navigateur et dans l'appli Android.
 7. **Robustesse** : `services rafale malforme` de l'[outil des essais](Essais-de-robustesse), sans débordement.
-8. **Publication** : `main` avancée, tag `vX.Y.Z` (les contrôles vérifient alors `release.json` et le tag), release
+8. **Numéro** : toujours plus haut que celui des versions déjà installées ; un Pi refuse une version au numéro plus
+   bas, protection contre un retour en arrière.
+9. **Publication** : tag `vX.Y.Z` (les contrôles vérifient alors `release.json` et le tag), release
    GitHub avec ses notes, puis **archive signée** jointe à la release : `sh tools/signer_release.sh vX.Y.Z --envoyer`,
    sur le PC qui garde la clé (jamais sur GitHub) ; sans elle, les Pi refusent d'installer la version depuis la page.
    Appli Companion au même numéro si elle a changé.

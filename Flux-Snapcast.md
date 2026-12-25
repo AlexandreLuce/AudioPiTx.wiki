@@ -84,7 +84,7 @@ pas à ce dossier.
   résolution et les canaux choisis pour VBAN). Vérifié au bit près entre l'entrée du Pi et la sortie d'un lecteur,
   en serveur intégré comme en envoi vers un serveur existant ; de nouveau avec le moteur audio 2.0 (Pi 3
   serveur, lecteur sur le Pi 2 : 30 s identiques, sans trame perdue ni doublée).
-- **Multipièce** (essai de la 0.9.2) : Pi 3 en serveur intégré (FLAC, 96 kHz / 24 bits, tampon 1 s), musique du
+- **Multipièce** (passerelle Snapcast 1.0.0) : Pi 3 en serveur intégré (FLAC, 96 kHz / 24 bits, tampon 1 s), musique du
   disque de test, deux lecteurs **Volumio** (snapclient 0.26, l'un sur une carte son USB, l'autre sur une JustBoom
   Digi) pendant 9 min : aucun recalage chez les lecteurs, aucun message d'erreur, un seul débordement côté serveur.
   96 % des blocs de 10 ms joués sont identiques au bit près à l'entrée du Pi ; le reste tombe aux endroits où le
