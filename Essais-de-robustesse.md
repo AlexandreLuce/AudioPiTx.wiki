@@ -199,6 +199,35 @@ Aucune coupure du flux (silence) en 8 h. Les pertes de la première heure, presq
 d'heure, sont la fin d'un réseau Wi-Fi saturé par un premier essai (voir ci-dessous). Ensuite, le trajet perd 5 à 8
 paquets par minute sur 24 000, soit 2,5 ms de son chacun ; 1 630 paquets sont arrivés dans le désordre en 8 h.
 
+## Services figés, mises à jour ratées, clé USB
+
+Essais de la 0.9.1 du 26 décembre 2026, sur le Pi 3 (carte WM8782, tous les flux en marche).
+
+**Services gelés** (`SIGSTOP`, le service existe encore mais ne fait plus rien) : le chien de garde de systemd les relance
+tous, et la carte *Santé* signale un flux figé au bout de 15 s.
+
+| Service gelé               | Relancé après |
+|----------------------------|---------------|
+| Moteur audio               | 26 s          |
+| Snapcast, DLNA, Sendspin   | 58, 60, 65 s   |
+| VBAN                       | 95 s          |
+| Page web                   | 117 s         |
+| Wi-Fi                      | 186 s         |
+
+**Mises à jour cassées exprès** (archives d'essai servies par le Pi lui-même, signées par une clé d'essai) : à chaque fois,
+la version d'avant est revenue seule, avec des réglages, un moteur et des services identiques, et la page dit la cause.
+
+| Défaut de la version        | Ce que dit la page                      | Retour terminé en |
+|-----------------------------|-----------------------------------------|-------------------|
+| Compilation impossible      | « install.sh a échoué »                 | 83 s              |
+| Page web qui plante         | « la page web ne répond pas »           | 287 s             |
+| Moteur lancé, mais muet     | « le moteur audio ne livre plus de son »| 283 s             |
+
+**Clé USB** simulée par le noyau (USB/IP), en FAT32, exFAT et ext4 : montée en 4 à 5 s, enregistrements FLAC intègres,
+éjection et nouveau montage, page web redémarrée clé en place. Clé arrachée pendant un enregistrement (FAT32, ext4) : vue en
+1 s, le plugin le dit et reprend au retour de la clé ; **le fichier en cours est perdu ou vide** s'il venait de commencer.
+Toujours éjecter la clé avant de la retirer.
+
 ## Ce qu'il faut savoir
 
 - **Un Pi 3 en Wi-Fi ne peut pas envoyer et recevoir du VBAN 96 kHz / 24 bits en même temps.** Le premier essai
