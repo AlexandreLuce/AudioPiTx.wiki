@@ -131,6 +131,6 @@ de la box) ; pour un accès à distance, passez par un VPN, par exemple le plugi
 
 ## Signaler une faille
 
-Ouvrez une [issue](https://github.com/AlexandreLuce/AudioPiTx/issues) **sans détail exploitable**, en demandant
-un contact privé : les détails seront échangés hors du ticket public. Versions corrigées, ce qui est concerné, quoi
+Utilisez le [formulaire de signalement privé](https://github.com/AlexandreLuce/AudioPiTx/security/advisories/new) de GitHub,
+pas une issue publique : vous et le mainteneur êtes seuls à voir le signalement. Versions corrigées, ce qui est concerné, quoi
 préparer : [SECURITY.md](https://github.com/AlexandreLuce/AudioPiTx/blob/main/SECURITY.md).
