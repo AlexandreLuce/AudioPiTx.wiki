@@ -132,4 +132,5 @@ de la box) ; pour un accès à distance, passez par un VPN, par exemple le plugi
 ## Signaler une faille
 
 Ouvrez une [issue](https://github.com/AlexandreLuce/AudioPiTx/issues) **sans détail exploitable**, en demandant
-un contact privé : les détails seront échangés hors du ticket public.
+un contact privé : les détails seront échangés hors du ticket public. Versions corrigées, ce qui est concerné, quoi
+préparer : [SECURITY.md](https://github.com/AlexandreLuce/AudioPiTx/blob/main/SECURITY.md).
