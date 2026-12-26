@@ -132,8 +132,9 @@ Continuer seulement si la dernière commande répond `Good "audiopitx-release" s
 ```bash
 tar -xzf AudioPiTx-0.9.1.tar.gz && cd AudioPiTx-0.9.1 && sudo ./install.sh
 ```
-Réglages, plugins et données sont gardés. Mettre ensuite à jour les plugins installés, onglet **Plugins**. Les versions
-suivantes s'installeront de nouveau d'un clic.
+Réglages, plugins et données sont gardés. Mettre ensuite à jour les plugins installés, onglet **Plugins**. Si la
+page annonce encore la 0.9.8, cliquer sur **Vérifier maintenant**, carte *Mises à jour*. Les versions suivantes
+s'installeront de nouveau d'un clic.
 
 ### Depuis vban-pi
 
