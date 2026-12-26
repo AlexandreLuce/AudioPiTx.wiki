@@ -73,7 +73,7 @@ et le journal.
 | « Arrêté sur erreur »                            | Voir son journal (onglet Plugins) ; un plugin qui plante 5 fois en 2 min n'est plus relancé : **Redémarrer** |
 | Plugin revenu à une ancienne version             | **Revenir à x** confirmé dans le catalogue (plus ancien que le plugin installé par ZIP ou par adresse), ou, avant la page 2.27.1, **Mettre à jour** qui affichait par exemple « 1.5.1 → 1.4.0 ». Réinstaller la nouvelle version de la même façon, ou mettre AudioPiTx à jour pour rafraîchir le catalogue ; les réglages sont gardés |
 | Pas de son (`ap.Audio` ne reçoit rien)           | Émetteur arrêté, ou 8 plugins lisent déjà le son (maximum) |
-| Mise à jour : « version 0.9.1 plus ancienne que celle installée : refusée » | Numérotation reprise à 0.9.0 après la 0.9.8 : l'installer une fois à la main ([marche à suivre](Installation-et-mise-à-jour#depuis-la-096-la-097-ou-la-098)) |
+| Mise à jour : « version 0.9.2 plus ancienne que celle installée : refusée » | Numérotation reprise à 0.9.0 après la 0.9.8 : l'installer une fois à la main ([marche à suivre](Installation-et-mise-à-jour#depuis-la-096-la-097-ou-la-098)) |
 | Enregistreur : démarre seul après une mise à jour | Le réglage *Démarrage* vaut *Automatique* : l'automatique reprend au lancement du plugin ; le suspendre, ou choisir *À la demande* |
 | Discord : « Jeton du bot refusé »                | Jeton recopié incomplet, ou régénéré depuis (*Reset Token*) : coller le nouveau |
 | Discord : « salon introuvable »                  | Bot pas invité sur ce serveur, ou identifiant d'un autre salon (copier celui du salon **vocal**) |

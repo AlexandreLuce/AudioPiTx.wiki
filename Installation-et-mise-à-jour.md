@@ -119,18 +119,18 @@ cd AudioPiTx && sudo ./install.sh
 La numérotation a été reprise à **0.9.0** le 25 décembre 2026 : malgré leur numéro plus bas, la 0.9.0 et les suivantes
 sont plus récentes que la 0.9.8 et en reprennent tout le contenu. Un Pi refuse d'installer depuis la page une version au numéro plus bas que
 la sienne (protection contre un retour en arrière). La page peut donc annoncer « Nouvelle version », puis répondre
-« version 0.9.1 plus ancienne que celle installée : refusée ». Rien n'est abîmé : il faut l'installer **à la main, une
+« version 0.9.2 plus ancienne que celle installée : refusée ». Rien n'est abîmé : il faut l'installer **à la main, une
 seule fois**. En SSH sur le Pi :
 ```bash
 cd ~
-wget https://github.com/AlexandreLuce/AudioPiTx/releases/download/v0.9.1/AudioPiTx-0.9.1.tar.gz
-wget https://github.com/AlexandreLuce/AudioPiTx/releases/download/v0.9.1/AudioPiTx-0.9.1.tar.gz.sig
+wget https://github.com/AlexandreLuce/AudioPiTx/releases/download/v0.9.2/AudioPiTx-0.9.2.tar.gz
+wget https://github.com/AlexandreLuce/AudioPiTx/releases/download/v0.9.2/AudioPiTx-0.9.2.tar.gz.sig
 ssh-keygen -Y verify -f /opt/audiopitx-web/release-signers -I audiopitx-release -n audiopitx-release \
-    -s AudioPiTx-0.9.1.tar.gz.sig < AudioPiTx-0.9.1.tar.gz
+    -s AudioPiTx-0.9.2.tar.gz.sig < AudioPiTx-0.9.2.tar.gz
 ```
 Continuer seulement si la dernière commande répond `Good "audiopitx-release" signature` :
 ```bash
-tar -xzf AudioPiTx-0.9.1.tar.gz && cd AudioPiTx-0.9.1 && sudo ./install.sh
+tar -xzf AudioPiTx-0.9.2.tar.gz && cd AudioPiTx-0.9.2 && sudo ./install.sh
 ```
 Réglages, plugins et données sont gardés. Mettre ensuite à jour les plugins installés, onglet **Plugins**. Si la
 page annonce encore la 0.9.8, cliquer sur **Vérifier maintenant**, carte *Mises à jour*. Les versions suivantes
