@@ -219,7 +219,7 @@ Pour le détail des champs, le code fait référence :
 | `/var/lib/audiopitx-*`, `/var/lib/private/audiopitx-plugin-*` | Identités, préférences, données des plugins |
 | `/run/audiopitx`                    | Flux audio commun (`audio`), commandes vers les services root, état de la clé USB (`usb.json`) (mémoire vive) |
 | `/run/audiopitx-vban`               | État du flux VBAN (`status.json`)                        |
-| `/media/audiopitx/usb`              | Clé ou disque USB des plugins, monté par la page web (groupe `audiopitx-usb`) |
+| `/media/audiopitx/usb`              | Clé ou disque USB des plugins, monté à la demande de la page web, par systemd (groupe `audiopitx-usb`) |
 | `/dev/shm/audiopitx-*`              | Niveaux et états publiés (mémoire vive)                  |
 | `/run/audiopitx-snapcast`           | Snapcast : état (`status.json`), tube vers snapserver, configuration écrite (dossier du service) |
 
@@ -231,6 +231,7 @@ Pour le détail des champs, le code fait référence :
 | `engine/audiopitx_engine.c`      | Moteur audio                                                           |
 | `engine/audiobus.h`              | Flux audio commun : format, écriture, lecture (C)                      |
 | `engine/audiopitx_bus.py`        | Lecture du flux commun en Python (passerelles, page web, plugins)      |
+| `engine/audiopitx_watchdog.py`, `engine/watchdog.h` | Signe de vie au chien de garde de systemd : un service figé (30 s à 3 min sans signe, `WatchdogSec` de chaque service) est relancé |
 | `engine/test_dsp.c`              | Tests des égaliseurs (bandes, kill, bypass, 10 bandes, transitions, indicateurs), de la remise en ordre de la trame I2S et des conversions |
 | `engine/test_bus.c`, `engine/test_bus.py` | Tests du flux commun : contenu, réveil, lecteur lent, moteur redémarré |
 | `vban/audiopitx_vban.c`          | Flux VBAN                                                              |

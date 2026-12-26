@@ -1,6 +1,6 @@
 **En bref** : la page **http://audiopitx.local** (ou `http://IP-du-pi`) règle et surveille tout. Cinq onglets :
-**Console** (son), **Statut** (flux), **Flux & réglages**, **Plugins**, **Système**. Elle est en français et
-fonctionne dans tout navigateur récent, ordinateur ou téléphone.
+**Console** (son), **Statut** (flux), **Flux & réglages**, **Plugins**, **Système**. Elle s'affiche en français, en
+anglais ou en allemand, dans tout navigateur récent, ordinateur ou téléphone.
 
 ## Repères communs
 
@@ -9,7 +9,10 @@ fonctionne dans tout navigateur récent, ordinateur ou téléphone.
   le détail flux par flux dans son infobulle, un clic ouvre l'onglet *Statut*) et **Connexion** (Wi-Fi et son signal,
   ou Ethernet ; temps de réponse de la box, mesuré par le Pi toutes les 10 s ; un clic ouvre l'onglet *Système*).
   Vert : tout va bien ; orange : à surveiller ; rouge : incidents. Un clic sur une pastille de flux ouvre sa zone.
-  Bouton ⏻ : éteindre ou redémarrer le Pi.
+  Liste **Français / English / Deutsch** : langue de la page. Bouton ⏻ : éteindre ou redémarrer le Pi.
+- **Langue** : à la première visite, celle du navigateur (l'anglais s'il n'est ni en français ni en allemand) ; votre choix
+  est ensuite retenu par ce navigateur. Il vaut pour la page et les cartes des plugins, messages du Pi compris. Restent en
+  français : les journaux, ce wiki et les pages propres des plugins (enregistrements, télécommande, analyse, MIDI).
 - **Onglets** : leur barre reste en haut de l'écran quand la page défile.
 - **Zones repliables** : les zones des onglets *Flux & réglages*, *Plugins* et *Système* sont **réduites au
   départ** ; un clic sur l'en-tête (ou sa flèche) les déplie. Le navigateur retient celles que vous avez dépliées.

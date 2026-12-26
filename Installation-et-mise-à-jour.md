@@ -76,6 +76,11 @@ Avec la page web 2.29.0 ou plus récente, onglet **Système**, zone **Mises à j
   est refusée : rien n'est installé. Les réglages sont
   gardés, les flux sont coupés une à deux minutes, et la page se recharge seule à la fin. Le journal de
   l'installation reste affiché dans la zone ;
+- **contrôle après l'installation** (page 2.36.0 et plus) : le Pi vérifie que la page répond, que le son avance et que
+  les services qui marchaient avant marchent encore. Sinon, ou si l'installation échoue en route, il réinstalle de
+  lui-même la version d'avant, vérifie que tout est revenu, et la zone dit ce qui n'allait pas. Ce qui ne marchait déjà
+  pas avant (carte ADC débranchée, par exemple) ne compte pas. Le contrôle est fait par la version **déjà installée** : il
+  sert donc à partir de la mise à jour qui suit la 2.36.0 ;
 - **Réinstaller la version précédente** revient à la version d'avant : `install.sh` en garde une copie dans
   `/var/lib/audiopitx/src`. Elle n'existe qu'à partir de la deuxième installation faite avec la page 2.29.0 ;
 - la vérification se coupe dans la même zone (*Vérifier chaque jour…*). Elle n'envoie rien d'autre que la demande à
@@ -111,21 +116,21 @@ cd AudioPiTx && sudo ./install.sh
 
 ### Depuis la 0.9.6, la 0.9.7 ou la 0.9.8
 
-La numérotation a été reprise à **0.9.0** le 25 décembre 2026 : malgré son numéro plus bas, la 0.9.0 est plus récente
-que la 0.9.8 et en reprend tout le contenu. Un Pi refuse d'installer depuis la page une version au numéro plus bas que
+La numérotation a été reprise à **0.9.0** le 25 décembre 2026 : malgré leur numéro plus bas, la 0.9.0 et les suivantes
+sont plus récentes que la 0.9.8 et en reprennent tout le contenu. Un Pi refuse d'installer depuis la page une version au numéro plus bas que
 la sienne (protection contre un retour en arrière). La page peut donc annoncer « Nouvelle version », puis répondre
-« version 0.9.0 plus ancienne que celle installée : refusée ». Rien n'est abîmé : il faut l'installer **à la main, une
+« version 0.9.1 plus ancienne que celle installée : refusée ». Rien n'est abîmé : il faut l'installer **à la main, une
 seule fois**. En SSH sur le Pi :
 ```bash
 cd ~
-wget https://github.com/AlexandreLuce/AudioPiTx/releases/download/v0.9.0/AudioPiTx-0.9.0.tar.gz
-wget https://github.com/AlexandreLuce/AudioPiTx/releases/download/v0.9.0/AudioPiTx-0.9.0.tar.gz.sig
+wget https://github.com/AlexandreLuce/AudioPiTx/releases/download/v0.9.1/AudioPiTx-0.9.1.tar.gz
+wget https://github.com/AlexandreLuce/AudioPiTx/releases/download/v0.9.1/AudioPiTx-0.9.1.tar.gz.sig
 ssh-keygen -Y verify -f /opt/audiopitx-web/release-signers -I audiopitx-release -n audiopitx-release \
-    -s AudioPiTx-0.9.0.tar.gz.sig < AudioPiTx-0.9.0.tar.gz
+    -s AudioPiTx-0.9.1.tar.gz.sig < AudioPiTx-0.9.1.tar.gz
 ```
 Continuer seulement si la dernière commande répond `Good "audiopitx-release" signature` :
 ```bash
-tar -xzf AudioPiTx-0.9.0.tar.gz && cd AudioPiTx-0.9.0 && sudo ./install.sh
+tar -xzf AudioPiTx-0.9.1.tar.gz && cd AudioPiTx-0.9.1 && sudo ./install.sh
 ```
 Réglages, plugins et données sont gardés. Mettre ensuite à jour les plugins installés, onglet **Plugins**. Les versions
 suivantes s'installeront de nouveau d'un clic.

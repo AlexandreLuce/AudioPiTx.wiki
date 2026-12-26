@@ -55,7 +55,7 @@ et le journal.
 | DLNA : aucun lecteur trouvé                      | Lecteur éteint ou en veille profonde, autre sous-réseau, pare-feu (UDP 1900) |
 | DLNA : le lecteur refuse ou s'arrête aussitôt    | Format ou taille annoncée non acceptés : essayer LPCM 16 bits, MP3, puis une autre taille ([Flux DLNA](Flux-DLNA#formats)) |
 | DLNA : Lecteur Windows Media absent de la liste  | Lecteur fermé, ou *Autoriser le contrôle à distance* non coché ; réseau Windows en profil *Public* |
-| DLNA : « annonces impossibles (port 1900 occupé) » | Un autre serveur DLNA tourne sur le Pi (minidlna…) : l'arrêter |
+| DLNA : « annonces impossibles (pas de réseau, ou port 1900 occupé) » | Le Pi n'a pas encore de réseau (nouvel essai toutes les 10 s), ou un autre serveur DLNA y tourne (minidlna…) : l'arrêter |
 | DLNA : FLAC, MP3, 16 bits grisés                 | ffmpeg absent : relancer `sudo ./install.sh` avec un accès internet |
 | Snapcast : le lecteur ne trouve pas le Pi        | Autre sous-réseau (mDNS non relayé) : donner l'adresse du Pi au lecteur (`snapclient -h IP-du-pi`) ; pare-feu (TCP 1704) |
 | Snapcast : « Serveur arrêté » (ports déjà pris ?) | Un autre snapserver tourne sur le Pi : l'arrêter (`sudo systemctl disable --now snapserver`), ou choisir *Serveur existant*, adresse `127.0.0.1` |
@@ -73,7 +73,7 @@ et le journal.
 | « Arrêté sur erreur »                            | Voir son journal (onglet Plugins) ; un plugin qui plante 5 fois en 2 min n'est plus relancé : **Redémarrer** |
 | Plugin revenu à une ancienne version             | **Revenir à x** confirmé dans le catalogue (plus ancien que le plugin installé par ZIP ou par adresse), ou, avant la page 2.27.1, **Mettre à jour** qui affichait par exemple « 1.5.1 → 1.4.0 ». Réinstaller la nouvelle version de la même façon, ou mettre AudioPiTx à jour pour rafraîchir le catalogue ; les réglages sont gardés |
 | Pas de son (`ap.Audio` ne reçoit rien)           | Émetteur arrêté, ou 8 plugins lisent déjà le son (maximum) |
-| Mise à jour : « version 0.9.0 plus ancienne que celle installée : refusée » | Numérotation reprise à 0.9.0 : l'installer une fois à la main ([marche à suivre](Installation-et-mise-à-jour#depuis-la-096-la-097-ou-la-098)) |
+| Mise à jour : « version 0.9.1 plus ancienne que celle installée : refusée » | Numérotation reprise à 0.9.0 après la 0.9.8 : l'installer une fois à la main ([marche à suivre](Installation-et-mise-à-jour#depuis-la-096-la-097-ou-la-098)) |
 | Enregistreur : démarre seul après une mise à jour | Le réglage *Démarrage* vaut *Automatique* : l'automatique reprend au lancement du plugin ; le suspendre, ou choisir *À la demande* |
 | Discord : « Jeton du bot refusé »                | Jeton recopié incomplet, ou régénéré depuis (*Reset Token*) : coller le nouveau |
 | Discord : « salon introuvable »                  | Bot pas invité sur ce serveur, ou identifiant d'un autre salon (copier celui du salon **vocal**) |
@@ -105,6 +105,7 @@ systemctl status audiopitx-engine audiopitx-vban audiopitx-web audiopitx-sendspi
 journalctl -u audiopitx-engine -f            # journal du moteur audio (capture, carte ADC), en direct
 journalctl -u audiopitx-vban -f              # flux VBAN : destination, réseau saturé
 journalctl -u audiopitx-sendspin -f          # Sendspin : connexion de MA, début et fin de flux
+journalctl -g "Watchdog timeout" -b          # services figés, relancés par systemd depuis le démarrage
 journalctl -u audiopitx-dlna -f              # DLNA : lecteurs trouvés, lectures, relances
 journalctl -u audiopitx-snapcast -f          # Snapcast : serveur intégré, lecteurs, lecture du flux
 journalctl -u audiopitx-wifi                 # point d'accès de secours

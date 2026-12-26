@@ -55,7 +55,10 @@ sécurité, essais par d'autres).
 ## Contribuer au code
 
 - **Organisation** : voir [Fonctionnement interne](Fonctionnement-interne).
-- **Langue** : interface, messages, commentaires et documentation en français.
+- **Langue** : interface, messages, commentaires et documentation en français. La page web est aussi traduite en anglais et
+  en allemand : chaque texte nouveau ou changé de la page, d'un `plugin.json` ou d'un message du serveur va dans
+  `web/lang/en.json` et `web/lang/de.json` (le texte français est la clé, `{0}`, `{1}`… ses parties variables).
+  `python3 tools/langues.py` dit ce qui manque ou ne sert plus.
 - **Dépendances** : la page web, la passerelle DLNA et la bibliothèque des plugins n'utilisent que la bibliothèque
   standard de Python ; l'émetteur, seulement alsa-lib. Une fonction qui demande une bibliothèque a sa place dans un
   plugin.
